@@ -1,0 +1,191 @@
+/*@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;600&display=swap');
+*/
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("fonts/Poppins-ExtraLight.ttf");
+    src: url("fonts/Poppins-Light.ttf");
+    src: url("fonts/Poppins-SemiBold.ttf");
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+}
+
+.header{
+    background: #35317c;
+    width: 100%;
+    height: 80px;
+    display: grid;
+    grid-template-columns: repeat(10,1fr); 
+    gap:20px;
+    text-align: center;
+    justify-content: space-around;
+    line-height: 80px;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.5);
+}
+
+.header_imagen{
+    width: 230px;
+    height: 90px;
+    grid-column:2/3;
+}
+.header_img{
+    width: 60%;
+}
+.header_title{
+    grid-column:4/8;
+}
+.header_tit{
+    color:#fff;  
+}
+.header_tit #usuario{
+    font-weight: 400;
+    
+}
+.header_salir{
+    grid-column:10/-1;
+    text-align: right;
+    position: relative;
+    margin-right: 40px;
+}
+.header_cta{
+    color:white;
+    text-decoration: none;
+    
+    
+}
+.header_cta::after{
+    content: url("img/salir1.png");
+    position: absolute;
+    top:5px;
+    right: 20px;
+}
+/************************************/
+/*FECHA*/
+.fecha{
+    text-align: center;
+    margin: 10px 0;
+    color:#1c1c1c;
+}
+.fecha h2{
+    font-weight: 400;
+    font-size: 1em;
+}
+.fecha h3{
+    text-align: center;
+    font-size: 1.1em;
+}
+
+/*CONTAINER*/
+.container{
+    width: 90%;
+    height:100%;
+    margin: 50px auto;
+    display: flex;
+    gap:50px;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    
+}
+#estadisticas, #servicios, #corte{
+    display: none;
+}
+
+.container_item{
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.5);
+}
+
+.container_imagen{
+    width: 50%;
+    height: 90px;
+    margin: 0px auto;
+    margin-top: 30px;
+    /* outline: 1px solid #000; */
+}
+.container_img{
+    width:100%;
+}
+#servicioImg{
+    width: 90%;
+    margin: 0 auto;
+    display: block;
+}
+.container_subtitle{
+    text-align: center;
+    width: 100%;
+   /* outline: 1px solid #000; */
+}
+.container_subtitle .container_cta{
+    text-decoration: none;
+    color:#0382e0;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+
+
+@media screen and (max-width:768px){
+    .header_title{
+      grid-column:3/9;
+    }
+    
+    .header_imagen{
+    width: 150px;
+  
+    }
+    .header_img{
+    width: 70%;
+    }
+    .header_salir{
+        grid-column:9/-1;
+    }
+}
+
+@media screen and (max-width:450px){
+    .header{
+        grid-template-rows: 80px 40px;
+        gap:0;
+    }
+    
+    .header_title{
+        background: #35317c;
+        grid-row: 2/3;
+        grid-column:1/10;
+        font-size: 0.8em;
+        line-height: 40px;
+        border-top:2px solid #fff;
+    }
+    .header_imagen{
+        grid-column:2/10;
+        margin: auto;
+    }
+    
+    .header_salir{
+        border-top:2px solid #fff;
+        background: #35317c;
+        grid-row: 2/3;
+        grid-column:9/11;
+        line-height: 40px;
+        margin-right: 0;
+    }
+    
+    .fecha{
+        margin: 50px;
+    }
+   
+    
+   
+}

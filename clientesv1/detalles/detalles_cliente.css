@@ -1,0 +1,335 @@
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+/*******************************************/
+.container{
+    width: 80%;
+    height: 100%;
+    margin: 40px auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+    border-radius: 20px;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.5);
+    padding-bottom: 10px;
+}
+.container h3{
+    padding: 10px 0;
+    font-size: 1.3em;   
+}
+.container .nohay{
+    color: crimson;
+    font-size: 0.5;
+}
+.container .linkAgregar{
+    color:#0382e0;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.container .linkAgregar:before{
+    content: url("../../img/anadir.png");
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+/* *************************************************************** */
+/*DATOS DE CLIENTE*/
+#datos_cliente table{
+    width: 99%;
+    margin: 0 auto;
+    text-align: center;
+    
+}
+#datos_cliente table th{
+    padding: 10px 0;
+    font-size: 1.3em;
+}
+#datos_cliente table td{
+    padding: 7px 0;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+#datos_cliente table td span{
+    font-size: 1em;
+    font-weight: 400;
+    color:gray;
+}
+#datos_cliente table td input{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+}
+#datos_cliente table td .fieldShort{
+    width: 150px;
+}
+#datos_cliente table td .fieldLong{
+    width: 250px;
+}
+
+#datos_cliente table td button, .containerForm table td button, .containerPagos .containerForm button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+} 
+#datos_cliente .btnActualizar{
+    display: none;
+}
+#datos_cliente table td a:after{
+    content: url('../../img/editar.png');
+    position: relative;
+    top:2px;
+    left: 10px;
+}
+
+/* ********************************************************* */
+/*MENU DE OPCIONES*/
+#menu_opciones{
+    width: 90%;
+    text-align: center;
+    margin: 30px auto;
+}
+#menu_opciones ul li{
+    display: inline-block;
+    padding: 3px 10px;
+}
+#menu_opciones ul li a{
+    text-decoration: none;
+    color:#0382e0;
+    font-size: 1.1em;
+}
+
+
+#menu_opciones #observaciones:before{
+    content: url("../../img/observaciones.png");
+}
+
+
+
+#menu_opciones #ventas:before{
+    content: url("../../img/ventas.png");
+}
+
+
+#menu_opciones .icon-menu:before{
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+
+
+
+
+
+
+
+/*****************************/
+/*OBSERVACIONES*/
+.containerObservaciones{
+    margin: 10px 0;
+
+}
+.containerObservaciones .comentario{
+ margin: 0px auto;
+  width:100%;
+   max-width: 500px; 
+  height: auto;
+   margin-left: 50px;
+    border-radius: 10px;
+    padding: 10px 10px;
+    text-align: left;
+    position: relative;
+    /* outline: 1px solid #000; */
+    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px; 
+    
+}
+.containerObservaciones .burbuja:after{
+    content: url("../../img/back.png");
+    display: block;
+    position: absolute;
+    top:15px;
+    margin-left: -27px;
+}
+.containerObservaciones {
+    color:#1c1c1c;
+}
+
+.containerObservaciones .fech{
+    width:100%;
+   max-width: 500px; 
+    margin-left: 50px;
+    text-align: right;
+    height: 30px;
+    position: relative;
+
+    /* outline: 1px solid #000; */
+
+}
+.containerObservaciones .fech .fechObse{
+    right: 40px;
+    color: gray;
+    font-size: 14px;
+    margin-right: 40px;
+}
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+.containerObservaciones .fech .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+  }
+.containerObservaciones .fech #eliminarObs{
+    content: url("../../img/menos.png");
+    position: relative;
+    right: 0px;
+    top:2px; 
+}
+/*FORM*/
+.containerForm{
+    width: 100%;
+    display: none;
+}
+.containerForm table{
+    width: 80%;
+    margin: 10px auto;
+}
+.containerForm table td{
+    padding: 6px 0;
+}
+.containerForm  input, .containerForm table td textarea, .containerForm table td select{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+    background: white;
+}
+.containerForm table td button{
+    margin: 0px 5px;
+}
+
+
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+.containerProspectos table .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+    border: 0px;
+    width: 60px;
+  }
+
+
+.trcheckinp td{
+    text-align: center;
+    display: none;
+    color: red;
+}
+
+/****************************************************/
+/*FOOTER*/
+.contenedorEliminarServicio{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+.contenedorEliminarServicio #eliminarServicio{
+    text-decoration: none;
+    color:#ff0000;
+    font-weight: bold;
+}
+.contenedorEliminarServicio #eliminarServicio:before{
+    content: url("../../img/eliminar.png");
+    position: relative;
+    top:3px;
+    right: 2px;
+}
+
+@media screen and (max-width:792px){
+    
+     /*DATOS DE CLIENTE*/
+   .container{
+    width: 90%;
+    }
+    #datos_cliente table{
+        width: 90%;
+    }
+    #datos_cliente table span{
+        display: block;
+    }
+    #datos_cliente table td{
+        padding: 0px 0;
+    }
+    #datos_cliente table td input{
+        text-align: center;
+    }
+    #datos_cliente table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        /* border: 1px solid grey; */
+        margin-bottom: 10px;
+    }
+    #datos_cliente table th{
+        width: 100%;
+    }
+    
+    #datos_cliente table #tdDesc{
+        display: block;
+    }
+
+    /*DATOS OBSERVACIONES*/
+    .containerObservaciones .comentario{
+        width:70%;
+        /* outline: 1px solid #000; */
+    }
+    .containerObservaciones .fech{
+        /* outline: 1px solid #000; */
+       
+        width: 70%;
+    }
+}
+
+
+@media screen and (max-width:450px){
+    
+   
+    /*DATOS OBSERVACIONES*/
+    .containerObservaciones .comentario{
+        width:80%;
+        margin-left: 30px;
+    }
+    .containerObservaciones .fech{
+        /* outline: 1px solid #000; */
+        margin-left: 20px;
+        width: 90%;
+    }
+   
+
+   
+}

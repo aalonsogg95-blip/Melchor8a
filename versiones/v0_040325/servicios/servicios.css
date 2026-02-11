@@ -1,0 +1,271 @@
+
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+
+/****************************************************************************/
+
+/*MENU DE OPCIONES*/
+.menu_opciones{
+  width: 80%;
+  margin: 50px auto;
+  height: 100%;
+  text-align: center;
+
+}
+.menu_items{
+  display: inline-block;
+  margin: 0px 70px;
+  font-size: 1.1em;
+}
+
+.menu_items-cta{
+  text-decoration: none;
+  color:#0382e0;
+  position: relative;
+}
+.menu_items-cta::before{
+  content: url("../img/anadir.png");
+  position: relative;
+  top: 2px;
+  right: 2px;
+}
+.menu_itemSpan{
+   font-weight: 600;   
+}
+.menu_opciones #serviciostotParr:before{
+    content: url('../img/servicionegro.png');
+    position: relative;
+    top:3px;
+    right: 3px;
+}
+
+
+/*******************************************************************************/
+/* CONTENIDO */
+
+.container{
+  width: 90%;
+  height: 100%;
+    margin: 0 auto;
+    padding: 0.1px 0;
+    /* outline: 1px solid #000; */
+    margin-bottom: 60px;
+    text-align: center;
+    background: white;
+}
+#mostrarServicios{
+  width: 100%;
+  margin: 50px auto;
+  /* outline: 1px solid #000; */
+  border-radius: 20px;
+  box-shadow: 0 0 32px -16px rgba(0,0,0,0.8); 
+}
+
+.container #mostrarServicios .tablaServicios{
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 0 32px -16px rgba(0,0,0,0.4);
+}
+.container #mostrarServicios .tablaServicios th{
+  border: 2px solid #1c1c1c;
+  padding: 5px 0px;
+}
+.container #mostrarServicios .tablaServicios td{
+  border-bottom: 1px solid gray;
+  padding: 4px 0;
+}
+.container .tablaServicios a{
+    text-decoration: none;
+   color: #0382e0;
+}
+.container .tablaServicios .linkServicio:before{
+    content: url('../img/servicio.png');
+    position: relative;
+    top:2px;
+    right: 2px;
+}
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+.container #mostrarServicios .tablaServicios .tdUsuario{
+  color:rgb(129, 128, 128);
+  font-size: 0.9em;
+  display: none;
+  border-bottom: 0px;
+  width: 80px;
+}
+
+/* AGREGAR SERVICIO */
+.container_agregar{
+  display: none;
+  /* outline: 1px solid #000; */
+  }
+ .container_title{
+  text-align: center;
+     margin: 20px 0;
+ }
+ 
+ .container_tabla_form{
+     margin: 0 auto;
+     border-collapse: collapse;
+     /* border: 1px solid #000; */
+ }
+ .container_tabla_form td{
+     text-align: left;
+     padding: 10px 0;
+     /* outline: 1px solid #000; */
+ }
+ 
+ 
+ .container_tabla_form td label{
+     margin-right: 50px;
+     font-size: 1.2em;
+ }
+ 
+ .container_tabla_form td .input_camp, .container_mostrar td input, .container_mostrar td textarea, .documentoForm p input{
+     font-size: 1em;
+     padding: 5px 10px;
+     outline: none;
+     border: 1px solid #000;
+     border-radius: 10px;
+     font-family: inherit;
+     width: 200px;
+     background-color: white;
+ }
+ .container_mostrar td input[type=number]{
+    width: 100px;
+ }
+ .container_tabla_form .tabla_bottones{
+     text-align: center;
+ }
+ 
+ .container_tabla_form .tabla_cta{
+  width: 100px;
+  background: #0382e0;
+  border:0px;
+  color:#fff;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-weight: 500;
+  border-radius: 10px;
+  font-size: 0.9em;
+  font-family: inherit;
+ } 
+
+
+ /*AGREGAR DOCUMENTO*/
+ .documentoForm{
+   /* outline: 1px solid #000; */
+   padding: 10px 0;
+   display: none;
+ }
+ .documentoForm h4{
+  padding: 10px;
+  font-weight: 500;
+}
+.documentoForm p{
+  padding: 10px 0;
+}
+.documentoForm p input[type='text']{
+  padding: 3px 10px;
+}
+
+ .documentoForm button{
+  width: 90px;
+  background: #871f39;
+  border:0px;
+  color:#fff;
+  padding: 4px 5px;
+  cursor: pointer;
+  font-weight: 500;
+  border-radius: 10px;
+  font-size: 0.9em;
+  font-family: inherit;
+  margin-left: 10px;
+}
+
+.tablaServicios .cerosDoc, .tablaServicios .cerosExt{
+  color:gray;
+}
+
+
+@media screen and (max-width:768px){
+
+
+  .menu_opciones .menu_items{
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+  }
+  /*MOSTRAR SERVICIOS*/
+  .container_mostrar table{
+    width: 100%;
+  } 
+ 
+  /*AGREGAR SERVICIO*/
+  .container_tabla_form{
+    width: 90%;
+  }
+
+
+
+}
+
+@media screen and (max-width:450px){
+
+  /*TABLA MOSTRAR*/
+  #mostrarServicios{
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0);
+  }
+  .container_mostrar .tablaServicios{
+    width: 100%;
+    
+  }
+.container_mostrar .tablaServicios tr{
+    display: flex;
+    flex-direction: column;
+    align-items:stretch;
+    border: 1px solid grey;
+    margin-bottom: 10px;
+}
+.container_mostrar .tablaServicios td[data-titulo]{
+    display: flex;
+    border: 0px;
+}
+.container_mostrar .tablaServicios td[data-titulo]::before{
+    content: attr(data-titulo);
+    width: 200px;
+    font-weight: 700;
+}
+.container_mostrar .tablaServicios thead{
+    display: none;
+}
+ 
+  /*AGREGAR SERVICIO*/
+  .container_agregar .container_tabla_form{
+    width: 100%;
+  
+  }
+  .container_agregar .container_tabla_form td label{
+    margin-right: 20px;
+  
+  }
+  .container_agregar .container_tabla_form td .input_camp, .documentoForm p input{
+    width: 100%;
+  }
+ 
+}

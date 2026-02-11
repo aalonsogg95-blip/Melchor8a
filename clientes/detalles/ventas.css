@@ -1,0 +1,951 @@
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+/* *********************************************** */
+/*CANCELAR VENTA*/
+.fondoObservaciones{
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 9;
+    display: none;
+    justify-content: center;
+    align-items: center; 
+}
+.fondoObservaciones .divContenedor{
+   
+    margin: auto;
+    background: #fff;
+    width: 100%;
+    max-width: 450px;
+    min-height: 250px;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    position: relative;
+}
+
+.fondoObservaciones .divContenedor table{
+    text-align: center;
+    margin: 20px auto;
+    width: 100%;
+    height: 100%;
+}
+.fondoObservaciones .divContenedor table th{
+   padding: 20px 0;
+   font-size: 1.4em;
+}
+.fondoObservaciones .divContenedor table td{
+    /* outline: 1px solid #000; */
+}
+.fondoObservaciones .divContenedor td textarea{
+    font-size: 1em;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 400px;
+    background-color: white;
+}
+.fondoObservaciones .divContenedor table td button{
+    width: 100px;
+    margin-top: 20px;
+    background: #0382e0;
+    border:0px;
+    font-family: inherit;
+    color:#fff;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 1em;
+}
+.fondoObservaciones .divContenedor .trVacio td{
+    color:crimson;
+}
+.fondoObservaciones .divContenedor .cerrarCancelacion{
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 1.1em;
+    background-color: crimson;
+    color:white;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+/*******************************************************/
+/*CONTENEDOR DE VENTAS*/
+.containerVentas{
+    /* outline: 1px solid #000; */
+    padding-bottom: 30px;
+}
+
+/*CONTENEDOR DE VENTA*/
+.containerVentas .venta{
+    width: 90%;
+    margin: 40px auto;
+    border-radius: 20px;
+    outline: 2px solid rgb(170, 167, 167);
+    /* box-shadow: 0 0 32px -16px rgba(0,0,0,0.4); */
+    padding-bottom: 20px;
+    position: relative;
+}
+.containerVentas .venta .linkEliminarVenta{
+    content: url('../../img/eliminar.png');
+    position: absolute;
+    top:10px;
+    right: 10px;
+}
+.venta #userVenta{
+    /* outline: 1px solid #000; */
+    position: absolute;
+    left: 10px;
+    top:5px;
+    color:gray;
+    font-weight: bold;
+}
+.venta #userCita{
+    color:gray;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+
+/*VENTA ELIMINADA*/
+.containerVentas .ventaEliminada{
+    opacity: 0.5;
+    display: none;
+}
+/*OCULTAR ICONOS DE VENTA ELIMINADA*/
+.containerVentas .ventaEliminada .linkImprimirPago, 
+.containerVentas .ventaEliminada .linkEditarVenta,
+.containerVentas .ventaEliminada .linkAgregarComp,
+.containerVentas .ventaEliminada  .linkAgregarDoc,
+.containerVentas .ventaEliminada .linkAgregarPago,
+.containerVentas .ventaEliminada .linkEliminarComplemento,
+.containerVentas .ventaEliminada .linkEliminarDocumento,
+.containerVentas .ventaEliminada .checkDoc,
+.containerVentas .ventaEliminada .linkImprimirPago,
+.containerVentas .ventaEliminada .linkEditarPago,
+.containerVentas .ventaEliminada .linkEliminarPago,
+.containerVentas .ventaEliminada .venta_contrato{   
+    display: none;
+}
+
+
+.containerVentas h2{
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+.containerVentas h4{
+    padding: 4px 0;
+    font-size: 1.2em;
+}
+.containerVentas .venta p{
+    font-weight: 600;
+}
+.containerVentas .venta .nohay{
+    font-weight: 400;
+}
+.containerVentas .venta p span{
+    font-weight: 400;
+    margin-right: 20px;
+}
+.container .venta  .obsElimin{
+    font-size: 1em;
+    font-weight: 600;
+    color:rgb(255, 0, 0);
+    
+}
+.containerVentas .descuentoCosto{
+    color:red;
+}
+.venta .linkImprimirPago{
+    content: url('../../img/imprimir.png');
+    position: relative;
+    top:2px;
+    right: 2px;
+}
+.containerVentas .venta td .staPendiente{
+    color:rgb(165, 165, 165);
+}
+.containerVentas .venta td .staResaltar{
+    color:crimson;
+}
+/*CONTENEDOR DE SERVICIO POR SEPARADO*/
+.venta .ventaServicio{
+    /* border: 1px solid #000; */
+    /* border-radius: 20px; */
+    
+    width: 90%;
+    margin: 0px auto;
+    margin-bottom: 30px;
+    padding: 10px 0;
+    position: relative;
+}
+.venta .ventaServicio .linkEliminarDetventa{
+    content: url('../../img/menos.png');
+    position: absolute;
+    top:5px;
+    right: 5px;
+}
+
+
+/*CONTENEDORES INDIVIDUALES DE SECCIONES*/
+.containerVentas fieldset{
+    margin: 0px auto;
+    width: 100%;
+    border-radius: 20px;
+    position: relative;
+    
+}
+.containerVentas fieldset .linkEditarVenta{
+    content: url('../../img/editar.png');
+    position: absolute;
+    top:-2px;
+    right: 10px;
+}
+.containerVentas fieldset .linkGuardarVenta{
+    content: url('../../img/guardar.png');
+    position: absolute;
+    top:-2px;
+    right: 10px;
+    display: none;
+}
+ /*SECCION VENTA DETALLES*/
+ .containerVentas .venta_detalles table{
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+.containerVentas .venta_detalles table td{
+    border-bottom: 1px solid gray;
+    font-weight: 600;
+    padding: 3px 0;
+}
+.containerVentas .venta_detalles table .tdLast{
+    border-bottom: 0px;
+}
+.containerVentas .venta_detalles table .tdLast span{
+    margin-right: 10px;
+}
+.containerVentas .venta_detalles table td span{
+    font-weight: 400;
+}
+.containerVentas .venta_detalles table td input[type='date'], .containerVentas .venta_detalles table td select, .containerVentas .venta_detalles table td input[type='text']{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+}
+
+
+/*SECCION VENTA CITA*/
+.containerVentas .venta_cita table{
+    width: 100%;
+
+    text-align: center;
+    border-collapse: collapse;
+    
+}
+.containerVentas .citaSeparada{
+    position: relative;
+    width: 95%;
+    margin: 10px auto;
+    border: 1px solid rgb(175, 175, 175);
+    border-radius: 20px;
+}
+.containerVentas .venta_cita .linkAgregarCit{
+    color:#0382e0;
+    text-decoration: none;
+}
+.containerVentas .venta_cita .linkAgregarCit:before{
+    content: url('../../img/anadir1.png');
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+.containerVentas .venta_cita table td{
+    border-bottom: 1px solid gray;
+    font-weight: 600;
+    padding: 3px 0;
+}
+.containerVentas .venta_cita table .tdLast{
+    border-bottom: 0px;
+}
+.containerVentas .venta_cita table td span{
+    font-weight: 400;
+}
+
+.containerVentas .venta_cita table td input[type='date'], .containerVentas .venta_cita table td select, .containerVentas .venta_cita table td input[type='text'], .containerVentas .venta_cita table td input[type='time']{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+}
+
+.containerVentas .venta_cita table td select{
+    width: 80px;   
+}
+.containerVentas .venta_cita table td a{
+    color:#0382e0;
+    text-decoration: none;
+    font-weight: 400;
+}
+.containerVentas .venta_cita table td a:before{
+    content: url('../../img/citas1.png');
+    position: relative;
+    top:3px;
+    right: 2px;
+}
+.containerVentas .venta_cita .citForm td{
+    border:0;
+    padding: 6px 0;
+}
+.containerVentas .venta_cita .citForm{
+    display: none;
+}
+.containerVentas .venta_cita .citForm button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+    margin: 0px 5px;
+}
+.containerVentas .venta_cita .linkEliminarCita{
+    content: url('../../img/menos.png');
+    position: absolute;
+    top:1px;
+    right: -16px;
+}
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+.containerVentas .venta_cita table .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+  }
+
+
+
+/*SECCION VENTA COMPLEMENTOS*/
+.containerVentas .venta .linkEliminarComplemento{
+    content: url('../../img/menos.png');
+    position: relative;
+    top:1px;
+    left: 2px;
+
+}
+.containerVentas .venta .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+}
+
+.containerVentas .venta .linkAgregarComp{
+    color:#0382e0;
+    text-decoration: none;
+}
+.containerVentas .venta .linkAgregarComp:before{
+    content: url('../../img/anadir1.png');
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+.containerVentas .venta .compForm{
+    display: none;
+}
+.containerVentas .venta .compForm table{
+    width: 100%;
+}
+.containerVentas .venta .compForm table td{
+    padding: 5px 0;
+}
+.containerVentas .venta .compForm select, .containerVentas .venta .compForm input{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+}
+.containerVentas .venta .compForm input[type='number']{
+    width: 100px;
+    
+}
+
+.containerVentas .venta .compForm button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+    margin: 0px 5px;
+}
+
+
+
+/*SECCION VENTA DOCUMENTOS*/
+.containerVentas .venta .linkEliminarDocumento{
+    content: url('../../img/menos.png');
+    position: relative;
+    top:1px;
+    left: 2px;
+}
+.containerVentas .venta .containerDoc li{
+    display: inline-block;
+    list-style: none;
+}
+.containerVentas .venta .containerDoc label{
+    padding: 0 10px;
+}
+.containerVentas .venta .linkAgregarDoc{
+    color:#0382e0;
+    text-decoration: none;
+}
+.containerVentas .venta .linkAgregarDoc:before{
+    content: url('../../img/anadir1.png');
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+.containerVentas .venta .docForm{
+    display: none;
+}
+.containerVentas .venta .docForm table{
+    width: 100%;
+}
+
+.containerVentas .venta .docForm table td{
+    padding: 5px 0;
+}
+.containerVentas .venta .docForm input{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+}
+.containerVentas .venta .docForm button{
+    width: 100px;
+    background:#0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+    margin: 0px 5px;
+}
+
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+.venta_documentos .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+}
+
+/*SECCION VENTA PAGOS*/
+.containerVentas .venta_pagos .linkAgregarPago{
+    color:#0382e0;
+    margin-top: 20px;
+    text-decoration: none;
+}
+.containerVentas .venta_pagos .linkAgregarPago:before{
+    content: url("../../img/anadir1.png");
+    position: relative;
+    top:2px;
+    right: 1px;
+}
+
+
+/*CONTENEDOR FORMULARIO DE VENTAS*/
+#ventasForm{
+    width: 100%;
+    display: none;
+    /* outline: 1px solid #000; */
+}
+#ventasForm table{
+    width: 70%;
+    margin: 10px auto;
+}
+#ventasForm table th{
+    font-size: 1.2em;
+    
+}
+#ventasForm #formCantidad .cantidadForm th{
+    border-bottom: 1px solid gray;
+    padding-top: 20px;
+    padding-bottom: 5px;
+}
+#ventasForm #formCantidad .cantidadForm p{
+    margin: 5px 0;
+    
+}
+#ventasForm table td{
+    padding: 6px 0;
+}
+#ventasForm #formCantidad{
+    padding: 0;
+    /* outline: 1px solid #000; */
+}
+#ventasForm #formCantidad p{
+    font-weight:700;
+}
+#ventasForm #formCantidad .titNumservicio{
+
+    border-top: 2px solid rgb(180, 179, 179);
+}
+#ventasForm #formCantidad .tdDescuentos{
+    margin-top: 10px;
+    color:red;
+}
+#ventasForm #formCantidad .tdCom{
+    outline: 1px solid #000;
+}
+#ventasForm table td input[type='text'],#ventasForm table td input[type='number'],#ventasForm table td input[type='date'],#ventasForm table td select{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 300px;
+    background: white;
+}
+#ventasForm table td input[type='number']{
+    width: 100px;
+    text-align: center;
+}
+#ventasForm table td input[type='date']{
+    width: 150px;
+}
+#ventasForm table td button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+    margin: 0px 5px;
+}
+
+/*RADIO INPUTS*/
+.radio{
+    font-size: 18px;
+position: relative;
+vertical-align: middle;
+display: inline-block;
+/* padding-right: 30px; */
+font-size: 18px;
+padding: 0px 30px;
+/* outline: 1px solid #000; */
+
+}
+.radio input[type="radio"]{
+display: none;
+}
+.radio span{
+height: 20px;
+width: 20px;
+border-radius: 50%;
+border: 2px solid #0382e0;
+display: block;
+position: absolute;
+left: 0;
+top: 2px;
+}
+.radio span:after{
+content: " ";
+height: 14px;
+width: 14px;
+background-color: #0382e0;
+display: block;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%) scale(0);
+border-radius: 50%;
+transition: 300ms ease-in-out 0s;
+}
+
+.radio input[type="radio"]:checked ~ span:after{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/*CHECKBOX*/
+
+.containerVentas input[type="checkbox"], .cantidadForm input[type="checkbox"], .pagoForm .tableFormPagos td input[type="checkbox"]{
+    appearance:none;
+    -webkit-appearance:none;
+    height: 18px;
+    width:18px;
+    background-color: #fff;
+    border-radius: 5px;
+    outline: none;
+    position: relative;
+    border: 2px solid #0382e0;;
+    margin-left: 30px;
+    margin-right: 5px;
+
+    
+}
+.pagoForm .tableFormPagos td input[type="checkbox"]{
+    border: 1px solid #0382e0;;
+}
+.containerVentas input[type="checkbox"]::after, .cantidadForm input[type="checkbox"]::after, .pagoForm .tableFormPagos td input[type="checkbox"]::after{
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    top:40%;
+    left:50%;
+    transform: translate(-50%, -50%) rotateZ(40deg);
+    display: none;
+    transition: all 0.4s;
+}
+.containerVentas input[type="checkbox"]:checked, .cantidadForm input[type="checkbox"]:checked, .pagoForm .tableFormPagos td input[type="checkbox"]:checked{
+    background-color: #0382e0;;
+}
+.containerVentas input[type="checkbox"]:checked:after, .cantidadForm input[type="checkbox"]:checked:after, .pagoForm .tableFormPagos td input[type="checkbox"]:checked:after{
+display: block;
+}
+/***********************************************/
+/*PAGOS*/
+
+/*MOSTRAR PAGOS*/
+ .venta_pagos .containerPagos{
+    width: 95%;
+    margin: 10px auto;
+    }
+    .venta_pagos .containerPagos table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+       
+    }
+    .venta_pagos .containerPagos table th{
+        padding: 3px 0;
+        border: 2px solid gray;
+    }
+    .venta_pagos .containerPagos table .thEditar{
+        border-right: 0px;
+    }
+    .venta_pagos .containerPagos table .thEliminar{
+        border-left: 0px;
+    }
+    .venta_pagos .containerPagos table td{
+        
+        border-bottom: 1px solid gray;
+    }
+    .venta_pagos .containerPagos table .linksPagos{
+       border: 0px;
+
+    }
+    .venta_pagos .containerPagos table td .linkEliminarPago{
+        content: url('../../img/menos.png');
+     
+    }
+    .venta_pagos .containerPagos table .tdEditar{
+        width: 40px;
+    }
+    .venta_pagos .containerPagos table td .linkEditarPago{
+        content: url('../../img/editar.png');
+        
+    }
+    .venta_pagos .containerPagos table td .linkGuardarPago{
+        content: url('../../img/guardar.png');
+        display: none;
+    }
+    .venta_pagos .containerPagos table td .linkImprimirPago{
+        content: url('../../img/imprimir.png');
+        position: relative;
+        top:2px;
+        right: 4px;
+        /* outline: 1px solid #000; */
+    }
+     /*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+     .venta_pagos .containerPagos table .tdUsuario{
+        color:rgb(129, 128, 128);
+        font-size: 0.9em;
+        display: none;
+        border: 0px;
+        width: 60px;
+    }
+
+   
+     
+    .venta_pagos .containerPagos table td input[type="checkbox"]{
+        top:4px;
+        border: 1px solid #0382e0;
+    }
+    .venta_pagos  .pResto{
+    
+        color:gray;
+        font-weight: bold;
+    }
+
+    /*FORM EDITAR*/
+    .venta_pagos .containerPagos table td input[type='date'], .venta_pagos .containerPagos table td input[type='number'], .venta_pagos .containerPagos table td select{
+        font-size: 0.9em;
+        padding: 4px 10px;
+        outline: none;
+        border: 1px solid #1c1c1c;
+        border-radius: 10px;
+        font-family: inherit;
+        width: 150px;
+        background: white;
+    }
+    .venta_pagos .containerPagos table td input[type='number']{
+        width: 100px;
+    }
+    
+
+/*FORMULARIO PAGO*/
+.pagoForm{
+    display: none;
+}
+.pagoForm .tableFormPagos {
+    margin: 10px auto;
+    width: 50%;
+    /* outline: 1px solid #000; */
+}
+.pagoForm .tableFormPagos td{
+    /* outline: 1px solid #000; */
+    padding: 5px 0;
+    text-align: left;
+}
+.pagoForm .tableFormPagos .numTarjeta{
+    display: none;
+}
+
+.pagoForm .tableFormPagos td input[type='text'],.pagoForm .tableFormPagos td input[type='number'],
+.pagoForm .tableFormPagos td select,.pagoForm .tableFormPagos td input[type='date']{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+    background: white;
+}
+.pagoForm .tableFormPagos td input[type='number']{
+    width: 100px;
+}
+.pagoForm .tableFormPagos .tdbotonesPagos{
+    text-align: center;
+}
+.pagoForm .tableFormPagos td button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+    margin: 0px 5px;
+    
+}
+
+/****************************/
+/*CONTRATO*/
+.venta_contrato a{
+    color:#0382e0;
+    margin: 10px;
+    text-decoration: none;
+}
+.venta_contrato a:BEFORE{
+    content: url('../../img/imprimir.png');
+    position: relative;
+    top:2px;
+    right: 2px;
+}
+
+.venta_contrato .solicitudvisa:before{
+    content: url('../../img/solicitudVisa.png');
+    position: relative;
+    top:2px;
+    right: 2px;
+}
+
+
+
+@media screen and (max-width:768px){
+    
+ 
+    
+    
+}
+
+
+@media screen and (max-width:450px){
+   
+    /*CANCELAR VENTA*/
+    .fondoObservaciones .divContenedor{
+        width: 90%;
+        max-width: 350px;
+            min-height: 200px;
+    }
+    .fondoObservaciones .divContenedor table th{
+        padding: 5px 0;
+       
+     }
+    .fondoObservaciones .divContenedor td textarea{
+        font-size: 1em;
+        padding: 5px 10px;
+        width: 90%;
+ 
+    }
+
+    /*DATOS SERVICIO*/
+ .ventaServicio{
+    /* outline: 1px solid #000; */
+ }
+    .ventaServicio table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        /* border: 1px solid grey; */
+        margin-bottom: 10px;
+    }
+    .ventaServicio table .tdVenci{
+        display: block;
+    }
+    .containerVentas fieldset{
+        padding: 10px 0;
+    }
+
+    
+
+  /*DATOS PAGOS*/
+  .pagoForm{
+        /* outline: 1px solid #000; */
+        width: 100%;
+    }
+    .pagoForm .tableFormPagos{
+        width: 100%;
+        /* outline: 1px solid #000; */
+    
+    }
+    .pagoForm .tableFormPagos tr{
+        
+            border: 0px;
+        margin-bottom: 0px;
+    }
+    .pagoForm .tableFormPagos td{
+        display:block;
+        
+    }
+    
+  .containerPagos{
+    width: 100%;
+        
+    }
+    
+    .containerPagos table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        border: 1px solid grey;
+        margin-bottom: 10px;
+    }
+    .containerPagos table td[data-titulo]{
+        display: flex;
+        border: 0px;
+    }
+    .containerPagos table td[data-titulo]::before{
+        content: attr(data-titulo);
+        width: 120px;
+        font-weight: 700;
+    }
+    .venta_pagos .containerPagos table td .linkImprimirPago{
+        width: 19px;
+        height: 19px;
+       
+    }
+
+    .containerPagos table thead{
+        display: none;
+    }
+    .containerPagos table .linksPagos a{
+        margin: 0 10px;
+        padding: 5px 0;
+    }
+    .containerPagos table .trResto{
+        border: 0px;
+    }
+
+    /*CHECKBOX*/
+
+.containerVentas input[type="checkbox"], .cantidadForm input[type="checkbox"], .pagoForm .tableFormPagos td input[type="checkbox"]{
+    height: 16px;
+    width:16px; 
+}
+.pagoForm .tableFormPagos td input[type="checkbox"]{
+    border: 1px solid black;
+}
+.containerVentas input[type="checkbox"]::after, .cantidadForm input[type="checkbox"]::after, .pagoForm .tableFormPagos td input[type="checkbox"]::after{
+    width: 4px;
+    height: 8px;
+}
+
+
+   
+}

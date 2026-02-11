@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' >
+    <!--<meta name="viewport" content="width=device-width,initial-scale=1.0">
+    -->
+    <title>Melchor Ochoa</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="inicio.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="jquery/jquery-3.5.1.min.js"></script>
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='img/melchor.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+   <!-- LOGO -->
+    <div class='header_imagen'>
+        <img src="img/logo_melchor8a.png" class="header_img">
+    </div>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Bienvenida <span id='usuario'></span></h1>
+    </div>
+    
+    <!-- BOTON SALIR -->
+   
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()'></a>
+    </div>
+   
+  </header>
+  <!--FECHA -->
+  <div class="fecha">
+        <h3 id="ubicacion"> </h3>
+      <h2 id='fecha'> </h2>
+  </div>
+  
+   
+   <!-- CONTENIDO-->
+    <section class='container'>
+        
+        <div class='container_item' id='ventas'>
+            <div class='container_imagen'><a href="clientes/clientes.html">
+                <img src="img/clientes.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle">
+                <a href="clientes/clientes.html" class='container_cta'>Clientes</a>
+            </div>
+        </div>
+
+        <div class='container_item' id="citas">
+            <div class='container_imagen'><a href='citas/citas.html'>
+                <img id='servicioImg' src="img/citas.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="citas/citas.html" class='container_cta'>Citas</a>
+            </div>
+        </div>
+        
+        <div class='container_item' id="servicios">
+            <div class='container_imagen'><a href='servicios/servicios.html'>
+                <img id='servicioImg' src="img/servicios.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="servicios/servicios.html" class='container_cta'>Servicios</a>
+            </div>
+        </div>
+
+        <!-- <div class='container_item' id="servicios">
+            <div class='container_imagen'><a href='formatos/formatos.html'>
+                <img id='servicioImg' src="img/formatos.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="formatos/formatos.html" class='container_cta'>Formatos</a>
+            </div>
+        </div>    -->
+    
+        <div class='container_item' id="pagos">
+            <div class='container_imagen'><a href='pagos/pagos.html'>
+                <img id='servicioImg' src="img/pagos.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="pagos/pagos.html" class='container_cta'>Pagos</a>
+            </div>
+        </div>
+
+
+        <div class='container_item' id="estadisticas">
+            <div class='container_imagen'><a href='estadisticas/estadisticas.html'>
+                <img id='servicioImg' src="img/estadisticas.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="estadisticas/estadisticas.html" class='container_cta'>Estadisticas</a>
+            </div>
+        </div>
+
+        <div class='container_item' id="gastos">
+            <div class='container_imagen'><a href='gastos/gastos.html'>
+                <img id='servicioImg' src="img/gastos.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="gastos/gastos.html" class='container_cta'>Gastos</a>
+            </div>
+        </div>
+    
+        <div class='container_item' id="corte">
+            <div class='container_imagen'><a href='corte/corte.html'>
+                <img id='servicioImg' src="img/cortes.png" class="container_img"></a>
+            </div>
+            <div class="container_subtitle" >
+                <a href="corte/corte.html" class='container_cta'>Corte de caja</a>
+            </div>
+        </div>
+    
+    
+    </section>
+
+    
+   
+   
+   
+    
+</body>
+</html>
+<!-- <script src="jquery/cargarDatos.js"></script> -->
+<script src="jquery/fecha.js"></script>
+<script type="text/javascript">
+
+    //EJECUTAR AL CARGAR EL DOCUMENTO
+    $(document).ready(function(){
+     
+        validarUsuario();
+        fecha();
+         cargarServiciosLocalInicio();
+    }); 
+    
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let ubicacion=localStorage.getItem("ubicacionMelchor");
+
+    //CARGAR SERVICIOS AL LOCALSTORAGE
+    //SERVICIOS
+    function cargarServiciosLocalInicio(){
+        
+        let geServicios=localStorage.getItem("serviciosMelchor");
+            
+            //VALIDAR SI PRODUCTOS ESTA CREADO EN LOCALSTORAGE
+            if(geServicios== null){
+                //NO ESTA CREADO
+                
+                $.ajax({
+                    type:'POST',
+                    url:'cargar_serviciosLocal.php',
+                    data:{ubicacion},
+                    success:function(respro){
+                        let servicios = eval(respro);
+                        
+                    localStorage.setItem('serviciosMelchor', JSON.stringify(servicios));//CREAR LOCALSTORAGE (PRODUCTOS)
+                    }
+                });
+                
+            }else{
+                //SI ESTA CREADO     
+            }
+    }
+    //////////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+        if(usuario==null){
+            window.location.href='index.html';
+        }else{
+            document.querySelector('#usuario').textContent=usuario;
+            
+            if(usuario=="admin"){
+                //OCULTAR INFORMACION NO ADMIN
+                $("#estadisticas").show();
+                $("#servicios").show();
+                $("#corte").show();
+            }else{
+                document.querySelector('#ubicacion').textContent=ubicacion+", Jalisco";
+            }
+        }
+        
+    }
+
+    //CERRAR SESION
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+         localStorage.removeItem("serviciosMelchor");
+         localStorage.removeItem("ubicacionMelchor");
+        window.location.href='index.html';
+    }
+
+</script>

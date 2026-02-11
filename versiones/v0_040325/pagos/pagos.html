@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Pagos</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="pagos.css">
+    <link rel="stylesheet" href="../ventanas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../jquery/jquery-3.5.1.min.js"></script>
+
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../img/pagos.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Pagos</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="pagos.html" class='menu_item'>/Pagos</a>
+   </nav>
+
+   <!-- FORMULARIO BUSCAR POR FECHA -->
+        <div class="form_buscarFecha">
+            <table>
+                <tr>
+                    <td class="radFecha"><label class='radio'>
+                        <input type='radio'  name='fech'
+                        value='1' id='Local' onclick="mostrarFecha()" >
+                        <span></span>Por fecha
+                        </label></td>
+                    <td class="radMes"><label class='radio'>
+                        <input type='radio'  name='fech'
+                        value='2' id='Local' onclick="mostrarFecha()" checked>
+                        <span></span>Por mes
+                        </label></td>
+                </tr>
+                <tr>
+                    <td colspan="2" id="tdFecha">
+                        <label for="">Fecha: </label>
+                        <input type="date" id="fieldFecha"> <button onclick="filtro()">Buscar</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" id="tdMes">
+                        <label for="">Mes: </label>
+                        <select id="fieldMes">
+                            <option value="1">Enero</option>
+                            <option value="2">Febrero</option>
+                            <option value="3">Marzo</option>
+                            <option value="4">Abril</option>
+                            <option value="5">Mayo</option>
+                            <option value="6">Junio</option>
+                            <option value="7">Julio</option>
+                            <option value="8">Agosto</option>
+                            <option value="9">Septiembre</option>
+                            <option value="10">Octubre</option>
+                            <option value="11">Noviembre</option>
+                            <option value="12">Diciembre</option>
+                          </select>  
+
+                          <select id="fieldAno">
+                            <option value="2022">2022</option>
+                            <option value="2023">2023</option>
+                            <option value="2024">2024</option>
+                            <option value="2025">2025</option>
+                          </select>  
+                          
+                          <button onclick="filtro()">Buscar</button>
+                    </td>
+                </tr>
+                <tr>
+                    
+                </tr>
+            </table>
+        </div>
+
+        <!-- FILTRO POR EMPLEADA -->
+        <div class="contenedorEmpleadas">
+
+        </div>
+   
+
+  
+   
+    <!-- INDICADORES -->
+    <nav class='indicadores'>
+        <ul>
+            <li><p class="iconFecha icon">Fecha: <span id='IndiFech'></span></p></li>
+            <li><p class="iconPago icon">Pagos totales: <span id="IndiPagos"></span></p></li>
+            <li><p class="iconIngre icon">Ingresos: <span id="IndiIngre"></span></p></li>
+        </ul>
+    </nav>
+   
+
+   <!-- CONTENIDO -->
+   <section class="container" id='content'>
+       <!-- <div class="container_depositos" id='mostrardepositos'>
+           
+       </div> -->
+   </section>
+
+   <!-- /////////////////////////// -->
+  <!-- VENTANA MODAL GENERAL -->
+  <div class="modal_confirmado" id='modal'>
+    <p class='modal_text'></p>
+</div>
+
+
+
+    
+    
+    
+    <script src="../jquery/ventanas.js"></script>
+    <script src="../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    //EJECUTAR AL CARGAR EL DOCUMENTO
+    $(document).ready(function(){
+        
+        
+        
+         validarUsuario();
+        //  cargarPagos();
+         setTimeout(()=>{
+            cargarPagos();
+         },1000);
+        // buscarPagos();
+         fecha();
+        
+        
+    }); 
+
+
+    //VARIABLES
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let container= document.querySelector('.container');
+    let contenedorEmpleadas= document.querySelector('.contenedorEmpleadas');
+    let pagos=[];
+    
+
+    
+
+
+    function cargarPagos(){
+        $.ajax({
+				type:'POST',
+                beforeSend: function() { Spinner()},
+                 complete: function() { mostrarFecha()},
+                data:{usuario},
+				url:'cargar_pagos.php',
+				success:function(resp){
+                   pagos= eval(resp);
+            
+                },
+           });
+    }
+
+    function mostrarFecha(){
+        let radio=document.querySelector(".radio input[type='radio']:checked").value;
+        if(radio==1){
+            $("#tdFecha").show();
+            $("#tdMes").hide();
+        }else if(radio==2){
+            $("#tdMes").show();
+            $("#tdFecha").hide();
+        }
+
+
+        let date = new Date();
+        let output = date.getFullYear() +"-"+ String(date.getMonth() + 1).padStart(2, '0')  + '-' + String(date.getDate()).padStart(2, '0');
+        //MOSTRAR FECHA ACTUAL
+        document.querySelector("#fieldFecha").value=output;
+        //MOSTRAR MES ACTUAL
+        document.querySelector("#fieldMes").value=date.getMonth() + 1;
+        document.querySelector("#fieldAno").value=date.getFullYear();
+        filtro();
+    }
+
+
+
+    function filtro(){
+
+        let pagosFiltro=[];
+        let pagosFiltroUser=[];
+        let inp=document.querySelector(".radio input[type='radio']:checked").value;
+     
+        let fecha;
+        if(inp==1){
+            //PAGOS POR FECHA
+            let fieldFecha= document.querySelector('#fieldFecha').value;
+            pagosFiltro=pagos.filter(p=>p.fecha==fieldFecha);
+                    let dia= fieldFecha.substr(8,2);
+                    let mes= fieldFecha.substr(5,2);
+                    let anual= fieldFecha.substr(0,4);
+                    fecha=dia+"/"+mes+"/"+anual;
+        }else{
+            //PAGOS POR MES
+            let fieldMes= parseInt(document.querySelector('#fieldMes').value);
+            let fieldAnual= parseInt(document.querySelector('#fieldAno').value);
+            let meses=["", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            pagosFiltro=pagos.filter(p=>p.mes==fieldMes && p.anual==fieldAnual);
+            fecha=meses[fieldMes]+" de "+fieldAnual;
+        }
+
+        document.querySelector("#IndiFech").textContent=fecha;
+        
+
+
+        //FILTRO POR EMPLEADA
+        if(usuario=="admin"){
+            let labelEmp=document.querySelector('.radEmp');
+             
+            if(labelEmp!=null){
+                let emp=document.querySelector(".radEmp input[type='radio']:checked").value;
+                if(emp==1){
+                    pagosFiltroUser=pagosFiltro;
+                    }else{
+                    
+                    let resultPagos=pagosFiltro.forEach((element, i)=>{
+                        let det=element.detPago.filter(ep=>ep.usuario==emp);
+                        if(det.length>0){
+                        
+                        let pago={
+                                "fecha":element.fecha,
+                                "mes":element.mes,
+                                "fechaFormat":element.fechaFormat,
+                                "anual":element.anual,
+                                "detPago":det,  
+                            };
+                            pagosFiltroUser.push(pago);
+                        }
+                    });
+                
+                    }
+                }
+        }else{
+            pagosFiltroUser=pagosFiltro;
+        }
+
+         
+     
+
+         mostrarPagos(pagosFiltroUser);
+    }
+
+    //MOSTRAR PAGOS
+    function mostrarPagos(pagosFiltro){
+        limpiarHtml();
+        let totalIngresos=0, totalPagos=0;
+        if(pagosFiltro.length>0){
+            //SI HAY
+            let table = document.createElement('table');
+                table.classList.add("tablaPagos");
+
+            let thead= document.createElement('thead');
+                thead.innerHTML=`<tr>
+                                    <th>Cliente</th>
+                                    <th>Telefono</th>
+                                    <th>Servicio</th>
+                                    <th>Cantidad</th>
+                                    <th>Tipo</th>
+                                    <th>Num</th>
+                                    <th>Verificación</th>
+                                </tr>`;
+            table.appendChild(thead);
+            container.appendChild(table);
+            let tbody= document.createElement('tbody');
+            
+            for(f=0; f<pagosFiltro.length; f++){
+         
+                        let tr0= document.createElement('tr');
+                        tr0.innerHTML=`<td colspan='2' class='titleFecha'>${pagosFiltro[f].fechaFormat}</td>`;
+                        tbody.appendChild(tr0);
+                        totalPagos+=(pagosFiltro[f].detPago).length;
+
+                    for(d=0; d<(pagosFiltro[f].detPago).length; d++){
+                        let {nombre, cantidad, num, servicio, telefono, fechaPag, verificacion,tipo, idpago, idventaDet, usuario, costoServicio}=pagosFiltro[f].detPago[d];
+
+
+                        if(verificacion==1){
+                            totalIngresos+=parseInt(cantidad);
+                        }
+                    
+
+                        let cantidadFormat=new Intl.NumberFormat().format(cantidad);
+                        if(tipo==1){
+                            tipo="Efectivo";
+                        }else{
+                            tipo="Tarjeta";
+                        }
+
+                        if(verificacion==1){
+                            verificacion=`<input type='checkbox' id='verificacion${idventaDet}' onclick='statusVerificacion(${idpago},${idventaDet}, ${costoServicio})' checked>`;
+                        }else{
+                            verificacion=`<input type='checkbox' id='verificacion${idventaDet}' onclick='statusVerificacion(${idpago},${idventaDet}, ${costoServicio})'>`;
+                        }
+
+                        let cliente=JSON.stringify(pagosFiltro[f].detPago[d]);
+
+                        let tr1= document.createElement('tr');
+                        tr1.innerHTML=`
+                            <td><a href='#/' onclick='clienteSeleccionado(${cliente})'>${nombre}</a></td>
+                            <td>${telefono}</td>
+                            <td>${servicio}</td>
+                            <td>$${cantidadFormat}</td>
+                            <td>${tipo}</td>
+                            <td>${num}</td>
+                            <td>${verificacion}</td>
+                            <td class='tdUsser'>${usuario}</td>
+                        `;
+                        tbody.appendChild(tr1); 
+                 
+                }
+                
+                     
+            }
+            table.appendChild(tbody);
+
+            let TotalIngresos=new Intl.NumberFormat().format(totalIngresos);
+            document.querySelector('#IndiPagos').textContent=totalPagos;
+            document.querySelector('#IndiIngre').textContent="$"+TotalIngresos;
+
+
+        }else{
+            //NO HAY
+            let p = document.createElement("p");
+            p.classList.add("nohay");
+            p.textContent="No hay pagos registrados";
+            container.appendChild(p);
+
+            document.querySelector('#IndiPagos').textContent=0;
+            document.querySelector('#IndiIngre').textContent="$0";
+        }
+    }
+
+    //SPINNER DE CARGANDO
+    function Spinner(){
+        const divSpinner = document.createElement('div');
+        divSpinner.classList.add('spinner');
+        divSpinner.innerHTML=`
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>`;
+        container.appendChild(divSpinner);
+    }
+
+    function limpiarHtml(){
+        while(container.firstChild){
+            container.removeChild(container.firstChild);
+        }
+    }
+
+    function statusVerificacion(idpago,idventaDet, costoServicio){
+        let fieldVerificacion= document.querySelector('#verificacion'+idventaDet);
+        if(fieldVerificacion.checked){
+            fieldVerificacion=1;
+        }else{
+            fieldVerificacion=0;
+        }
+
+
+        $.ajax({
+				type:'POST',
+                data:{usuario, fieldVerificacion, idpago, idventaDet, costoServicio},
+				url:'status_verificacion.php',
+				success:function(resp){
+                    let resultado = eval(resp);
+                    if(resultado>0){
+                        ventanasModales("bien","Pago actualizado");
+                    }else{
+                        ventanasModales("erro","Pago no actualizado");
+                    }
+                    cargarPagos();
+                },
+           });
+
+    }
+
+      //CLIENTE SELECCIONADO
+      function clienteSeleccionado(cliente){
+        let client=JSON.stringify(cliente);
+        localStorage.setItem('clienteSeleccionadoMelchor',client);
+        window.location.href='../clientes/detalles/detalles_cliente.html';
+    }
+
+    ////////////////////////////////////////////////////////////////////////
+    //CARGAR EMPLEADAS
+    function cargarEmpleadas(){
+        $.ajax({
+            type:'POST',
+            
+            url:'cargar_empleadas.php',  
+            success:function(respo){
+                    let empleadas=eval(respo);
+
+                    let li=document.createElement('li');
+                        li.innerHTML=`<label class='radEmp'>
+                        <input type='radio'  name='emp'
+                        value='1' onclick='filtro()' checked>
+                        <span></span>Todos
+                        </label>`;
+                    contenedorEmpleadas.appendChild(li);
+
+
+                    for(e=0; e<empleadas.length; e++){
+
+                        let lil=document.createElement('li');
+                            lil.innerHTML=`<label class='radEmp'>
+                            <input type='radio'  name='emp'
+                            value='${empleadas[e]}' onclick='filtro()'>
+                            <span></span>${empleadas[e]}
+                            </label>`;
+                        contenedorEmpleadas.appendChild(lil);
+                    }
+            }
+        });
+        
+    }
+  
+
+      //////////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+            if(usuario==null){
+                cerrarSesion();
+            }else{
+                if(usuario=="admin"){
+                    cargarEmpleadas();
+                }
+            }
+            document.querySelector('#usuarioCerrar').textContent=usuario;
+
+            
+        }
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../index.html';
+    }
+
+</script>

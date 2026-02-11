@@ -1,0 +1,339 @@
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+/*******************************************/
+.container{
+    width: 80%;
+    height: 100%;
+    margin: 40px auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+    border-radius: 20px;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.3);
+    padding-bottom: 30px;
+}
+.contain{
+    width: 70%;
+    padding-bottom: 10px;
+}
+.container h3{
+    padding: 10px 0;
+    font-size: 1.3em;   
+}
+.container .nohay{
+    color: crimson;
+    font-size: 0.7;
+    padding: 10px 0;
+}
+.container .linkAgregar{
+    color:#0382e0;
+    margin-top: 20px;
+    text-decoration: none;
+}
+.container .linkAgregar:before{
+    content: url("../../img/anadir.png");
+    position: relative;
+    top:3px;
+    right: 1px;
+}
+
+
+
+/*DATOS DE SERVICIO*/
+#datos_servicio table{
+    width: 99%;
+    margin: 0 auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+    
+}
+#datos_servicio table th{
+    padding: 10px 0;
+    font-size: 1.3em;
+    
+}
+#datos_servicio table td{
+    padding: 7px 0;
+    font-size: 1.1em;
+    font-weight: 700;
+    /* outline: 1px solid #000; */
+}
+#datos_servicio table td span{
+    font-size: 1em;
+    font-weight: 400;
+}
+#datos_servicio table td a{
+    content: url('../../img/editar.png');
+    position: relative;
+    top:2px;
+    left: 10px;
+}
+#datos_servicio table td input, #datos_servicio table td select{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+    background-color: white;
+}
+#datos_servicio table td input[type='number']{
+    width: 100px;
+}
+#datos_servicio table td .fieldShort{
+    width: 150px;
+}
+#datos_servicio table td .fieldLong{
+    width: 250px;
+}
+
+#datos_servicio table td button, .containerForm table td button, .containerPagos .containerForm button{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+} 
+
+#datos_servicio #btnEditar{
+    display: none;
+}
+
+
+/*ICONOS*/
+#iconDescuentos:before{
+    content: url('../../img/descuentos.png');
+    position: relative;
+    top:4px;
+    right: 2px;
+}
+#iconExtras:before{
+    content: url('../../img/extras.png');
+    position: relative;
+    top:4px;
+    right: 2px;
+}
+#iconDocumentos:before{
+    content: url('../../img/documentos.png');
+    position: relative;
+    top:4px;
+    right: 2px;
+}
+
+/*FORM*/
+.containerForm{
+    width: 100%;
+    display: none;
+}
+.containerForm table{
+    width: 80%;
+    margin: 10px auto;
+}
+.containerForm table td{
+    padding: 6px 0;
+}
+.containerForm  input, .containerForm table td textarea, .containerForm table td select,.containerServiciosVend table td select, .containerServiciosVend td input[type=date], .containerServiciosVend input[type='text'], .tablaComplementos td input{
+    font-size: 0.9em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+    background: white;
+}
+.tablaComplementos td input[type='number']{
+    width: 100px;
+}
+.containerForm table td button{
+    margin: 0px 5px;
+}
+
+
+/*DOCUMENTOS*/
+.containerDocumentos{
+    padding: 10px 0;
+}
+ .linkEliminar{
+    content: url("../../img/eliminar1.png");
+    position: relative;
+    left: 2px;
+    top:-1px;
+}
+
+
+
+/*extras*/
+#extrasForm table, #descuentosForm table{
+    /* border: 1px solid #000; */
+    width: 40%;
+}
+#extrasForm table .field, #descuentosForm table .field{
+    text-align: left;
+    padding-left: 20px;
+}
+#extrasForm table input[type=number], #descuentosForm table input[type=number]{
+    width: 100px;
+}
+/* .tablaComplementos{
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+.tablaComplementos th{
+    border: 2px solid #000;
+}
+.tablaComplementos td{
+    border: 1px solid #000;
+}
+.tablaComplementos .linksComp{
+    width: 60px;
+    border: 0px;
+}
+.tablaComplementos td .editarLink{
+    content: url('../img/editar.png');
+}
+.tablaComplementos td .guardarLink{
+    content: url('../img/guardar.png');
+    display: none;
+}
+.tablaComplementos td .eliminarLink{
+    content: url('../img/eliminar.png');
+} */
+
+
+
+
+/****************************************************/
+/*FOOTER*/
+.contenedorEliminarServicio{
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+}
+.contenedorEliminarServicio #eliminarServicio{
+    text-decoration: none;
+    color:#ff0000;
+    font-weight: bold;
+}
+.contenedorEliminarServicio #eliminarServicio:before{
+    content: url("../../img/eliminar.png");
+    position: relative;
+    top:3px;
+    right: 2px;
+}
+
+
+
+
+@media screen and (max-width:768px){
+   /*DATOS DE SERVICIO*/
+   .container{
+       width: 90%;
+   }
+    #datos_servicio table{
+        width: 90%;
+    }
+    #datos_servicio table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        /* border: 1px solid grey; */
+        margin-bottom: 10px;
+    }
+    #datos_servicio table th{
+        width: 100%;
+    }
+    
+    #datos_servicio table #tdDesc{
+        display: block;
+    }
+
+    /*DOCUMENTOS*/
+    .containerDocumentos{
+        width: 90%;
+    }
+    /*COMPLEMENTOS*/
+    .tablaComplementos{
+        width: 100%;
+    }
+
+}
+
+@media screen and (max-width:450px){
+    
+
+    /*DATOS DE CLIENTE*/
+    #datos_servicio table td input, textarea{
+        width: 100%;
+    }
+
+    /*COMPLEMENTOS*/
+   .tablaComplementos{
+        width: 90%;
+        
+    }
+    .tablaComplementos tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        border: 1px solid grey;
+        margin-bottom: 10px;
+    }
+    .tablaComplementos td[data-titulo]{
+        display: flex;
+        border: 0px;
+    }
+    .tablaComplementos td[data-titulo]::before{
+        content: attr(data-titulo);
+        width: 150px;
+        text-align: left;
+        margin-left: 30px;
+        font-weight: 700;
+    }
+    .tablaComplementos thead{
+        display: none;
+    }
+    .tablaComplementos .linksComp{
+        width: 100%;
+        padding: 5px 0px;
+    }
+    .tablaComplementos .linksComp a{
+        margin: 0 10px;
+    }
+    
+    .tablaComplementos td input{
+        width: 100%;
+         margin: 2px 0px;  
+     
+    }
+    /*AGREGAR COMPLEMENTOS*/
+    #complementoForm table{
+        width: 90%;
+        /* outline: 1px solid #000; */
+    }
+    #complementoForm table td input{
+        width: 100%;
+    }
+}

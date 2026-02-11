@@ -1,0 +1,187 @@
+
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+
+
+/********************************************/
+/*FORMULARIO BUSCAR*/
+.formFechas{
+    width: 90%;
+    height: 100%;
+    margin: 20px auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+}
+.formFechas ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 10px 0;
+}
+.formFechas ul li label{
+    font-size: 1.2em;
+    margin-right: 10px;
+    margin-left: 30px;
+}
+.formFechas ul li input, .formFechas ul li select{
+    font-size: 1em;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+
+}
+.formFechas p button{
+    width: 100px;
+    margin-top: 20px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: inherit;
+}
+
+/***************************************************/
+/*CONTENEDOR RESULTADO FECHAS*/
+.contentFechas{
+    text-align: center;
+    width: 90%;
+    margin: 40px auto;
+}
+.contentFechas ul li{
+    display: inline-block;
+    list-style: none;
+    padding: 5px 20px;
+    font-size: 1.1em;
+}
+.contentFechas ul li input{
+    font-size: 1em;
+    padding: 5px 8px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 100px;
+    text-align: center;
+    background: white;
+}
+.contentFechas p{
+    margin-top: 20px;
+}
+.contentFechas p a{
+    width: 100px;
+    margin-top: 20px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: inherit;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+
+
+
+/***************************************************/
+/*CONTAINER CORTES*/
+.container{
+    width: 90%;
+    /* outline: 1px solid #000; */
+    margin: 0px auto;
+    background: white;
+    margin-bottom: 40px;
+    text-align: center;
+    padding: 1px 0;
+}
+.container h2{
+    margin: 20px 0;
+}
+.container table{
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.4);
+}
+.container table th{
+    border: 2px solid #1c1c1c;
+    padding: 5px 0px;
+}
+.container table td{
+    border-bottom: 1px solid gray;
+    padding: 4px 0;
+}
+.container table td a{
+    content: url('../img/menos.png');
+}
+.container .nohay{
+    color:crimson;
+    margin: 70px 0;
+}
+
+
+/**********************************************************/
+
+ @media screen and (max-width:768px){
+
+    
+      /*MOSTRAR CORTES*/
+      .container{
+        box-shadow: 0 0 32px -16px rgba(0,0,0,0);
+    }
+    .container table{
+        width: 100%;
+        
+    }
+    .container table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        border: 1px solid grey;
+        margin-bottom: 10px;
+    }
+    .container table td[data-titulo]{
+        display: flex;
+        border: 0px;
+    }
+    .container table td[data-titulo]::before{
+        content: attr(data-titulo);
+        width: 200px;
+        font-weight: 700;
+    }
+    .container table thead{
+        display: none;
+    }
+
+    
+  
+  }
+  
+  @media screen and (max-width:450px){
+  
+  }

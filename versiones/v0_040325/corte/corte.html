@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Cortes</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="corte.css">
+    <link rel="stylesheet" href="../ventanas.css">
+    <link rel="stylesheet" href="../spinner.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../jquery/jquery-3.5.1.min.js"></script>
+
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../img/cortes.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Cortes</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="corte.html" class='menu_item'>/Cortes</a>
+   </nav>
+
+
+   <!-- FORMULARIO DE FECHAS -->
+   <div class="formFechas">
+       <form id="form">
+    <ul>
+        <li><label for="">Fecha inicio</label><input type="date" id="fieldFechaIni" required></li>
+        <li><label for="">Fecha Fin</label><input type="date" id="fieldFechaFin" required></li>
+        <li><label for="">Empleada</label>
+            <select name="" id="fieldEmpleada" required>
+            <option value="0">Seleccionar...</option>
+            
+        </select></li>
+    </ul>
+    <p><button onclick="buscarDatos()">Buscar</button></p>
+    </form>
+    
+   </div>
+
+   <!-- MOSTRAR RESULTADO DE FECHAS -->
+   <div class="contentFechas">
+
+   </div>
+
+   <!-- CONTENIDO -->
+   <section class="container">
+       
+   </section>
+
+   <!-- /////////////////////////// -->
+  <!-- VENTANA MODAL GENERAL -->
+  <div class="modal_confirmado" id='modal'>
+    <p class='modal_text'></p>
+</div>
+
+
+
+    
+    
+    
+    <script src="../jquery/ventanas.js"></script>
+    <script src="../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    //EJECUTAR AL CARGAR EL DOCUMENTO
+    $(document).ready(function(){
+        
+        validarUsuario();
+        // mostrarFormularioRadio();
+        // buscarPagos();
+        fecha();
+         cargarCortes();
+        cargarEmpleadas();
+    }); 
+
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let fieldEmpleada= document.querySelector('#fieldEmpleada');
+    
+    
+     let contentFechas=document.querySelector('.contentFechas');
+     let container= document.querySelector('.container');
+     let datos,cortes;
+
+    ///////////////////////////////////////////////////////////
+    //CARGAR EMPLEADOS
+    function cargarEmpleadas(){
+        $.ajax({
+            type:'POST',
+            url:'cargar_empleadas.php',  
+            success:function(respo){
+                    let empleadas=eval(respo);
+                
+                for(e=0; e<empleadas.length; e++){
+                    let option=document.createElement('option');
+                        option.textContent=empleadas[e];
+                        option.value=empleadas[e];
+
+                    fieldEmpleada.appendChild(option);
+                }
+            }
+        });
+    }
+  
+
+    ////////////////////////////////////////////////////////////
+    ////CARGAR CORTES
+    function cargarCortes(){
+        $.ajax({
+				type:'POST',
+				url:'cargar_cortes.php',
+                beforeSend: function() { Spinner(container)},
+                complete: function() { mostrarCortes()},
+				success:function(respo){
+                   cortes=eval(respo);
+                
+				}
+			});     
+    }
+
+    //MOSTRAR CORTES
+    function mostrarCortes(){
+        limpiarHtml(container);
+
+        let h2= document.createElement('h2');
+        h2.textContent='Historial de cortes';
+        container.appendChild(h2);
+        
+        if(usuario=="admin"){
+        if(cortes.length>0){
+            let table=document.createElement("table");
+            let thead=document.createElement('thead');
+            let tr1=document.createElement("tr");
+            tr1.innerHTML=`
+                            <th>Fecha ini</th>
+                            <th>Fecha fin</th>
+                            <th>Servicios</th>
+                            <th>Pagos</th>
+                            <th>Ingresos</th>
+                            <th>Fecha registro</th>
+                            <th>Hora</th>
+                            <th>Empleada</th>
+                            <th> </th>`;
+            thead.appendChild(tr1);
+            table.appendChild(thead);
+            container.appendChild(table);
+
+            for(let i=0; i<cortes.length; i++){
+                let {idcorte, fechaIni, fechaFin, cantidad, pagos, servicios, fecha, hora,usuario} =cortes[i];
+
+                let tbody=document.createElement("tbody");
+                let tr2=document.createElement('tr');
+                tr2.innerHTML=`
+                        <td data-titulo='Fecha ini'>${fechaIni}</td>
+                        <td data-titulo='Fecha fin'>${fechaFin}</td>
+                        <td data-titulo='Servicios'>${servicios}</td>
+                        <td data-titulo='Pagos'>${pagos}</td>
+                        <td data-titulo='Ingresos'>$${cantidad}</td>
+                        <td data-titulo='Fecha registro'>${fecha}</td>
+                        <td data-titulo='Hora'>${hora}</td>
+                        <td data-titulo='Empleada'>${usuario}</td>
+                        <td data-titulo=' '><a href='#/' class='eliminar' onclick='eliminarCorte(${idcorte})'></a></td>`;
+                tbody.appendChild(tr2);
+                table.appendChild(tbody);
+            }
+            container.appendChild(table);
+        }else{
+            let p= document.createElement('p');
+            p.textContent='No se han registrado cortes';
+            p.classList.add("nohay");
+            container.appendChild(p);
+        }
+      }
+    }
+
+    function Spinner(content){
+        const divSpinner = document.createElement('div');
+            divSpinner.classList.add('spinner');
+            divSpinner.innerHTML=`
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>`;
+            content.appendChild(divSpinner);
+    }
+
+
+    function limpiarHtml(content){
+        while(content.firstChild){
+            content.removeChild(content.firstChild);
+        }
+    }
+
+
+    /////////////////////////////////////////////////////////////
+    ///BUSCAR DATOS PARA CORTE
+    function buscarDatos(){
+        //EVITAR ENVIAR FORMULARIO
+        $("#form").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        let fieldFechaIni=document.querySelector('#fieldFechaIni').value;
+        let fieldFechaFin=document.querySelector('#fieldFechaFin').value;
+        let fieldEmpleado=document.querySelector('#fieldEmpleada').value;
+
+            if(fieldFechaIni !="" && fieldFechaFin !="" && fieldEmpleado!=""){  
+                
+                $.ajax({
+                    type:'POST',
+                    url:'cargar_datos.php',
+                    beforeSend: function() { Spinner(contentFechas)},
+                    complete: function() { mostrarDatos()},
+                    data:{fieldFechaIni,fieldFechaFin,fieldEmpleado},
+                    success:function(respo){
+                         datos=eval(respo);
+                       
+                    }
+                });
+              
+            }else{
+                ventanasModales("adve","Campos vacios");
+            }
+        
+    }
+
+    function mostrarDatos(){
+        limpiarHtml(contentFechas);
+        $(".contentFechas").slideDown();
+        
+        let titulos=['Servicios vendidos', 'Pagos realizados', 'Ingresos', 'Gastos', 'Restante'];
+
+        let ul = document.createElement('ul');
+
+        for(let i=0; i<titulos.length; i++){
+            let li = document.createElement("li");
+
+            li.innerHTML=`${titulos[i]} <input type='number' value='${datos[i]}' id='inp${i}'>`;
+            ul.appendChild(li);
+        }
+        contentFechas.appendChild(ul);
+        if(usuario=="admin"){
+        let p = document.createElement('p');
+        p.innerHTML=`<a href='#/' onclick='cancelar()'>Cancelar</a><a href='#/' onclick='agregarCorte()'>Registrar corte </a>`;
+        contentFechas.appendChild(p);
+      }
+    }
+
+
+    //////////////////////////////////////////////////////
+    ///AGREGAR CORTE
+    function agregarCorte(){
+        let fieldServicios=document.querySelector('#inp0').value;
+        let fieldPagos=document.querySelector('#inp1').value;
+        let fieldIngresos=document.querySelector('#inp4').value;
+        let fieldFechaIni=document.querySelector('#fieldFechaIni').value;
+        let fieldFechaFin=document.querySelector('#fieldFechaFin').value;
+        let fieldEmpleado=document.querySelector('#fieldEmpleada').value;
+      
+        $.ajax({
+				type:'POST',
+				url:'agregar_cortes.php',
+				data:{fieldServicios, fieldPagos, fieldIngresos,fieldFechaIni,fieldFechaFin,fieldEmpleado},
+				success:function(respo){
+                    let resultado=eval(respo);
+                   if(resultado>0){
+                    ventanasModales("bien","Corte registrado");
+                    cargarCortes();
+                    cancelar();
+                   }else{
+                    ventanasModales("erro","Corte no registrado");
+                   }
+				}
+			});
+            cancelar();
+
+    }
+
+    function cancelar(){
+        $(".contentFechas").slideUp();
+    }
+
+
+    ///////////////////////////////////////////////////////
+    ///ELIMINAR CORTE
+    function eliminarCorte(idcorte){
+        $.ajax({
+				type:'POST',
+				url:'eliminar_cortes.php',
+				data:{idcorte},
+				success:function(respo){
+                    let resultado=eval(respo);
+                   if(resultado==0){
+                    ventanasModales("bien","Corte eliminado");
+                    cargarCortes();
+                   }else{
+                    ventanasModales("erro","Corte no eliminado");
+                   }
+				}
+			});
+    }
+
+
+    //////////////////////////////////////////////////////
+    ///USUARIO
+   
+    //VALIDAR USUARIO
+    function validarUsuario(){
+        if(usuario==null){
+           cerrarSesion();
+        }
+        document.querySelector('#usuarioCerrar').textContent=usuario;
+    }
+
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../index.html';
+    }
+
+</script>

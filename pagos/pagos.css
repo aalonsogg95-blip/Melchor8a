@@ -1,0 +1,328 @@
+
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+
+
+
+/*FORMULARIO BUSCAR*/
+.form_buscarFecha{
+    width: 70%;
+    height: 100%;
+    margin: 20px auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+}
+.form_buscarFecha table{
+    /* outline: 1px solid #000; */
+    width: 100%;
+}
+.form_buscarFecha table td{
+    /* outline: 1px solid #000; */
+    padding: 5px 0;
+}
+.form_buscarFecha table .radFecha{
+    text-align: right;
+    padding-right: 10px;
+}
+.form_buscarFecha table .radMes{
+    text-align: left;
+    padding-left: 10px;
+}
+.form_buscarFecha #tdMes{
+    display: none;
+}
+
+.form_buscarFecha input[type='date'], .form_buscarFecha select{
+    font-size: 1em;
+    padding: 4px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+    background: white;
+}
+.form_buscarFecha #fieldAno{
+    width: 100px;
+}
+
+.form_buscarFecha button{
+    width: 100px;
+    margin-top: 5px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 4px 5px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: inherit;
+    margin-left: 20px;
+}
+
+
+/*Inputs radio*/
+.radio, .radEmp{
+    color:#0382e0;
+    font-size: 18px;
+position: relative;
+vertical-align: middle;
+display: inline-block;
+/* padding-right: 30px; */
+font-size: 18px;
+padding-left: 25px;
+/* outline: 1px solid #000; */
+
+}
+.radio input[type="radio"], .radEmp input[type="radio"]{
+display: none;
+}
+.radio span, .radEmp span{
+height: 20px;
+width: 20px;
+border-radius: 50%;
+border: 2px solid #0382e0;
+display: block;
+position: absolute;
+left: 0;
+top: 2px;
+}
+.radio span:after, .radEmp span:after{
+content: " ";
+height: 14px;
+width: 14px;
+background-color: #0382e0;
+display: block;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%) scale(0);
+border-radius: 50%;
+transition: 300ms ease-in-out 0s;
+}
+
+.radio input[type="radio"]:checked ~ span:after, .radEmp input[type='radio']:checked ~ span:after{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/*******************************************************************/
+/*CONTENEDOR EMPLEADAS*/
+.contenedorEmpleadas{
+    width: 80%;
+    height: auto;
+    margin: 10px auto;
+    text-align: center;
+    /* outline: 1px solid #000; */
+}
+.contenedorEmpleadas li{
+    display: inline-block;
+    padding: 0 20px;
+}
+
+
+/**************************************************************/
+/*INDICADORES*/
+.indicadores{
+    width: 80%;
+    margin: 40px auto;
+    height: 100%;
+    text-align: center;
+    /* outline: 1px solid #000; */
+  
+}
+.indicadores ul li{
+    display: inline-block;
+    margin: 0px 30px;
+    font-size: 1.1em;
+    padding: 4px 0;
+}
+.indicadores li p{
+    font-weight: 600;
+    color:#1c1c1c;
+}
+.indicadores li p span{
+    font-weight: 400;
+}
+.indicadores li .iconFecha::before{
+    content: url("../img/fecha.png");
+    
+}
+.indicadores li .iconPago::before{
+    content: url("../img/pagos1.png");
+    
+}
+.indicadores li .iconIngre::before{
+    content: url("../img/ingresos.png");
+    
+}
+.indicadores li .icon:before{
+    position: relative;
+    top: 2px;
+    right: 2px;
+}
+/***************************************************/
+/*CONTAINER PAGOS*/
+.container{
+    width: 90%;
+    /* outline: 1px solid #000; */
+    margin: 0px auto;
+    background: white;
+    margin-bottom: 40px;
+}
+.container .tablaPagos{
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.4);
+}
+.container .tablaPagos th{
+    border: 2px solid #1c1c1c;
+    padding: 5px 0px;
+}
+.container .tablaPagos td{
+    border-bottom: 1px solid gray;
+    padding: 4px 0;
+}
+.container .tablaPagos .titleFecha{
+    font-weight: 600;
+    border-bottom: 0px;
+    padding: 3px 0;
+}
+.container .tablaPagos td a{
+    color:#0382e0;
+    text-decoration: none;
+}
+.container .nohay{
+    color: crimson;
+    text-align: center;
+    margin: 80px auto;
+}
+
+/*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+/* .container .tablaDepositos .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+    border-bottom: 0px;
+}*/
+
+.container .tablaPagos .tdUsser{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    border-bottom: 0px;
+} 
+
+/*CHECKBOX*/
+
+.container input[type="checkbox"]{
+    appearance:none;
+    -webkit-appearance:none;
+    height: 18px;
+    width:18px;
+    background-color: #fff;
+    border-radius: 5px;
+    outline: none;
+    position: relative;
+    border: 2px solid #0382e0;
+    margin-left: 30px;
+    margin-right: 5px;
+
+    
+}
+.container input[type="checkbox"]{
+    border: 1px solid #0382e0;
+}
+.container input[type="checkbox"]::after{
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 10px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    top:40%;
+    left:50%;
+    transform: translate(-50%, -50%) rotateZ(40deg);
+    display: none;
+    transition: all 0.4s;
+}
+.container input[type="checkbox"]:checked{
+    background-color: #0382e0;
+}
+.container input[type="checkbox"]:checked:after{
+display: block;
+}
+
+
+
+ @media screen and (max-width:768px){
+
+
+    /*MOSTRAR SERVICIOS*/
+    .container .tablaDepositos{
+        width: 100%;
+    } 
+
+  
+  }
+  
+  @media screen and (max-width:450px){
+  
+    /*FORMULARIO BUSCAR FECHA*/
+    .form_buscarFecha{
+        width: 90%;
+    }
+    .form_buscarFecha table td button{
+        display: block;
+        margin: 0 auto;
+    }
+    .form_buscarFecha table td select{
+        margin: 5px 0;
+    }
+
+    /*TABLA MOSTRAR*/
+    .container{
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0);
+  }
+  .container .tablaDepositos{
+    width: 100%;
+    
+  }
+ .container .tablaDepositos tr{
+    display: flex;
+    flex-direction: column;
+    align-items:stretch;
+    border: 1px solid grey;
+    margin-bottom: 10px;
+}
+
+.container .tablaDepositos td[data-titulo]{
+    display: flex;
+    border: 0px;
+}
+.container .tablaDepositos td[data-titulo]::before{
+    content: attr(data-titulo);
+    width: 200px;
+    font-weight: 700;
+}
+.container .tablaDepositos thead{
+    display: none;
+}
+   
+  }

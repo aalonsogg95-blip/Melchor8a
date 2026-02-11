@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Servicios</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="servicios.css">
+    <link rel="stylesheet" href="../ventanas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../jquery/jquery-3.5.1.min.js"></script>
+
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../img/servicios.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Servicios</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="servicios.html" class='menu_item'>/Servicios</a>
+   </nav>
+   
+   
+   <!-- FORMULARIO BUSCAR -->
+   <!-- <div class="form_buscar">
+       <input type="text" class='form_input' id='fieldBuscar' placeholder="Nombre o municipio">
+       <input type='submit' class='form_cta' value='Buscar' onclick="buscar()">
+   </div> -->
+   
+    <!-- MENU DE OPCIONES -->
+    <nav class='menu_opciones'>
+        <p class='menu_items' id='serviciostotParr'>Servicios totales <spam id='serviciosTotal' class='menu_itemSpan'><spam></p>
+        <a href='#' class='menu_items menu_items-cta' onclick='agregarServicioForm()'>Agregar servicio</a>
+    </nav>
+   
+   <!-- CONTENIDO -->
+   <section class="container" id='content'>
+       <div class="container_mostrar" id='mostrarServicios'>
+           
+       </div>
+       <div class="container_agregar" id='agregarServicios'>
+           <h1 class='container_title'>Agregar servicio</h1>
+           <table class='container_tabla_form'>
+               <form id="formServicio">
+               <tr>
+                   <td><label>Nombre</label></td><td><input type="text" id='fieldNombre' class='input_camp' required></td>
+               </tr>
+               <tr>
+                   <td><label>Modalidad</label></td><td><input type="text" id='fieldModalidad' class='input_camp' required></td>
+               </tr>
+               <tr>
+                <td><label>Costo</label></td><td><input type="number" id='fieldCosto' class='input_camp' required></td>
+                </tr>
+                <tr>
+                    <td><label>Sucursal</label></td>
+                    <td><select  id="fieldSucursal" class='input_camp'>
+                        <option value="General">General</option>
+                        <option value="Tuxpan">Tuxpan</option>
+                        <option value="Tamazula">Tamazula</option>
+                    </select></td>
+                </tr>
+               <tr>
+                   <td colspan='2' class='tabla_bottones'>
+                   <button class='tabla_cta' onclick='cancelarServicioForm()'>Cancelar</button>
+                   <button class='tabla_cta' onclick='agregarServicio()'>Agregar</button>
+               </tr>
+            </form>
+           </table>
+       </div>
+   </section>
+
+
+
+  <!-- /////////////////////////// -->
+  <!-- VENTANA MODAL GENERAL -->
+    <div class="modal_confirmado" id='modal'>
+        <p class='modal_text'></p>
+    </div>
+    
+
+    <div id="resultado">
+
+    </div>
+    
+    
+    <script src="../jquery/ventanas.js"></script>
+    <!-- <script src="../jquery/cargarDatos.js"></script> -->
+    <script src="../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    //EJECUTAR AL CARGAR EL DOCUMENTO
+    $(document).ready(function(){
+        
+        fecha();
+        cargarServicios();
+        
+         validarUsuario();
+    }); 
+    
+    //OBTENER EL USUARIO DEL SISTEMA
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let mostrar_servicios=document.querySelector('#mostrarServicios');
+    let servicios=[];
+
+    //////////////////////////////////////////////////////////////////
+    //MOSTRAR SERVICIOS
+
+    function cargarServicios(){
+        $.ajax({
+				type:'POST',
+                beforeSend: function() { Spinner()},
+                complete: function() { mostrarServicios()},
+				url:'cargar_servicios.php',
+				success:function(resp){
+                   servicios = eval(resp);
+                        
+                },
+           });
+    }
+
+    function mostrarServicios(){
+        limpiarHtml();
+    
+        document.querySelector('#serviciosTotal').textContent=servicios.length;
+
+        if(servicios.length>0){
+            const tabla=document.createElement("table");
+            tabla.classList.add('tablaServicios');
+            const thead=document.createElement("thead");
+            thead.innerHTML=`<tr><th>Servicio</th>
+                                <th>Modalidad</th>
+                                <th>Costo</th>
+                                <th>Sucursal</th>
+                                <th>Documentos solicitados</th>
+                                <th>Servicios extras</th>
+                                </tr>`;
+            
+            tabla.appendChild(thead);
+     
+
+
+            const tbody=document.createElement('tbody');
+            for(let i =0; i<servicios.length; i++){
+                let {idservicio, servicio, modalidad, costo, documentos, extras, sucursal}=servicios[i];
+
+                let doc=documentos.length;
+                let ext=extras.length;
+
+                if(doc==0){
+                    doc=`<p class='cerosDoc'>${doc} documentos</p>`;
+                }else{
+                    doc=`<p>${doc} documentos</p>`;
+                }
+
+                if(ext==0){
+                    ext=`<p class='cerosExt'>${ext}</p>`;
+                }else{
+                    ext=`<p>${ext}</p>`;
+                }
+
+                let costoFormat=new Intl.NumberFormat().format(costo);
+                let servSeleccionado=JSON.stringify(servicios[i]);
+            
+                let tr1=document.createElement('tr');
+                    tr1.innerHTML=`<td data-titulo='Servicio'><a href='#/' class='linkServicio' onclick='servicioSeleccionado(${servSeleccionado})'>${servicio}</a></td>
+                                    <td data-titulo='Modalidad'>${modalidad}</td>
+                                    <td data-titulo='Costo'>$${costoFormat}</td>
+                                    <td data-titulo='Sucursal'>${sucursal}</td>
+                                    <td data-titulo='Documentos sol.'>${doc}</td>
+                                    <td data-titulo='Servicios ext'>${ext} </td>`;
+                tbody.appendChild(tr1);
+                tabla.appendChild(tbody);
+                
+            }
+            mostrar_servicios.appendChild(tabla);
+        }else{
+            let pa=document.createElement("p");
+            pa.textContent="No se encontraron servicios registrados";
+            pa.classList.add("nohay");
+            mostrar_servicios.appendChild(pa);
+        }
+
+    }
+
+
+
+
+    //SPINNER DE CARGANDO
+    function Spinner(){
+        const divSpinner = document.createElement('div');
+        divSpinner.classList.add('spinner');
+        divSpinner.innerHTML=`
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>`;
+        mostrar_servicios.appendChild(divSpinner);
+    }
+
+    function limpiarHtml(){
+        while(mostrar_servicios.firstChild){
+            mostrar_servicios.removeChild(mostrar_servicios.firstChild);
+        }
+    }
+
+    function servicioSeleccionado(servicio){
+        let serv=JSON.stringify(servicio);
+        localStorage.setItem('servicioSeleccionadoMelchor',serv);
+        window.location.href='detalles/detalles_servicios.html';
+    }
+
+    ////////////////////////////////////////////////////////////////
+    ///AGREGAR
+
+    //AGREGAR SERVICIO FORM
+    function agregarServicioForm(){
+        $("#agregarServicios").show();
+        $("#mostrarServicios").hide();
+        $(".menu_opciones").hide();
+    }
+
+    function cancelarServicioForm(){
+        $("#formServicio").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        document.querySelector("#formServicio").reset();
+        $("#agregarServicios").hide();
+        $("#mostrarServicios").show();
+        $(".menu_opciones").show();
+    }
+
+     //AGREGAR SERVICIO
+     function agregarServicio(){
+        $("#formServicio").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        
+        let fieldNombre= document.querySelector("#fieldNombre").value;
+        let fieldModalidad= document.querySelector('#fieldModalidad').value;
+        let fieldCosto= document.querySelector('#fieldCosto').value;
+        let fieldSucursal= document.querySelector('#fieldSucursal').value;
+      
+
+                //VALIDAR QUE LOS CAMPOS CONTENGAN TEXTO
+                if(fieldNombre!="" && fieldModalidad!="" && fieldCosto!=""){
+                    //SI TIENEN TEXTO
+
+                    //VALIDAR CAMPOS DE TEXTO
+                    let regex = /^[0-9a-zA-Z áéíóúñÑ,.()\_]+$/;
+                        if(regex.test(fieldNombre) &&  regex.test(fieldModalidad) &&  regex.test(fieldCosto)){
+                            //CAMPOS DE TEXTO CORRECTOS
+                            
+                                $.ajax({
+                                    type:'POST',
+                                    url:'agregar_servicio.php',
+                                    data:{fieldNombre,fieldModalidad,fieldCosto, fieldSucursal},
+                                    success:function(respo){
+                                    // $("#resultado").html(respo);
+                                        let resultado= eval(respo);
+
+                                        //VALIDAR SI SE REGISTRO CLIENTE
+                                        if(resultado!=0){
+                                            //SI SE REGISTRO
+                                            ventanasModales("bien","Servicio registrado");
+                                            cancelarServicioForm();
+                                            cargarServicios();
+                                            localStorage.removeItem("serviciosMelchor");
+                                        }else{
+                                            //NO SE REGISTRO
+                                            ventanasModales("erro","Servicio no registrado");
+                                        }
+                                    
+                                    }
+                                });
+                            }else{
+                                //CAMPO DE TEXTO INCORRECTO
+                            ventanasModales("adve","Caracteres especiales");
+                            
+                            }
+                        
+                }else{
+                    //NO TIENEN TEXTO
+                    ventanasModales("adve","Campos obligatorios");
+                }
+
+            }
+
+    ////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+
+        if(usuario==null){
+            window.location.href='../index.html';
+        }
+        document.querySelector('#usuarioCerrar').textContent=usuario;
+    }
+  
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../index.html';
+    }
+</script>

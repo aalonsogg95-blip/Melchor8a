@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Estadisticas</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="estadisticas.css">
+    <link rel="stylesheet" href="../spinner.css">
+    
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../img/estadisticas.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Estadisticas</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#/" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="estadisticas.html" class='menu_item'>/Estadisticas</a>
+   </nav>
+   
+   
+   <!-- FORMULARIO AÑO Y MES -->
+   <div class="form_buscar">
+       <form id="formulario">
+      <table>
+        
+         <tr>
+             <td class="radMes">
+                <label class='radio'>
+                    <input type='radio' class='radInp' name='fech'
+                    value='2' id='radM' value="mes" onchange="MostForm()" checked>
+                    <span></span>Mes
+                    </label>
+                </td>
+                <td class="radAno">
+                    <label class='radio'>
+                        <input type='radio' class='radInp' name='fech'
+                        value='anual' id='radA'  onchange="MostForm()">
+                        <span></span>Año
+                        </label>
+                </td>
+            
+         </tr>
+          <tr id='mes'>
+              <td ><label for="" class='form_label'>Mes:</label>
+              <select name="" id="mes_mes" class='form_input'>
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>                 
+                  <option value="9">Septiembre</option> 
+                  <option value="10">Octubre</option> 
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>  
+              </select>
+                  </td>
+              <td><center><label for="" class='form_label'>Año:</label>
+              <select name="" id="mes_anual" class='form_input formNum'>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                  </select></center></td>
+          </tr>
+          <tr id='anual'>
+              <td colspan="2"><label for="" >Año:</label>
+              <select name="" id="ano_anual" class='form_input formNum'>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+              </select>
+              </td>
+          </tr>
+          
+          <tr>
+             <td colspan="2"><input type='submit' class='form_cta' value='Buscar'></td> 
+          </tr>
+          
+      </table> 
+    </form>  
+   </div>
+   
+   <!-- INDICADORES -->
+   <aside class='indicadores'>
+      
+       
+  
+   </aside> 
+    
+    
+    
+   
+   <!-- CONTENIDO -->
+   <section class="container" id='content'>
+      <!-- CONTENEDOR DATOS RELEVANTES-->
+      <div class="container_datos">
+         
+      </div>
+
+      <!-- DINERO POR SUCURSALES -->
+      <div class="container_sucursales">
+
+      </div>
+
+      <!-- CONTENEDOR VENTAS POR DIA-->
+      <div class='container_dias'>
+         <nav>
+            <h2>Ingresos x día</h2>
+         </nav>
+         <div class='container_tabla' id='tablaDias'></div>
+      </div>
+   </section>
+
+   <div id="resultado">
+
+   </div>
+   
+   
+   <!-- GRAFICAS -->
+   <!--  GRAFICA POR MES-->
+   <article id='grafica_mes'>
+       <canvas id="graVentas" width="700px" height="250px"></canvas>
+   </article>
+
+   
+   <!--  GRAFICA POR AÑO-->
+<article id='graficas_ano'>
+         
+   <!-- CLIENTES X AÑO-->
+   <article class='graficaano'>
+       <canvas id="graClientes_ano" width="700px" height="250px"></canvas>
+   </article>
+   <!-- GARRAFONES X AÑO-->
+   <article class='graficaano'>
+       <canvas id="graVentas_ano" width="700px" height="250px"></canvas>
+   </article>
+   <!-- VENTAS X AÑO-->
+   <article class='graficaano'>
+       <canvas id="graIngresos_ano" width="700px" height="250px"></canvas>
+   </article>
+</article>  
+    
+
+    
+
+
+<!-- INCLUIR JQUERY -->
+<script src="../jquery/jquery-3.5.1.min.js"></script>
+<!-- GRAFICA JQUERY-->
+<script src="../jquery/Chart.min.js"></script>
+<script src="../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    
+     //EJECUTAR AL CARGAR EL DOCUMENTO
+     $(document).ready(function(){
+
+        //MOSTRAR FORMULARIO INICIAL
+        MostForm();  
+
+         //MOSTRAR AÑO Y MES EN FORMULARIO
+        mesAnual();
+         fecha();
+
+         //BOTON DE BUSCAR EN FORMULARIO
+        const formulario = document.querySelector('#formulario');
+        formulario.addEventListener('submit', buscarEstadisticas);
+
+
+         validarUsuario();
+     });
+
+     //VARIABLES
+      let usuario=sessionStorage.getItem("usuarioMelchor");
+      const contentIndicadores=document.querySelector('.indicadores');
+      let tablaDias= document.querySelector('#tablaDias');
+      let container_sucursales= document.querySelector('.container_sucursales');
+      let container_datos= document.querySelector('.container_datos');
+      let contenedor= document.querySelector('.container');
+     let indicadores=[], ventas=[], datos=[], sucursales=[];
+
+    //MOSTRAR FORMULARIO INICIAL
+    function MostForm(){
+       let radButton= document.querySelectorAll('.radInp')[0];
+        if(radButton.checked){
+              $("#mes").show();
+              $("#anual").hide();
+         }else{
+             $("#anual").show();
+             $("#mes").hide();
+        }
+    }
+
+    //MOSTRAR AÑO Y MES EN FORMULARIO
+    function mesAnual(){
+        const fecha= new Date();
+        const mes=document.querySelector('#mes_mes');
+        const anual=document.querySelector('#mes_anual');
+        const anual_anual=document.querySelector('#ano_anual');
+        if(mes) mes.value=fecha.getMonth()+1;
+        if(anual) anual.value=fecha.getFullYear();
+        if(anual_anual)anual_anual.value=fecha.getFullYear();
+    }
+    
+    
+     //BUSCAR ESTADISTICAS
+     function buscarEstadisticas(e){
+        e.preventDefault();//IMPEDIR QUE EL FORMULARIO SE ENVIE
+
+
+          //COMPROBAR QUE ESTADISTICAS SE QUIERE MOSTRAR
+        let radButton= document.querySelectorAll('.radInp')[0];
+        if(radButton.checked){
+         //MES
+
+             //LIMPIADO GRAFICA DE ventas POR MES
+           if (window.GraficaVentas) {
+                GraficaVentas.clear();
+                GraficaVentas.destroy();
+            }
+
+             //VARIABLES
+            
+            const mes=document.querySelector('#mes_mes').value;
+            const anual=document.querySelector('#mes_anual').value;
+            const contenedor =document.querySelector("#content");
+            const graficoMes = document.querySelector("#graVentas");
+            
+
+             /*****/
+            //INDICADORES
+            $.ajax({
+				type:'POST',
+				url:'indicadores.php',
+                beforeSend: function() { Spinner(contentIndicadores)},
+                 complete: function() { mostrarIndicadores()},
+				data:{mes,anual},
+				success:function(respo){
+                    //$("#resultado").html(respo);
+                    indicadores= eval(respo);
+                  
+				}
+			});
+
+
+            contenedor.style.display='grid';
+            
+
+            /*****/
+            //DATOS RELEVANTES
+                $.ajax({
+                        type:'POST',
+                        url:'datosRelevantes.php',
+                        beforeSend: function() { Spinner(container_datos)},
+                         complete: function() { mostrarDatos()},
+                        data:{mes,anual},
+                        success:function(respo){
+                            datos=eval(respo);
+                        }
+                    });
+
+                    /****/
+            //INGRESOS POR SUCURSAL
+            $.ajax({
+                    type:'POST',
+                    url:'ingresosxsucursal.php',
+                    beforeSend: function() { Spinner(container_sucursales)},
+                    complete: function() { mostrarSucursales()},
+                    data:{mes, anual},
+                    success:function(respo){
+                        sucursales=eval(respo);
+            
+                    // $("#tablaDias").html(respo);
+                        
+                    }
+                });
+
+            /****/
+            //VENTAS POR DÍA
+            $.ajax({
+                    type:'POST',
+                    url:'ingresosxdia.php',
+                    beforeSend: function() { Spinner(tablaDias)},
+                    complete: function() { mostrarVentas()},
+                    data:{mes, anual},
+                    success:function(respo){
+                        ventas=eval(respo);
+            
+                    // $("#tablaDias").html(respo);
+                        
+                    }
+                });
+
+
+
+            /*****/
+            //GRAFICA DE CLIENTES
+                $("#grafica_mes").show();//MOSTRAR GRAFICA DEL MES
+                $("#graficas_ano").hide();//OCULTAR GRAFICAS DEL AÑO
+                
+                //CONVERTIR ID A GRAFICA EN 2D
+                let contexto = graficoMes.getContext('2d');
+            
+                $.ajax({
+                    type:'POST',
+                    url:'grafica_mes.php',
+                    data:{mes,anual},
+                    success:function(resps){
+                    let resultado=eval(resps);
+                        
+                        //ARRAY PARA COLOCAR LOS DIAS DEL MES
+                        let dia=[];
+                        for (let i = 0; i<resultado.length; i++){
+                            dia.push(i+1);
+                        }
+                        //GRAFICA
+                        window.GraficaClientes=new Chart(contexto, {
+                        type: 'bar',
+                        data: {
+                            labels:dia,
+                            datasets: [{
+                            label: 'Servicios vendidos por día',
+                            data:resultado,
+                            borderColor: ['#35317c'],
+                            borderWidth: 4,
+                            backgroundColor: ['#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c',
+                            '#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c',
+                            '#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c','#35317c',
+                            '#35317c','#35317c']
+                            }]
+                        },
+                    
+                        })//CERRAR GRAFICA
+                    }
+                });
+
+
+         }else{
+            //AÑO
+
+           //LIMPIANDO GRAFICAS POR AÑO
+           if(window.GraClientes && window.GraProductos && window.GraIngresos){
+	                   window.GraClientes.clear(); window.GraClientes.destroy();
+                       window.GraProductos.clear(); window.GraProductos.destroy();
+                       window.GraIngresos.clear(); window.GraIngresos.destroy();
+                }
+
+
+           //VARIABLES
+           const ano=document.querySelector('#ano_anual').value;
+           let graClientes = document.querySelector("#graClientes_ano").getContext("2d");
+           let graVentas = document.querySelector('#graVentas_ano').getContext('2d');
+           let graIngresos = document.querySelector('#graIngresos_ano').getContext('2d');
+
+
+           //GRAFICAS ANUALES
+           $("#grafica").hide();
+           $("#content").hide();
+           $(".indicadores").hide();
+           $("#grafica_mes").hide();
+           $("#graficas_ano").show();  
+           
+
+           //DATOS DE GRAFICAS POR AÑO
+           $.ajax({
+				    type:'POST',
+				    url:'graficas_ano.php',
+				    data:{ano},
+				    success:function(respa){
+                    let resultado=eval(respa);
+                    
+                        
+                    //CLIENTES POR MES
+                    window.GraClientes=new Chart( graClientes, {
+                    type: 'bar',
+                    data: {
+                        labels:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                        datasets: [{
+                        label: 'Clientes',
+                        data:resultado[0],
+                        borderColor: ['#0382e0'],
+                        borderWidth: 4,
+                        backgroundColor: ['#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0',
+                                         '#0382e0','#0382e0','#0382e0','#0382e0','#0382e0']
+                        }]
+                    },
+				})//CERRAR GRAFICA CLIENTES
+
+
+                //VENTAS POR MES
+                window.GraProductos=new Chart( graVentas, {
+                    type: 'bar',
+                    data: {
+                        labels:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                        datasets: [{
+                        label: 'Servicios vendidos',
+                        data:resultado[1],
+                        borderColor: ['#0382e0'],
+                        borderWidth: 4,
+                        backgroundColor: ['#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0',
+                                         '#0382e0','#0382e0','#0382e0','#0382e0','#0382e0']
+                        }]
+                    },
+				})//CERRAR GRAFICA VENTAS
+
+
+                //INGRESOS POR MES
+                window.GraIngresos=new Chart( graIngresos, {
+                    type: 'bar',
+                    data: {
+                        labels:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+                        datasets: [{
+                        label: 'Ingresos',
+                        data:resultado[2],
+                        borderColor: ['#0382e0'],
+                        borderWidth: 4,
+                        backgroundColor: ['#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0','#0382e0',
+                                         '#0382e0','#0382e0','#0382e0','#0382e0','#0382e0']
+                        }]
+                    },
+				})//CERRAR GRAFICA INGRESOS
+
+                    }
+                 });  
+
+        }
+     }
+
+
+     function mostrarIndicadores(){
+        limpiarHtml(contentIndicadores);
+        contentIndicadores.style.display='flex';//MOSTRAR CASILLAS DE LOS INDICADORES
+            let titulos=["Clientes nuevos", "Servicios vendidos", "Ingresos", "Gastos", "Utilidad","Impuestos 2%"];
+            let simbol;
+            for(let i=0; i<titulos.length; i++){
+                if(i<2){
+                    simbol="";
+                }else{
+                    simbol="$";
+                }
+                
+
+                let div1= document.createElement('div');
+                    div1.classList.add("contentIndica");
+                let div2=document.createElement('div');
+                    div2.classList.add('contNum');
+                    
+                        div2.innerHTML=`<h1 class='num' id='${titulos[i]}' >${simbol}${indicadores[i]}</h1>`;
+                    
+                   
+                let div3=document.createElement('div');
+                    div3.classList.add('conttext');
+                    div3.innerHTML=`<p>${titulos[i]}</p>`;
+                div1.appendChild(div2);
+                div1.appendChild(div3);
+                contentIndicadores.appendChild(div1);
+            }
+     }
+
+
+
+     function mostrarVentas(){
+        limpiarHtml(tablaDias);
+        let table=document.createElement("table");
+        let thead=document.createElement("thead");
+        thead.innerHTML=`<tr>
+                        <th>Día semana</th>
+                        <th>Día num</th>
+                        <th>Clientes</th>
+                        <th>Total servicios</th>
+                        <th>Ingresos</th>
+                        <th>Gastos</th>
+                        <th>Utilidad</th>
+                        </tr>`;
+        table.appendChild(thead);
+        tablaDias.appendChild(table);
+
+        let tbody= document.createElement('tbody');
+        for(let i=0; i<ventas.length; i++){
+            let {numdia, dia, clientes,servicios,gastos,ingresos,utilidad} =ventas[i];
+            
+            
+            let tr2=document.createElement('tr');
+            tr2.innerHTML=`
+                    <td data-titulo='Día semana'>${dia}</td>
+                    <td data-titulo='Día num'>${numdia}</td>
+                    <td data-titulo='Clientes'>${clientes}</td>
+                    <td data-titulo='Total servicios'>${servicios}</td>`;
+
+
+                    let ingresosFormat=new Intl.NumberFormat().format(ingresos);
+                    let gastosFormat=new Intl.NumberFormat().format(gastos);
+                    let utilidadFormat=new Intl.NumberFormat().format(utilidad);
+
+                    //INGRESOS
+                    let td=document.createElement('td');
+                    td.setAttribute('data-titulo','Ingresos');
+                    ingresos>0 ? td.classList.add('green') : '' ;         
+                    td.textContent=`$${ingresosFormat}`;
+                    tr2.appendChild(td);
+                    //GASTOS
+                    let td1=document.createElement('td');
+                    td1.setAttribute('data-titulo','Gastos');
+                    gastos>0 ? td1.classList.add('redd') : '' ;         
+                    td1.textContent=`$${gastosFormat}`;
+                tr2.appendChild(td1);
+                  //UTILIDADES
+                  let td2=document.createElement('td');
+                  td2.setAttribute('data-titulo','Utilidades');
+                    utilidad[0]!="-" && utilidad>0 ? td2.classList.add('green') : '' ;    
+                    utilidad[0]=="-" ? td2.classList.add('redd') : '' ;       
+                    td2.textContent=`$${utilidadFormat}`;
+                tr2.appendChild(td2);
+
+            tbody.appendChild(tr2);
+            table.appendChild(tbody);
+        }
+       }
+
+
+
+
+       function mostrarDatos(){
+        limpiarHtml(container_datos);
+
+                let datosInfo=['Día con mas servicios vendidos', 'Servicios', 'Servicio más vendido'];
+
+
+                let div=document.createElement("div");
+                div.classList.add('container_tabla');
+
+                let nav=document.createElement("nav");
+                nav.innerHTML=`<h2>Datos relevantes</h2>`;
+                container_datos.appendChild(nav);
+                let table = document.createElement("table");
+
+                for(let i=0; i<datosInfo.length; i++){
+                    let tr1=document.createElement('tr');
+                    tr1.innerHTML=`<th>${datosInfo[i]}</th>`;
+                    table.appendChild(tr1);
+                    let tr2=document.createElement('tr');
+                        tr2.innerHTML=`<td>${datos[i]}</td>`;
+                        table.appendChild(tr2);
+                }
+                div.appendChild(table);
+                container_datos.appendChild(div);         
+
+       }
+
+       function mostrarSucursales(){
+        limpiarHtml(container_sucursales);
+        let nav= document.createElement('nav');
+        nav.innerHTML=`
+            <h2>Sucursales</h2>`;
+            container_sucursales.appendChild(nav);
+            let table = document.createElement("table");
+            for(let i=0; i<sucursales[0].length; i++){
+                let filtroCiudad = sucursales[1].filter(ciu=>ciu.sucursal==sucursales[0][i]);
+                let totalIngresos=filtroCiudad.reduce((total, ing)=>total + parseInt(ing.ingresos),0);
+
+
+                let tr1=document.createElement('tr');
+                    tr1.innerHTML=`<th>${sucursales[0][i]}</th>`;
+                table.appendChild(tr1);
+
+                let tr2=document.createElement('tr');
+                    tr2.innerHTML=`<td>$${new Intl.NumberFormat().format(totalIngresos)}</td>`;
+                table.appendChild(tr2);
+
+            }
+            container_sucursales.appendChild(table);
+       }
+
+
+
+
+
+
+     function Spinner(content){
+        const divSpinner = document.createElement('div');
+            divSpinner.classList.add('spinner');
+            divSpinner.innerHTML=`
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>`;
+            content.appendChild(divSpinner);
+    }
+
+
+    //LIMPIAR CONTENEDOR PRINCIPAL
+    function limpiarHtml(content){
+        while(content.firstChild){
+            content.removeChild(content.firstChild);
+        }
+    }
+
+
+
+
+     //////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+            if(usuario==null){
+                cerrarSesion();
+            }
+            document.querySelector('#usuarioCerrar').textContent=usuario;
+    }
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../index.html';
+    }
+ 
+
+</script>

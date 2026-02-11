@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Detalles servicio</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../header.css">
+    <link rel="stylesheet" href="detalles_servicio.css">
+    <link rel="stylesheet" href="../../ventanas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../../jquery/jquery-3.5.1.min.js"></script>
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../../img/servicios.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Detalles servicio <span id='usuario'></span></h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+  </header>
+  
+  
+  <!--FECHA -->
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="../servicios.html" class='menu_item'>/Servicios</a><a href="#/" class='menu_item'>/Detalles servicio</a>
+   </nav>
+   
+   
+   
+
+    
+    <section class='mostrarInfoServicio'>
+
+        <div id="datos_servicio" class="container">
+                    <table>
+                        <tr>
+                            <th colspan="3">Datos del servicio seleccionado</th>
+                        </tr>
+                        <tr id="datosServicio">
+                            
+                        </tr> 
+
+                        <tr>
+                            <td colspan="4" id="btnEditar"><button onclick="actualizarServicio()">Actualizar</button></td>
+                        </tr>
+                        
+                    </table>
+        </div>
+
+    
+ 
+        <!-- DOCUMENTOS-->
+
+         <div id="datos_documentos" class="container contain">
+            <h3 id="iconDocumentos">Documentos</h3>
+            <div class="containerDocumentos">
+
+            </div>
+            <div id="documentosForm" class="containerForm">
+                <table id="docForm">
+                    <tr>
+                        <th>Agregar documentos</th>
+                    </tr>
+                    <tr>
+                        <td>Documento: <input type="text" id="fieldDocumento"></td>
+                    </tr>
+                    
+                    <tr>
+                        <td><button onclick="cancelarDocForm()">Cancelar</button><button onclick="agregarDoc()">Agregar</button></td>
+                    </tr>
+                </table>
+            </div>
+           
+            <a href="#/" id="linkAgregarDoc" class="linkAgregar" onclick="agregarDocForm()">Agregar documentacion</a>
+        </div> 
+
+
+
+
+        <!-- COMPLEMENTOS SERVICIOS -->
+        <div id="datos_extras" class="container contain">
+            <h3 id="iconExtras">Servicios extras</h3>
+            <div class="containerExtras">
+
+            </div>
+            <div id="extrasForm" class="containerForm">
+            <table>
+                <form id="extForm">
+                <tr>
+                    <th colspan="2">Agregar servicio extra</th>
+                </tr>
+                <tr>
+                    <td>Servicio extra:</td><td class="field"><input type="text" id='fieldServicioExtra' class='input_camp'></td>
+                </tr>
+                <tr>
+                    <td>Costo: </td><td class="field"><input type="number" id='fieldCostoExtra' class='input_camp'></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                    <button onclick='cancelarExtForm()'>Cancelar</button><button onclick='agregarExt()'>Agregar</button>
+                </tr>
+            </form>
+            </table>
+            </div>
+            <a href="#/" id="linkAgregarExt" class="linkAgregar" onclick="agregarExtForm()">Agregar servicios extras</a>
+        </div> 
+
+
+
+
+
+        <!-- COMPLEMENTOS SERVICIOS -->
+        <div id="datos_descuentos" class="container contain">
+            <h3 id="iconDescuentos">Descuentos</h3>
+            <div class="containerDescuentos">
+
+            </div>
+            <div id="descuentosForm" class="containerForm">
+            <table>
+                <form id="desForm">
+                <tr>
+                    <th colspan="2">Agregar descuento</th>
+                </tr>
+                <tr>
+                    <td>Categoria:</td><td class="field"><input type="text" id='fieldCategoria' class='input_camp'></td>
+                </tr>
+                <tr>
+                    <td>Porcentaje: </td><td class="field"><input type="number" id='fieldPorcentaje' class='input_camp'></td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                    <button onclick='cancelarDesForm()'>Cancelar</button><button onclick='agregarDes()'>Agregar</button>
+                </tr>
+            </form>
+            </table>
+            </div>
+            <a href="#/" id="linkAgregarDes" class="linkAgregar" onclick="agregarDesForm()">Agregar descuentos</a>
+        </div> 
+
+
+
+
+
+        
+    </section> 
+    
+    
+    <div id="resultado">
+
+    </div>
+            
+    
+    <!-- BOTON PARA ELIMINAR CLIENTE -->
+    <div class="contenedorEliminarServicio">
+        <a href="#/" id="eliminarServicio" onclick="eliminarServicio()">Eliminar servicio</a>
+    </div>
+
+
+    <!-- /////////////////////////// -->
+    <!-- VENTANA MODAL GENERAL -->
+    <div class="modal_confirmado" id='modal'>
+        <p class='modal_text'></p>
+    </div>
+
+
+    
+    <script src="../../jquery/ventanas.js"></script>   
+    <script src="../../jquery/fecha.js"></script>   
+</body>
+</html>
+<script type='text/javascript'>
+$(document).ready(function(){
+    
+
+    cargarServicioSelecccionado();
+    mostrarDocumentos();
+        mostrarExtras();
+        mostrarDescuentos();
+    }); 
+    
+
+    //VARIABLES
+    let containerDocumentos= document.querySelector('.containerDocumentos');
+    let containerExtras= document.querySelector('.containerExtras');
+    let containerDescuentos= document.querySelector('.containerDescuentos');
+    let datosServicio=document.querySelector('#datosServicio');
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let idservicio;
+
+    function cargarServicioSelecccionado(){
+        let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+        let {servicio, modalidad, costo, sucursal}=serv;
+       idservicio=serv.idservicio;
+
+        let costoFormat=new Intl.NumberFormat().format(costo);
+
+        
+        datosServicio.innerHTML=`<td>Servicio: <span id='servicio'>${servicio}</span>
+                            </td>
+                            <td>Modalidad: <span id='modalidad'>${modalidad}</span>
+                            </td>
+                            <td>Costo: <span id='costo'>$${costoFormat}</span>
+                            <td>Sucursal: <span id='sucursal'>${sucursal}</span>
+                            <a  href='#/' class='linkEditarcosto' onclick='editar("${servicio}", "${modalidad}",${costo},"${sucursal}")'></a></td>`;
+    }
+
+    //MOSTRAR DOCUMENTOS
+    function mostrarDocumentos(){
+        limpiarHtml(containerDocumentos);
+        let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+        let documentos=serv.documentos;
+         if(documentos.length>0){
+            let ul = document.createElement('ul');
+                for(d=0; d<documentos.length; d++){
+                    let {documento, iddocumento}= documentos[d];
+                    let li = document.createElement('li');
+                        li.innerHTML=`${documento}<a href='#/' class='linkEliminar' onclick='eliminarDocumento(${iddocumento})'> i</a>`;
+                    ul.appendChild(li);
+                }
+                containerDocumentos.appendChild(ul);
+
+            }else{
+                let pa=document.createElement("p");
+                pa.textContent="No hay documentos asignados a este servicio";
+                pa.classList.add("nohay");
+                containerDocumentos.appendChild(pa);
+            }
+    }
+
+    //MOSTRAR EXTRAS
+    function mostrarExtras(){
+         limpiarHtml(containerExtras);
+         let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+        let extras=serv.extras;
+         if(extras.length>0){
+            let ul = document.createElement('ul');
+                for(d=0; d<extras.length; d++){
+                    let {servicioextra, idextra, costoextra}= extras[d];
+                    let li = document.createElement('li');
+                        li.innerHTML=`${servicioextra} $${costoextra}<a href='#/' class='linkEliminar' onclick='eliminarExtra(${idextra})'> i</a>`;
+                    ul.appendChild(li);
+                }
+                containerExtras.appendChild(ul);
+            }else{
+                let pa=document.createElement("p");
+                pa.textContent="No hay servicios extras asignados a este servicio";
+                pa.classList.add("nohay");
+                containerExtras.appendChild(pa);
+            }
+    }
+
+    //MOSTRAR DESCUENTOS
+    function mostrarDescuentos(){
+         limpiarHtml(containerDescuentos);
+         let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+        let descuentos=serv.descuentos;
+         if(descuentos.length>0){
+            let ul = document.createElement('ul');
+                for(d=0; d<descuentos.length; d++){
+                    let {descuento, iddescuento, porcentaje}= descuentos[d];
+                    let li = document.createElement('li');
+                        li.innerHTML=`${descuento} ${porcentaje}% <a href='#/' class='linkEliminar' onclick='eliminarDescuento(${iddescuento})'> i</a>`;
+                    ul.appendChild(li);
+                }
+                containerDescuentos.appendChild(ul);
+            }else{
+                let pa=document.createElement("p");
+                pa.textContent="No hay descuentos asignados a este servicio";
+                pa.classList.add("nohay");
+                containerDescuentos.appendChild(pa);
+            }
+    }
+
+    function limpiarHtml(content){
+        
+        while(content.firstChild){
+            content.removeChild(content.firstChild);
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////////
+    ///EDITAR
+
+    //EDITAR
+    function editar(servicio, modalidad, costo, sucursal){
+        $(".linkEditarcosto").hide();
+        document.querySelector('#servicio').innerHTML=`<input type='text' id='inpservicio' value='${servicio}'>`;
+        document.querySelector('#modalidad').innerHTML=`<input type='text' id='inpmodalidad' value='${modalidad}'>`;
+        document.querySelector('#costo').innerHTML=`<input type='number' id='inpcosto' value='${costo}'>`;
+       
+        let sucursales=["General","Tuxpan", "Tamazula"];
+        let su= document.querySelector('#sucursal');
+        su.innerHTML='';
+        let select = document.createElement('select');
+        select.setAttribute("id", "inpsucursal");
+        let opt = document.createElement('option');
+                opt.value=`${sucursal}`;
+                opt.text= `${sucursal}`;
+                select.appendChild(opt);
+
+        for(o=0; o<sucursales.length; o++){
+            if(sucursal==sucursales[o]){
+
+            }else{
+                let option = document.createElement('option');
+                option.value=`${sucursales[o]}`;
+                option.text= `${sucursales[o]}`;
+                select.appendChild(option);
+            }
+          
+        }
+        su.appendChild(select);
+
+
+        $("#btnEditar").show();
+    }
+
+    function actualizarServicio(){
+        $("#btnEditar").hide();
+        let servicio = document.querySelector('#inpservicio').value;
+        let modalidad = document.querySelector('#inpmodalidad').value;
+        let costo = document.querySelector('#inpcosto').value;
+        let sucursal = document.querySelector('#inpsucursal').value;
+
+        if(servicio!="" && modalidad!="" && costo !=""){
+            $.ajax({
+                type:'POST',
+                url:'editar_servicio.php',
+                data:{servicio, modalidad, costo,idservicio, sucursal},
+                success:function(respo){
+                    let resultado= eval(respo);
+                    //VALIDAR SI SE REGISTRO DOCUMENTO
+                    if(resultado!=0){
+                        //SI SE REGISTRO
+                        ventanasModales("bien","Servicio actualizado");
+
+
+                        //ACTUALIZAR EN LOCALSTORAGE
+                        let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                        serv.servicio=servicio;
+                        serv.modalidad=modalidad;
+                        serv.costo=costo;
+                        serv.sucursal=sucursal;
+                        localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+                        localStorage.removeItem("serviciosMelchor");
+                        cargarServicioSelecccionado()
+                    }else{
+                        //NO SE REGISTRO
+                        ventanasModales("erro","Servicio no actualizado");
+                    }
+                
+                }
+            });
+        }else{
+            ventanasModales("adve","Campos obligatorio");
+        }
+        
+    }
+
+    //////////////////////////////////////////////////////////////////
+    ///AGREGAR
+
+    //DOCUMENTOS
+    //MOSTRAR FORMULARIO  
+    function agregarDocForm(){
+        $(".containerDocumentos").hide();
+        $("#documentosForm").show();
+        $("#linkAgregarDoc").hide();
+        position = $('#documentosForm').position();
+        $('html, body').animate({scrollTop: (position.top - 90)}, 1000);
+    }
+
+     //CANCELAR FORMULARIO
+     function cancelarDocForm(){
+        $("#docForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+        $(".containerDocumentos").show();
+        $("#documentosForm").hide();
+        $("#linkAgregarDoc").show();
+        document.querySelector("#fieldDocumento").value="";
+    }
+
+    //AGREGAR DOCUMENTO
+    function agregarDoc(){
+        $("#docForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        let documento= document.querySelector("#fieldDocumento").value;
+
+        if(documento!=""){
+            //SI TIENEN TEXTO
+            //VALIDAR CAMPOS DE TEXTO
+            let regex = /^[0-9a-zA-Z áéíóúñÑ.,()\_]+$/;
+                if(regex.test(documento)){
+                    //CAMPOS DE TEXTO CORRECTOS
+                        $.ajax({
+                            type:'POST',
+                            url:'documentos/agregar_documento.php',
+                            data:{documento,idservicio},
+                            success:function(respo){
+                                let resultado= eval(respo);
+                                //VALIDAR SI SE REGISTRO DOCUMENTO
+                                if(resultado!=0){
+                                    //SI SE REGISTRO
+                                    ventanasModales("bien","Documento registrado");
+                                    cancelarDocForm();
+
+                                    //AGREGAR DOCUMENTO AL LOCALSTORAGE
+                                    let docu={
+                                        "iddocumento":resultado,
+                                        "documento":documento
+                                    };
+                                    
+                                    let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serdoc=serv.documentos;
+                                    serdoc.push(docu);
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+                                    localStorage.removeItem("serviciosMelchor");
+
+                                    mostrarDocumentos();
+                                }else{
+                                    //NO SE REGISTRO
+                                    ventanasModales("erro","Documento no registrado");
+                                }
+                            
+                            }
+                        });
+                    }else{
+                            //CAMPO DE TEXTO INCORRECTO
+                        ventanasModales("adve","Caracteres especiales");
+                    
+                    }
+        }else{
+            ventanasModales("adve","Campos obligatorio");
+        }
+
+        // localStorage.removeItem("serviciosVisas");
+    }
+
+
+
+
+      //EXTRAS
+    //MOSTRAR FORMULARIO  
+    function agregarExtForm(){
+        $(".containerExtras").hide();
+        $("#extrasForm").show();
+        $("#linkAgregarExt").hide();
+        position = $('#extrasForm').position();
+        $('html, body').animate({scrollTop: (position.top - 90)}, 1000);
+    }
+
+     //CANCELAR FORMULARIO
+     function cancelarExtForm(){
+        $("#extForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        $(".containerExtras").show();
+        $("#extrasForm").hide();
+        $("#linkAgregarExt").show();
+        document.querySelector('#extForm').reset();
+    }
+
+    //AGREGAR EXTRA
+    function agregarExt(){
+        $("#extForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        let extra= document.querySelector("#fieldServicioExtra").value;
+        let costo= document.querySelector("#fieldCostoExtra").value;
+
+        if(extra!="" && costo!=""){
+            //SI TIENEN TEXTO
+            //VALIDAR CAMPOS DE TEXTO
+            let regex = /^[0-9a-zA-Z áéíóúñÑ.,()\_]+$/;
+                if(regex.test(extra)){
+                    //CAMPOS DE TEXTO CORRECTOS
+                        $.ajax({
+                            type:'POST',
+                            url:'extrass/agregar_extras.php',
+                            data:{extra,costo,idservicio},
+                            success:function(respo){
+                                let resultado= eval(respo);
+                                //VALIDAR SI SE REGISTRO DOCUMENTO
+                                if(resultado!=0){
+                                    //SI SE REGISTRO
+                                    ventanasModales("bien","Extra registrado");
+                                    cancelarExtForm();
+
+                                    //AGREGAR DOCUMENTO AL LOCALSTORAGE
+                                    let ext={
+                                        "idextra":resultado,
+                                        "servicioextra":extra,
+                                        "costoextra":costo
+                                    };
+                                    
+                                    let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serext=serv.extras;
+                                    serext.push(ext);
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+                                    localStorage.removeItem("serviciosMelchor");
+
+                                    mostrarExtras();
+                                }else{
+                                    //NO SE REGISTRO
+                                    ventanasModales("erro","Extra no registrado");
+                                }
+                            
+                            }
+                        });
+                    }else{
+                            //CAMPO DE TEXTO INCORRECTO
+                        ventanasModales("adve","Caracteres especiales");
+                    
+                    }
+        }else{
+            ventanasModales("adve","Campos obligatorio");
+        }
+
+        // localStorage.removeItem("serviciosVisas");
+    }
+
+
+
+      //DESCUENTOS
+    //MOSTRAR FORMULARIO  
+    function agregarDesForm(){
+        $(".containerDescuentos").hide();
+        $("#descuentosForm").show();
+        $("#linkAgregarDes").hide();
+        position = $('#descuentosForm').position();
+        $('html, body').animate({scrollTop: (position.top - 90)}, 1000);
+    }
+
+     //CANCELAR FORMULARIO
+     function cancelarDesForm(){
+        $("#desForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        $(".containerDescuentos").show();
+        $("#descuentosForm").hide();
+        $("#linkAgregarDes").show();
+        document.querySelector('#desForm').reset();
+    }
+
+    //AGREGAR DESCUENTO
+    function agregarDes(){
+        $("#desForm").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+        let categoria= document.querySelector("#fieldCategoria").value;
+        let porcentaje= document.querySelector("#fieldPorcentaje").value;
+
+        if(categoria!="" && porcentaje!=""){
+            //SI TIENEN TEXTO
+            //VALIDAR CAMPOS DE TEXTO
+            let regex = /^[0-9a-zA-Z áéíóúñÑ.,()\_]+$/;
+                if(regex.test(categoria)){
+                    //CAMPOS DE TEXTO CORRECTOS
+                        $.ajax({
+                            type:'POST',
+                            url:'descuentos/agregar_descuento.php',
+                            data:{categoria,porcentaje,idservicio},
+                            success:function(respo){
+                                let resultado= eval(respo);
+                                //VALIDAR SI SE REGISTRO DOCUMENTO
+                                if(resultado!=0){
+                                    //SI SE REGISTRO
+                                    ventanasModales("bien","Descuento registrado");
+                                    cancelarDesForm();
+
+                                    //AGREGAR DOCUMENTO AL LOCALSTORAGE
+                                    let des={
+                                        "iddescuento":resultado,
+                                        "descuento":categoria,
+                                        "porcentaje":porcentaje
+                                    };
+                                    
+                                    let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serext=serv.descuentos;
+                                    serext.push(des);
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+                                    localStorage.removeItem("serviciosMelchor");
+
+                                    mostrarDescuentos();
+                                }else{
+                                    //NO SE REGISTRO
+                                    ventanasModales("erro","Descuento no registrado");
+                                }
+                            
+                            }
+                        });
+                    }else{
+                            //CAMPO DE TEXTO INCORRECTO
+                        ventanasModales("adve","Caracteres especiales");
+                    
+                    }
+        }else{
+            ventanasModales("adve","Campos obligatorio");
+        }
+
+        // localStorage.removeItem("serviciosVisas");
+    }
+
+
+
+
+
+
+
+    /////////////////////////////////////////////////////////////
+    ///ELIMINAR
+
+    //ELIMINAR DOCUMENTO
+    function eliminarDocumento(iddocumento){
+        $.ajax({
+				type:'POST',
+				url:'documentos/eliminar_documento.php',
+				data:{iddocumento},
+				success:function(respos){
+                   
+                    let resultado=eval(respos);
+                        //VALIDAR SI SE ELIMINO DOCUMENTO
+                        if(resultado==0){
+                            //SI SE REGISTRO
+                            ventanasModales("bien","Documento eliminado");
+
+                            let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serdoc=serv.documentos;
+                                    let filter=serdoc.filter(doc => doc.iddocumento!=iddocumento);
+                                    serv.documentos=filter;
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+
+                            mostrarDocumentos();
+                        }else{
+                            //NO SE REGISTRO
+                            ventanasModales("erro","Documento no eliminado");
+                        }
+
+                     }
+			    });
+                
+        }
+
+   
+     //ELIMINAR EXTRAS
+     function eliminarExtra(idextra){
+        $.ajax({
+				type:'POST',
+				url:'extrass/eliminar_extras.php',
+				data:{idextra},
+				success:function(respos){
+                   
+                    let resultado=eval(respos);
+                        //VALIDAR SI SE ELIMINO DOCUMENTO
+                        if(resultado==0){
+                            //SI SE REGISTRO
+                            ventanasModales("bien","Extra eliminado");
+
+                            let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serext=serv.extras;
+                                    let filter=serext.filter(ext => ext.idextra!=idextra);
+                                    serv.extras=filter;
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+
+                            mostrarExtras();
+                        }else{
+                            //NO SE REGISTRO
+                            ventanasModales("erro","Extra no eliminado");
+                        }
+
+                     }
+			    });
+                
+        }
+
+
+          //ELIMINAR DESCUENTOS
+     function eliminarDescuento(iddescuento){
+        $.ajax({
+				type:'POST',
+				url:'descuentos/eliminar_descuento.php',
+				data:{iddescuento},
+				success:function(respos){
+                   
+                    let resultado=eval(respos);
+                        //VALIDAR SI SE ELIMINO DOCUMENTO
+                        if(resultado==0){
+                            //SI SE REGISTRO
+                            ventanasModales("bien","Descuento eliminado");
+
+                            let serv=JSON.parse(localStorage.getItem('servicioSeleccionadoMelchor'));
+                                    let serdes=serv.descuentos;
+                                    let filter=serdes.filter(des => des.iddescuento!=iddescuento);
+                                    serv.descuentos=filter;
+                                    localStorage.setItem('servicioSeleccionadoMelchor',JSON.stringify(serv));
+
+                            mostrarDescuentos();
+                        }else{
+                            //NO SE REGISTRO
+                            ventanasModales("erro","Descuento no eliminado");
+                        }
+
+                     }
+			    });
+                
+        }
+        //////////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+            if(usuario==null){
+                cerrarSesion();
+            }
+
+            if(usuario=="admin"){
+                $("#usarioADMIN").show();
+            }
+            document.querySelector('#usuarioCerrar').textContent=usuario;
+        }
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../../index.html';
+    }
+</script>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Formatos</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../../header.css">
+    <link rel="stylesheet" href="formatos.css">
+    <link rel="stylesheet" href="../../../spinner.css">
+    <link rel="stylesheet" href="../../../ventanas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../../../jquery/jquery-3.5.1.min.js"></script>
+
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../../../img/formatos.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Formatos</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../../../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="../../clientes.html" class='menu_item'>/Clientes</a><a href="../detalles_cliente.html" class='menu_item'>/Detalles</a><a href="solicitud_visa.html" class='menu_item'>/Formatos</a>
+   </nav>
+   
+   
+   <!-- CONTENIDO -->
+   <section class="container" id='content'>
+
+       <div class="container_agregar" id='agregarClientes'>
+           <h1 class='container_title'>Solicitud de visa</h1>
+           <p id="nombre_servicio"></p>
+           <table class='container_tabla_form'>
+            <tbody>
+
+            
+            <form id="formFormato">
+                <tr>
+                    <td><label>DS-160: </label></td><td><input type="text" id='fieldDS' class='input_camp short' ></td>
+                </tr>
+                <tr>
+                    <td><label>Correo: </label></td><td><input type="text" id='fieldCorreo' class='input_camp' ></td>
+                </tr>
+                <tr>
+                    <td><label>Fecha inicio: </label></td><td><input type="date" id='fieldInicio' class='input_camp short' ></td>
+                </tr>
+                <tr>
+                    <td><label>Fecha cita cas: </label></td><td><input type="date" id='fieldCitacas' class='input_camp short' ></td>
+                </tr>
+                <tr>
+                    <td><label>Embajada: </label></td><td><input type="text" id='fieldEmbajda' class='input_camp short' ></td>
+                </tr>
+                <tr>
+                    <td><label>Tipo de servicio: </label></td>
+                    <td>
+                        <label class='radio radioTip'>
+                            <input type='radio' class='tipser' name='tips'
+                            value='Primera vez'  checked>
+                            <span></span>Primera vez
+                            </label>
+    
+                        <label class='radio radioTip'>
+                            <input type='radio' class='tipser' name='tips'
+                            value='Renovación' >
+                            <span></span>Renovación
+                            </label>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Aprobado: </label></td>
+                    <td>
+                        <label class='radio radioA'>
+                            <input type='radio' class='aprobado' name='aprob'
+                            value='Aprobado'  checked>
+                            <span></span>Aprobado
+                            </label>
+    
+                        <label class='radio radioA'>
+                            <input type='radio' class='aprobado' name='aprob'
+                            value='Negado' >
+                            <span></span>Negado
+                            </label>
+
+                            <label class='radio radioA'>
+                                <input type='radio' class='aprobado' name='aprob'
+                                value='' >
+                                <span></span>No aplica
+                                </label>
+                        <!-- <input type="text" id='fieldAprovado' class='input_camp short' > -->
+                    </td>
+                </tr>
+
+
+
+               <tr>
+                   <td>1.- <label>Nombre completo: </label></td><td><input type="text" id='fieldNombre' class='input_camp' ></td>
+               </tr>
+               <tr>
+                   <td>2.- <label>Lugar y fecha de nacimiento:</label></td><td><input type="text" id='fieldLugarNacimiento' class='input_camp' ></td>
+               </tr>
+               <tr>
+                   <td>3.- <label>Curp: </label></td><td><input type="text" id='fieldCurp' class='input_camp' ></td>
+               </tr>
+               <tr>
+                   <td>4.- <label>Numero de pasaporte: </label></td><td><input type="text" id='fieldPasaporte' class='input_camp short' ></td>
+               </tr>
+               <tr>
+                    <td>5.- <label>Lugar expedición: </label></td><td><input type="text" id='fieldLugarPasaporte' class='input_camp' ></td>
+                </tr>
+               <tr>
+                <td>6.- <label>Fecha de expedición: </label></td><td><input type="DATE" id='fieldExpedicion' class='input_camp short' ></td>
+                </tr>
+               <tr>
+                   <td>7.- <label>Fecha de vencimiento: </label></td><td><input type="date" id='fieldVencimiento'  class='input_camp short' ></td>
+               </tr>
+               <tr>
+                <td>8.- <label>Domicilio completo: </label></td><td><input type="text" id='fieldDomicilio'  class='input_camp' placeholder="No escribir #"></td>
+            </tr>
+            <tr>
+                <td>9.- <label>Telefonos (casa y/o celular): </label></td><td><input type="text" id='fieldTelefono'  class='input_camp' ></td>
+            </tr>
+            <tr>
+                <td>10.- <label>Estado civil:</label></td>
+                <td>
+                    <label class='radio radioE'>
+                        <input type='radio' class='estadoCivil' name='civil'
+                        value='Solter@' checked>
+                        <span></span>Solter@
+                        </label>
+
+                        <label class='radio radioE'>
+                            <input type='radio' class='estadoCivil' name='civil'
+                            value='Casad@'>
+                            <span></span>Casad@
+                            </label>
+
+                        <label class='radio radioE'>
+                            <input type='radio' class='estadoCivil' name='civil'
+                            value='Viud@' >
+                            <span></span>Viud@
+                            </label>
+
+                        <label class='radio radioE'>
+                            <input type='radio' class='estadoCivil' name='civil'
+                            value='Divorciad@'>
+                            <span></span>Divorciad@
+                            </label>
+                        <label class='radio radioE'>
+                            <input type='radio' class='estadoCivil' name='civil'
+                            value='Unión libre'>
+                            <span></span>Unión libre
+                            </label>
+                        <label class='radio radioE'>
+                            <input type='radio' class='estadoCivil' name='civil'
+                            value='Separad@'>
+                            <span></span>Separad@
+                            </label>
+                </td>
+            </tr>
+            <tr>
+                <td>11.- <label>Nombre del conyuge (aun siendo viudo o divorciado): </label></td><td><input type="text" id='fieldConyuge'  class='input_camp' ></td>
+            </tr>
+            <tr>
+                <td>12.- <label>Lugar y fecha de nacimiento del conyuge: </label></td><td><input type="text" id='fieldNacimientoConyuge'  class='input_camp' ></td>
+            </tr>
+            <tr>
+                <td>13.- <label>Nombre y fecha de nacimiento de papá: </label></td><td><input type="text" id='fieldNacimientoPapa'  class='input_camp' ></td>
+            </tr>
+            <tr>
+                <td>14.- <label>Nombre y fecha de nacimiento de mamá: </label></td><td><input type="text" id='fieldNacimientoMama'  class='input_camp'></td>
+            </tr>
+            <tr>
+                <td>15.- <label>Mencionar si tiene familiar en EEUU (papá, mamá, herman@s, espos@) anotar nombre completo y estatus migratorio: </label></td><td><textarea  id="fieldFamiliarEu" cols="60" rows="5"></textarea></td>
+            </tr>
+            <tr>
+                <td>16.- <label>Nombre, dirección con código postal y teléfono a donde llegará en EEUU: </label></td><td><textarea id="fieldDireccionEu" cols="60" rows="5" placeholder="No escribir #"></textarea></td>
+            </tr>
+            <tr>
+                <td>17.- <label>¿Quien pagará los gastos? </label></td><td><input type="text" id='fieldGastos'  class='input_camp'></td>
+            </tr>
+            <tr>
+                <td>18.- <label>Domicilio de quién pagará los gastos: </label></td><td><input type="text" id='fieldDomicilioGastos'  class='input_camp' placeholder="No escribir #"></td>
+            </tr>   
+            <tr>
+                <td>19.- <label>Datos de su ocupación (empleo, estudio, sueldo mensual, nombre de jefe inmediato, dirección del negocio, empresa, escuela): </label></td><td><textarea  id="fieldDatosOcupacion" cols="60" rows="5"></textarea></td>
+            </tr>
+            <tr>
+                <td>20.- <label>En caso de renovación, anotar las ultimas 5 visitas a EEUU: </label></td><td><textarea  id="fieldRenovacion" cols="60" rows="3"></textarea></td>
+            </tr>
+                <tr>
+                    <td><label for="">Fecha de expedición de su visa:</label></td><td><input type="date" id="fieldFechaRenovacion" class='input_camp short'></td>
+                </tr>
+                <tr>
+                    <td><label for="">Lugar de expedición:</label></td><td><input type="text" id="fieldLugarExpedicion" class='input_camp'></td>
+                </tr>
+            <tr>
+                <td>21.- <label>En caso de haber sido rechazad@, anotar fechas(s) y motivo (si lo conoce): </label></td><td><textarea  id="fieldRechazado" cols="60" rows="2"></textarea></td>
+            </tr>
+            <tr>
+                <td>22.- <label for="">¿Usted ha entrado ilegalmente a EEUU alguna vez?, si es si, ¿De que forma entró?</label></td>
+                <td><textarea  id="fieldilegal" cols="60" rows="2"></textarea></td>
+            </tr>
+            <tr>
+                <td>23.- <label>Mencionar si alguien ha tramitado una solicitud de residencia en su nombre (fecha y nombre de la persona que lo ha solicitado): </label></td><td><input type="text" id='fieldResidencia'  class='input_camp'></td>
+            </tr>
+            <tr>
+                <td>24.- <label>¿Como viajaras? </label></td>
+                <td>
+                    <label class='radio radioV'>
+                        <input type='radio' class='comoViajar' name='viaje'
+                        value='Solo'  checked>
+                        <span></span>Solo
+                        </label>
+
+                    <label class='radio radioV'>
+                        <input type='radio' class='comoViajar' name='viaje'
+                        value='Acompañado' >
+                        <span></span>Acompañado
+                        </label>
+
+                </td>
+            </tr>
+            <tr>
+                <td><label>Si es acompañado, anotar los nombres: </label></td><td><textarea  id="fieldAcompañantes" cols="60" rows="2"></textarea></td>
+            </tr>
+            <tr>
+                <td>25.- <label>Fecha probable de llegada: </label></td><td><input type="date" id='fieldFechaLlegada'  class='input_camp short'></td>
+            </tr>
+            <tr>
+                <td>26.- <label>Tiempo de estancia: </label></td><td><input type="text" id='fieldEstancia'  class='input_camp'></td>
+            </tr>
+         
+
+               <tr>
+                   <td colspan='2' class='tabla_bottones'>
+                    <button class='tabla_cta delete' onclick='eliminar()'>Eliminar info</button>
+                   <button class='tabla_cta' onclick='limpiar()'>Limpiar</button>
+                   <button class='tabla_cta' onclick='imprimirSolicitud()'>General Pdf</button>
+                   <button class='tabla_cta save' onclick='guardar()'>Guardar</button>
+               </tr>
+            </form>
+        </tbody>
+           </table>
+       </div>
+   </section>
+
+   <div id="resultado">
+
+   </div>
+
+    
+
+  <!-- /////////////////////////// -->
+  <!-- VENTANA MODAL GENERAL -->
+    <div class="modal_confirmado" id='modal'>
+        <p class='modal_text'></p>
+    </div>
+    
+    
+    
+    <script src="../../../jquery/ventanas.js"></script>
+    <script src="../../../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    $(document).ready(function(){
+
+
+
+     cargarDatos();
+    validarUsuario();
+    fecha();
+
+}); 
+
+
+
+//VARIABLES
+let usuario=sessionStorage.getItem("usuarioMelchor");
+let idinfo= JSON.parse(localStorage.getItem('idventaDetFormatos'));
+let idventaDet= idinfo.idventaDet;
+let servicio = idinfo.servicio+" ("+idinfo.modalidad+")";
+document.querySelector('#nombre_servicio').textContent=servicio;
+    
+
+
+    function cargarDatos(){
+        $.ajax({
+                type:'POST',
+                url:'cargar_datos.php',
+                data:{idventaDet},
+                success:function(respos){
+                     let resultado=eval(respos);
+                     console.log(resultado);
+                   
+                    document.querySelector('#fieldDS').value=resultado[1];
+                    document.querySelector('#fieldCorreo').value=resultado[2];
+                    document.querySelector('#fieldInicio').value=resultado[3];
+                    document.querySelector('#fieldCitacas').value=resultado[4];
+                    document.querySelector('#fieldEmbajda').value=resultado[5];
+                    switch(resultado[6]){
+                        case 'Aprobado':
+                        let inptA0 =document.querySelectorAll(".radioA input[type=radio]")[0];
+                            inptA0.setAttribute('checked', true);
+                        break;
+                        case 'Negado':
+                        let inptA1 =document.querySelectorAll(".radioA input[type=radio]")[1];
+                            inptA1.setAttribute('checked', true);
+                        break;
+                        case '':
+                        let inptA2 =document.querySelectorAll(".radioA input[type=radio]")[2];
+                            inptA2.setAttribute('checked', true);
+                        break;
+                    }
+                    // document.querySelector('#fieldAprovado').value=resultado[5];
+
+                    document.querySelector('#fieldNombre').value= resultado[7];
+                    document.querySelector('#fieldLugarNacimiento').value= resultado[8];
+                    document.querySelector('#fieldCurp').value= resultado[9];
+                    document.querySelector('#fieldPasaporte').value= resultado[10];
+                    document.querySelector('#fieldLugarPasaporte').value=resultado[11];
+                    document.querySelector('#fieldExpedicion').value= resultado[12];
+                    document.querySelector('#fieldVencimiento').value=resultado[13]; 
+                    document.querySelector('#fieldDomicilio').value=resultado[14]; 
+                    document.querySelector('#fieldTelefono').value= resultado[15];
+                    
+                   switch(resultado[16]){
+                    case 'Solter@':
+                    let inpt0 =document.querySelectorAll(".radioE input[type=radio]")[0];
+                    inpt0.setAttribute('checked', true);
+                    break;
+                    case 'Casad@':
+                    let inpt1 =document.querySelectorAll(".radioE input[type=radio]")[1];
+                    inpt1.setAttribute('checked', true);
+                    break;
+                    case 'Viud@':
+                    let inpt2 =document.querySelectorAll(".radioE input[type=radio]")[2];
+                    inpt2.setAttribute('checked', true);
+                    break;
+                    case 'Divorciad@':
+                    let inpt3 =document.querySelectorAll(".radioE input[type=radio]")[3];
+                    inpt3.setAttribute('checked', true);
+                    break;
+                   }
+
+                     document.querySelector("#fieldConyuge").value=resultado[17]; 
+                     document.querySelector('#fieldNacimientoConyuge').value= resultado[18];
+                     document.querySelector('#fieldNacimientoPapa').value= resultado[19];
+                     document.querySelector('#fieldNacimientoMama').value=resultado[20]; 
+                     document.querySelector('#fieldFamiliarEu').value=resultado[21]; 
+                     document.querySelector('#fieldDireccionEu').value=resultado[22]; 
+                     document.querySelector('#fieldGastos').value=resultado[23]; 
+                     document.querySelector('#fieldDomicilioGastos').value=resultado[24];
+                     document.querySelector('#fieldDatosOcupacion').value=resultado[25]; 
+                     document.querySelector('#fieldRenovacion').value= resultado[26];
+                     document.querySelector('#fieldFechaRenovacion').value=resultado[27]; 
+                     document.querySelector('#fieldLugarExpedicion').value= resultado[28];
+                     document.querySelector('#fieldRechazado').value=resultado[29]; 
+                     document.querySelector('#fieldilegal').value=resultado[30];
+                     document.querySelector('#fieldResidencia').value=resultado[31]; 
+                
+                     switch(resultado[32]){
+                        case 'Solo':
+                        let inptv0 =document.querySelectorAll(".radioV input[type=radio]")[0];
+                        inptv0.setAttribute('checked', true);
+                        break;
+                        case 'Acompañado':
+                        let inptv1 =document.querySelectorAll(".radioV input[type=radio]")[1];
+                        inptv1.setAttribute('checked', true);
+                        break;
+                       
+                    }
+                     document.querySelector('#fieldAcompañantes').value=resultado[33]; 
+                     document.querySelector('#fieldFechaLlegada').value= resultado[34];
+                     document.querySelector('#fieldEstancia').value= resultado[35];
+
+                     switch(resultado[36]){
+                        case 'Primera vez':
+                        let inptT0 =document.querySelectorAll(".radioTip input[type=radio]")[0];
+                            inptT0.setAttribute('checked', true);
+                        break;
+                        case 'Renovación':
+                        let inptT1 =document.querySelectorAll(".radioTip input[type=radio]")[1];
+                            inptT1.setAttribute('checked', true);
+                        break;
+                        
+                    }
+                        
+                }
+            });
+    }
+
+function limpiar(){
+    $("#formFormato").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+    document.querySelector('#formFormato').reset();
+}
+
+
+
+function imprimirSolicitud(){
+    $("#formFormato").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+        let fieldDS=document.querySelector('#fieldDS').value;
+    let fieldCorreo=document.querySelector('#fieldCorreo').value;
+    let fieldInicio=document.querySelector('#fieldInicio').value;
+    let fieldCitacas=document.querySelector('#fieldCitacas').value;
+    let fieldEmbajda=document.querySelector('#fieldEmbajda').value;
+    let fieldTiposervicio=document.querySelector(".radioTip input[type='radio']:checked").value;
+    
+    let fieldAprovado=document.querySelector(".radioA input[type='radio']:checked").value;
+    // let fieldAprovado=document.querySelector('#fieldAprovado').value;
+
+    let fieldNombre= document.querySelector('#fieldNombre').value;
+    let fieldLugarNacimiento= document.querySelector('#fieldLugarNacimiento').value;
+    let fieldCurp= document.querySelector('#fieldCurp').value;
+    let fieldPasaporte= document.querySelector('#fieldPasaporte').value;
+    let fieldLugarPasaporte= document.querySelector('#fieldLugarPasaporte').value;
+    let fieldExpedicion= document.querySelector('#fieldExpedicion').value;
+    let fieldVencimiento= document.querySelector('#fieldVencimiento').value;
+    let fieldDomicilio= document.querySelector('#fieldDomicilio').value;
+    let fieldTelefono= document.querySelector('#fieldTelefono').value;
+    let estadoCivil= document.querySelector(".radioE input[type='radio']:checked").value;
+    let fieldConyuge= document.querySelector("#fieldConyuge").value;
+    let fieldNacimientoConyuge= document.querySelector('#fieldNacimientoConyuge').value;
+    let fieldNacimientoPapa= document.querySelector('#fieldNacimientoPapa').value;
+    let fieldNacimientoMama= document.querySelector('#fieldNacimientoMama').value;
+    let fieldFamiliarEu= document.querySelector('#fieldFamiliarEu').value;
+    let fieldDireccionEu= document.querySelector('#fieldDireccionEu').value;
+    let fieldGastos= document.querySelector('#fieldGastos').value;
+    let fieldDomicilioGastos= document.querySelector('#fieldDomicilioGastos').value;
+    let fieldDatosOcupacion= document.querySelector('#fieldDatosOcupacion').value;
+    let fieldRenovacion= document.querySelector('#fieldRenovacion').value;
+    let fieldFechaRenovacion= document.querySelector('#fieldFechaRenovacion').value;
+    let fieldLugarExpedicion= document.querySelector('#fieldLugarExpedicion').value;
+    let fieldRechazado= document.querySelector('#fieldRechazado').value;
+    let fieldilegal= document.querySelector('#fieldilegal').value;
+    let fieldResidencia= document.querySelector('#fieldResidencia').value;
+    let comoViajar= document.querySelector(".radioV input[type='radio']:checked").value;
+    let fieldAcompanantes= document.querySelector('#fieldAcompañantes').value;
+    let fieldFechaLlegada= document.querySelector('#fieldFechaLlegada').value;
+    let fieldEstancia= document.querySelector('#fieldEstancia').value;
+    
+
+    let solicitud={
+        fieldDS,
+        fieldCorreo,
+        fieldInicio,
+        fieldCitacas,
+        fieldEmbajda,
+        fieldTiposervicio,
+        fieldAprovado,
+        fieldNombre, 
+        fieldLugarNacimiento, 
+        fieldCurp,
+        fieldPasaporte, 
+        fieldLugarPasaporte,
+        fieldExpedicion, 
+        fieldVencimiento,
+        fieldDomicilio,
+        fieldTelefono,
+        estadoCivil, 
+        fieldConyuge,
+        fieldNacimientoConyuge,
+        fieldNacimientoPapa,
+        fieldNacimientoMama,
+        fieldFamiliarEu,
+        fieldDireccionEu,
+        fieldGastos,
+        fieldDomicilioGastos,
+        fieldDatosOcupacion,
+        fieldRenovacion,
+        fieldFechaRenovacion,
+        fieldLugarExpedicion,
+        fieldRechazado,
+        fieldilegal,
+        fieldResidencia,
+        comoViajar,
+        fieldAcompanantes,
+        fieldFechaLlegada,
+        fieldEstancia,
+        usuario
+    };
+
+         const solic=JSON.stringify(solicitud);
+        window.open("imprimirSolicitudVisa.php?sol="+solic,'_blank'); 
+
+}
+
+//GUARDAR INFORMACIÓN LA BASE DE DATOS
+function guardar(){
+    $("#formFormato").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+        let fieldDS=document.querySelector('#fieldDS').value;
+        let fieldCorreo=document.querySelector('#fieldCorreo').value;
+        let fieldInicio=document.querySelector('#fieldInicio').value;
+        let fieldCitacas=document.querySelector('#fieldCitacas').value;
+        let fieldEmbajda=document.querySelector('#fieldEmbajda').value;
+        let fieldTiposervicio=document.querySelector(".radioTip input[type='radio']:checked").value;
+        let fieldAprovado=document.querySelector(".radioA input[type='radio']:checked").value;
+        let fieldNombre= document.querySelector('#fieldNombre').value;
+        let fieldLugarNacimiento= document.querySelector('#fieldLugarNacimiento').value;
+        let fieldCurp= document.querySelector('#fieldCurp').value;
+        let fieldPasaporte= document.querySelector('#fieldPasaporte').value;
+        let fieldLugarPasaporte= document.querySelector('#fieldLugarPasaporte').value;
+        let fieldExpedicion= document.querySelector('#fieldExpedicion').value;
+        let fieldVencimiento= document.querySelector('#fieldVencimiento').value;
+        let fieldDomicilio= document.querySelector('#fieldDomicilio').value;
+        let fieldTelefono= document.querySelector('#fieldTelefono').value;
+        let estadoCivil= document.querySelector(".radioE input[type='radio']:checked").value;
+        let fieldConyuge= document.querySelector("#fieldConyuge").value;
+        let fieldNacimientoConyuge= document.querySelector('#fieldNacimientoConyuge').value;
+        let fieldNacimientoPapa= document.querySelector('#fieldNacimientoPapa').value;
+        let fieldNacimientoMama= document.querySelector('#fieldNacimientoMama').value;
+        let fieldFamiliarEu= document.querySelector('#fieldFamiliarEu').value;
+        let fieldDireccionEu= document.querySelector('#fieldDireccionEu').value;
+        let fieldGastos= document.querySelector('#fieldGastos').value;
+        let fieldDomicilioGastos= document.querySelector('#fieldDomicilioGastos').value;
+        let fieldDatosOcupacion= document.querySelector('#fieldDatosOcupacion').value;
+        let fieldRenovacion= document.querySelector('#fieldRenovacion').value;
+        let fieldFechaRenovacion= document.querySelector('#fieldFechaRenovacion').value;
+        let fieldLugarExpediccion= document.querySelector('#fieldLugarExpedicion').value;
+        let fieldRechazado= document.querySelector('#fieldRechazado').value;
+        let fieldilegal= document.querySelector('#fieldilegal').value;
+        let fieldResidencia= document.querySelector('#fieldResidencia').value;
+        let comoViajar= document.querySelector(".radioV input[type='radio']:checked").value;
+        let fieldAcompanantes= document.querySelector('#fieldAcompañantes').value;
+        let fieldFechaLlegada= document.querySelector('#fieldFechaLlegada').value;
+        let fieldEstancia= document.querySelector('#fieldEstancia').value;
+
+      
+
+        $.ajax({
+                type:'POST',
+                url:'guardar_solicitud.php',
+                data:{fieldDS,fieldCorreo,fieldInicio,fieldCitacas,fieldEmbajda,fieldTiposervicio,fieldAprovado,fieldNombre, fieldLugarNacimiento, fieldCurp,fieldPasaporte,fieldLugarPasaporte, fieldExpedicion, fieldVencimiento,fieldDomicilio,
+                        fieldTelefono,estadoCivil, fieldConyuge,fieldNacimientoConyuge,fieldNacimientoPapa,fieldNacimientoMama,fieldFamiliarEu,fieldDireccionEu,fieldGastos,fieldDomicilioGastos,fieldDatosOcupacion, fieldRenovacion,fieldFechaRenovacion,fieldLugarExpediccion,fieldRechazado,fieldilegal, fieldResidencia,comoViajar,fieldAcompanantes,fieldFechaLlegada,fieldEstancia,idventaDet},
+                success:function(respos){
+                    let resultado=eval(respos);
+                    //   $("#resultado").html(respos);
+                    if(resultado>0){
+                            ventanasModales("bien","Solicitud guardada");
+                        }else{
+                            ventanasModales("erro","Solicitud no guardada");
+                        }
+                        
+                }
+            });
+}
+
+//ELIMINAR DATOS GUARDADOS EN LA BASE DE DATOS  
+function eliminar(){
+    $("#formFormato").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+    $.ajax({
+            type:'POST',
+            url:'eliminar_datos.php',
+            data:{idventaDet},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Información eliminada");
+                }else{
+                    ventanasModales("erro","Información no eliminada");
+                }
+                limpiar();
+            }
+        });
+}
+
+
+////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+
+    if(usuario==null){
+        cerrarSesion();
+        }
+        document.querySelector('#usuarioCerrar').textContent=usuario;
+    }
+
+    //CERRAR SESION
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+            localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../../../index.html';
+    }
+
+
+
+
+</script>

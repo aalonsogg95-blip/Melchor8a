@@ -1,0 +1,382 @@
+
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+
+
+/*FORMULARIO BUSCAR*/
+.form_buscar{
+    width: 70%;
+    height: 100%;
+    margin: 20px auto;
+    text-align: center;
+}
+
+
+.form_buscar input{
+    display: block;
+    margin: 10px auto;
+    font-size: 0.9em;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #1c1c1c;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 250px;
+    display: inline-block;
+}
+
+
+
+.form_buscar .form_cta{
+    border-radius: 10px;
+    width: 100px;
+    font-size: 0.9em;
+    margin-top: 20px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: inherit;
+}
+/*****************************************************************************/
+/*FILTROS*/
+.filtros{
+    width: 90%;
+    margin: 0px auto;
+    /* outline: 1px solid rgb(175, 175, 175); */
+    border-radius: 20px;
+    text-align: center;
+    padding: 10px 0;
+}
+.filtros ul li{
+    list-style: none;
+    display: inline-block;
+    padding: 5px 10px;
+    color:#0382e0;
+}
+/*Inputs radio*/
+
+    .radio{
+        font-size: 18px;
+    position: relative;
+    vertical-align: middle;
+    display: inline-block;
+    /* padding-right: 30px; */
+    font-size: 18px;
+    padding-left: 25px;
+    /* outline: 1px solid #000; */
+
+    }
+    .radio input[type="radio"]{
+    display: none;
+    }
+    .radio span{
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid #0382e0;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 2px;
+    }
+    .radio span:after{
+    content: " ";
+    height: 14px;
+    width: 14px;
+    background-color: #0382e0;
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    transition: 300ms ease-in-out 0s;
+    }
+
+    .radio input[type="radio"]:checked ~ span:after{
+        transform: translate(-50%, -50%) scale(1);
+    }
+	
+
+/****************************************************************************/
+
+/*MENU DE OPCIONES*/
+.menu_opciones{
+    width: 80%;
+    margin: 50px auto;
+    height: 100%;
+    text-align: center;
+  
+}
+.menu_items{
+    display: inline-block;
+    margin: 0px 70px;
+    font-size: 1.1em;
+}
+
+.menu_items-cta{
+    text-decoration: none;
+    color:#0382e0;
+    position: relative;
+}
+.menu_items-cta::before{
+    content: url("../img/anadir.png");
+    position: relative;
+    top: 2px;
+    right: 2px;
+}
+.menu_itemSpan{
+     font-weight: 600;   
+}
+
+
+/*******************************************************************************/
+/* CONTENIDO */
+
+.container{
+  width: 90%;
+  height: 100%;
+    margin: 0 auto;
+    padding: 0.1px 0;
+    background: white;
+    /* outline: 1px solid #000; */
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+
+.container .tablaClientes{
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.4);
+}
+.container .tablaClientes th{
+    border: 2px solid #3b3b3b;
+    padding: 5px 0px;
+}
+.container .tablaClientes td{
+    border-bottom: 1px solid gray;
+    padding: 4px 0;
+}
+.container .tablaClientes a{
+    text-decoration: none;
+    color:#0382e0;
+}
+.container .tablaClientes .linkCliente:before{
+    content: url('../img/cliente.png');
+    position: relative;
+    top:2px;
+    right: 2px;
+}
+.container .tablaClientes .tdFecha{
+    color:rgb(96, 96, 96);
+}
+.container .container_mostrar .nohay{
+    color: crimson;
+}
+ /*USUARIO QUE REGISTRO, ELIMINO O MODIFICO*/
+ .container_mostrar .tablaClientes .tdUsuario{
+    color:rgb(129, 128, 128);
+    font-size: 0.9em;
+    display: none;
+    border-bottom: 0px;
+    width: 80px;
+}
+
+
+#usarioADMIN{
+    display: none;
+}
+
+
+/* AGREGAR CLIENTE */
+.container_agregar{
+ display: none;
+   
+ }
+.container_title{
+ text-align: center;
+    margin: 20px 0;
+}
+
+.container_tabla_form{
+    margin: 0 auto;
+    /*border: 1px solid #000;*/
+}
+.container_tabla_form td{
+    text-align: left;
+    padding: 10px 0;
+}
+
+
+.container_tabla_form td label{
+    margin-right: 50px;
+    font-size: 1.2em;
+}
+
+.container_tabla_form td .input_camp{
+    font-size: 1em;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 200px;
+}
+.container_tabla_form .tabla_bottones{
+    text-align: center;
+}
+
+.container_tabla_form .tabla_cta{
+    width: 100px;
+    margin-top: 20px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: inherit;
+} 
+
+
+/***********************************************************/
+@media screen and (max-width:768px){
+    
+    /*MOSTRAR CLIENTES*/
+    .container_mostrar table{
+         width: 100%;
+    }
+    /*MENU DE OPCIONES*/   
+    .menu_items{
+        margin: 0 30px;
+        }
+}
+
+
+@media screen and (max-width:450px){
+    
+    /*HEADER*/
+    
+    /*FORMULARIO BUSCAR*/
+    .form_buscar input{
+        margin: 0px auto;
+    }
+    .form_buscar .form_cta{
+        margin-top: 10px;
+    }
+    
+    /*TABLA MOSTRAR*/
+    .container_mostrar .tablaClientes{
+        width: 100%;
+        box-shadow: 0 0 32px -16px rgba(0,0,0,0);
+    }
+    .container_mostrar .tablaClientes tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        border: 1px solid grey;
+        margin-bottom: 10px;
+
+    }
+    .container_mostrar .tablaClientes td[data-titulo]{
+        display: flex;
+        border: 0px;
+    }
+    .container_mostrar .tablaClientes td[data-titulo]::before{
+        content: attr(data-titulo);
+        width: 200px;
+        font-weight: 700;
+    }
+    .container_mostrar .tablaClientes thead{
+        display: none;
+    }
+    
+    
+
+    /* AGREGAR CLIENTE */
+    .container_tabla_form{
+        width: 90%;
+    }
+    .container_tabla_form td label{
+    margin-right: 30px;
+    
+    }
+    
+    .container_tabla_form td .input_camp{
+    width: 100%;
+    
+    }
+   
+    
+}
+
+
+
+
+@media screen and (max-width:768px){
+
+
+    .menu_opciones .menu_items{
+      display: block;
+      margin: 0 auto;
+      width: 100%;
+    }
+    /*MOSTRAR CLIENTES*/
+  #mostrarServicios{
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0);
+  }
+  .container_mostrar .tablaServicios{
+    width: 100%;
+    
+  }
+.container_mostrar .tablaServicios tr{
+    display: flex;
+    flex-direction: column;
+    align-items:stretch;
+    border: 1px solid grey;
+    margin-bottom: 10px;
+}
+.container_mostrar .tablaServicios td[data-titulo]{
+    display: flex;
+    border: 0px;
+}
+.container_mostrar .tablaServicios td[data-titulo]::before{
+    content: attr(data-titulo);
+    width: 200px;
+    font-weight: 700;
+}
+.container_mostrar .tablaServicios thead{
+    display: none;
+}
+   
+    /*AGREGAR SERVICIO*/
+    .container_tabla_form{
+      width: 90%;
+    }
+  
+  
+  
+  }
+  

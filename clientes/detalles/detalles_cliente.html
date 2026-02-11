@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Detalles cliente</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../header.css">
+    <link rel="stylesheet" href="detalles_cliente.css">
+    <link rel="stylesheet" href="../../ventanas.css">
+    <link rel="stylesheet" href="ventas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../../jquery/jquery-3.5.1.min.js"></script>
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../../img/cliente.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Detalles cliente <span id='usuario'></span></h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+  </header>
+  
+  
+  <!--FECHA -->
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="../clientes.html" class='menu_item'>/Clientes</a><a href="#/" class='menu_item'>/Detalles cliente</a>
+   </nav>
+   
+   
+   
+
+    
+    <section class='mostrarInfoCliente'>
+
+        <div id="datos_cliente" class="container">
+            <form id="formCliente">
+                    <table>
+                        <tr>
+                            <th colspan="3">Datos del cliente seleccionado</th>
+                        </tr>
+                        <tr>
+                            <td>Nombre: <span id="nombre"></span></td>
+                            <td>Domicilio: <span id="domicilio"> </span></td>
+                            <td>Telefono: <span id="telefono"></span></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Municipio: <span id='municipio'> </span>
+                            </td>
+                            <td>
+                                Estado: <span id="estado"> </span>
+                            </td>
+                            <td>
+                                Curp: <span id='curp'></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2">Fecha registro: <span id="fechaText"> </span> </td>
+                            <td>
+                                Correo:  <span id="correoText">Ninguno</span><a href="#/" class="linkEditarCliente" onclick="editarCliente()"></a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" id="tdBTNactualizar"><button onclick="actualizarCliente()" class="btnActualizar">Actualizar</button></td>
+                        </tr>
+                        
+                    </table>
+                </form>
+        </div>
+
+        <div id="menu_opciones">
+            <ul>
+                <li><a href="#/" id="observaciones" class="icon-menu" onclick="scrollMenu(1)">Observaciones</a></li>
+                <li><a href="#/" id="ventas" class="icon-menu" onclick="scrollMenu(2)">Ventas</a></li>
+               
+            </ul>
+        </div>
+
+
+        <!-- OBSERVACIONES -->
+        <div id="datos_observaciones" class="container">
+            <h3>Observaciones</h3>
+            <div class="containerObservaciones">
+
+            </div>
+            <div id="observacionesForm" class="containerForm">
+                <form id="formObs">
+                <table>
+                    <tr>
+                        <th>Agregar observaciones</th>
+                    </tr>
+                    <tr>
+                        <td>Observación: <textarea name="" id="fieldObservacion" class="input_camp"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td>Fecha: <input type="date" id="fieldFechaObs" class="input_camp"></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="cancelarObsForm()">Cancelar</button><button onclick="agregarObs()">Agregar</button></td>
+                    </tr>
+                     </table>
+                 </form>
+            </div>
+           
+            <a href="#/" id="linkAgregarObs" class="linkAgregar" onclick="agregarObsForm()">Agregar observaciones</a>
+        </div>
+
+
+
+        <!-- SERVICIOS VENDIDOS -->
+        <div id="datos_venta" class="container">
+            <h3>Ventas</h3>
+            <div class="containerVentas">
+
+            </div>
+            <div id="ventasForm">
+                <form id="formVenta">
+                <table>
+                    <tr>
+                        <th colspan="1">Venta de servicio</th>
+                    </tr>
+                    <tr>
+                        <td><label>Cantidad: </label><input type="number" id='fieldCantidad' class='input_camp input_Ser' value=1 onchange="mostrarCantidadForm()"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Fecha de venta: </label><input type="date" id='fieldFechaSer' class='input_camp input_Ser'></td>
+                    </tr>
+                    <tr>
+                        <td id="formCantidad">
+
+                        </td>
+                    </tr>
+                    <tr>
+
+                    </tr>
+                        <td><label>Total venta: </label><input type="number" id='fieldTotalVen' class='input_camp input_Ser'></td>
+                    <tr>
+                        <td colspan='1'>
+                        <button onclick='cancelarVenForm()'>Cancelar</button><button onclick='agregarVenta()'>Agregar</button>
+                    </tr>
+                </form>
+                </table>
+                </div>
+                <div id="datos_servicios"></div>
+            <a href="#/" id="linkAgregarSer" class="linkAgregar" onclick="agregarVenForm()">Agregar venta</a>
+            <div id="resultado">
+
+            </div>
+        </div>
+
+    </section> 
+    
+    
+
+            
+    
+   <!-- BOTON PARA ELIMINAR CLIENTE -->
+   <div class="contenedorEliminarServicio">
+    <a href="#/" id="eliminarServicio" onclick="eliminarCliente()">Eliminar cliente</a>
+    </div>
+
+
+    <!-- /////////////////////////// -->
+    <!-- VENTANA MODAL GENERAL -->
+    <div class="modal_confirmado" id='modal'>
+        <p class='modal_text'></p>
+    </div>
+
+
+
+
+    <!-- OBSERVACIONES - VENTAS CANCELADAS-->
+    <div class="fondoObservaciones">
+      
+    </div>
+
+
+    
+    <script src="../../jquery/ventanas.js"></script>   
+    <script src="../../jquery/fecha.js"></script>   
+     <script src="../../jquery/observaciones.js"></script> 
+    <!-- <script src="jquery/pagos.js"></script>  -->
+</body>
+</html>
+<script type='text/javascript'>
+$(document).ready(function(){
+
+    cargarClienteSelecccionado();
+
+    // fecha();   
+    // // sesion();
+    //  mostrarCliente();
+    cargarObservaciones();
+    //  mostrarFechaField();
+    //  mostrar_prospectos();
+      cargarVentas();
+       validarUsuario();
+    //  fecha();
+    // user();
+    }); 
+
+
+
+    //VARIABLES
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    let containerObservaciones=document.querySelector('.containerObservaciones');
+    let containerVentas=document.querySelector('.containerVentas');
+    let formCantidad= document.querySelector('#formCantidad');
+
+
+    //////////////////////////////////////////////////////////////
+    //DATOS DEL CLIENTE SELECCIONADO
+    let Clinombre= document.querySelector('#nombre');
+    let Clidomicilio=document.querySelector('#domicilio');
+    let Clitelefono=document.querySelector('#telefono');
+    let Climunicipio=document.querySelector('#municipio');
+    let Cliestado=document.querySelector('#estado');
+    let Clifecha=document.querySelector('#fechaText');
+    let Clicurp=document.querySelector('#curp');
+    let Clicorreo=document.querySelector('#correoText');
+    let idcliente;
+
+    function cargarClienteSelecccionado(){
+        let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+        let { nombre, domicilio,telefono,municipio,fechaNormal,fechaFormat,estado, curp, correo}=cliente;
+        idcliente=cliente.idcliente;
+
+            Clinombre.textContent=nombre;
+            Clidomicilio.textContent=domicilio;
+            Clitelefono.textContent=telefono;
+            Climunicipio.textContent=municipio;
+            Cliestado.textContent=estado;
+            Clifecha.textContent=fechaNormal;
+            Clicurp.textContent=curp;
+            Clicorreo.textContent=correo;
+    }
+
+    //CAMPOS PARA EDITAR CLIENTE
+    function editarCliente(){
+        $(".linkEditarCliente").hide();
+        let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+        let {nombre, domicilio,telefono,municipio,fechaNormal,fechaFormat,estado, curp, correo}=cliente;
+
+        Clinombre.innerHTML=`<input type='text' value='${nombre}' id='fieldNombre' class="fieldLong input_camp" required>`;
+        Clidomicilio.innerHTML=`<input type='text' value='${domicilio}' id='fieldDomicilio' class="fieldLong input_camp" required>`;
+        Clitelefono.innerHTML=`<input type='number' value='${telefono}' id='fieldTelefono' class="fieldShort input_camp" required>`;
+        Climunicipio.innerHTML=`<input type='text' value='${municipio}' id='fieldMunicipio' required>`;
+        Cliestado.innerHTML=`<input type='text' value='${estado}' id='fieldEstado' required>`;
+        Clifecha.innerHTML=`<input type='date' value='${fechaFormat}' id='fieldFecha' class="fieldShort input_camp" required>`;
+        Clicurp.innerHTML=`<input type='text' value='${curp}' id=fieldCurp class='fieldLong input_camp'>`;
+        Clicorreo.innerHTML=`<input type='text' value='${correo}' id=fieldCorreo class='fieldLong input_camp'>`;
+
+        $(".btnActualizar").show();
+        
+    }
+
+    //ACTUALIZAR CLIENTE EN LA BASE DE DATOS
+    function actualizarCliente(){
+        $("#formCliente").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+
+
+        $(".btnActualizar").hide();
+        let fieldNombre = document.querySelector("#fieldNombre").value;
+        let fieldDomicilio = document.querySelector("#fieldDomicilio").value;
+        let fieldTelefono = document.querySelector("#fieldTelefono").value;
+        let fieldMunicipio = document.querySelector("#fieldMunicipio").value;
+        let fieldEstado = document.querySelector("#fieldEstado").value;
+        let fieldFecha =  document.querySelector("#fieldFecha").value;
+        let fieldCurp =  document.querySelector("#fieldCurp").value;
+        let fieldCorreo =  document.querySelector("#fieldCorreo").value;
+
+
+        if(fieldNombre!="" && fieldDomicilio!="" && fieldTelefono!="" && fieldMunicipio!="" && fieldEstado!="" && fieldFecha!="" && fieldCorreo!=""){
+
+            $.ajax({
+            type:'POST',
+            url:'editar_cliente.php',
+            data:{idcliente,fieldNombre,fieldMunicipio,fieldEstado,fieldFecha,fieldTelefono,fieldDomicilio,usuario, fieldCurp, fieldCorreo},
+            success:function(respos){
+                // $("#resultado").html(respos);
+                let resultado=eval(respos);
+                // console.log(resultado[0]);
+        
+                //VALIDAR SI SE ACTUALIZO CLIENTE
+                if(resultado[0]!="0"){
+                    //SI SE REGISTRO
+                    ventanasModales("bien","Cliente actualizado");
+                    
+                    //ACTUALIZAR EN LOCALSTORAGE
+                    let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+                        cliente.nombre=fieldNombre;
+                        cliente.domicilio=fieldDomicilio;
+                        cliente.telefono=fieldTelefono;
+                        cliente.municipio=fieldMunicipio;
+                        cliente.estado=fieldEstado;
+                        cliente.fechaFormat=fieldFecha;
+                        cliente.fechaNormal=resultado[1];
+                        cliente.curp=fieldCurp
+                        cliente.correo=fieldCorreo
+                        // cliente.fecha=fieldTelefono;
+                        localStorage.setItem('clienteSeleccionadoMelchor',JSON.stringify(cliente));
+
+                        cargarClienteSelecccionado()
+                        $(".linkEditarCliente").show();
+                }else{
+                    //NO SE REGISTRO
+                    ventanasModales("erro","Cliente no actualizado");
+                }
+
+            }
+        });
+        }else{
+            ventanasModales("adve","Campos vacios"); 
+        }
+        
+
+    }
+
+       //SPINNER DE CARGANDO
+       function Spinner(content){
+        const divSpinner = document.createElement('div');
+        divSpinner.classList.add('spinner');
+        divSpinner.innerHTML=`
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>`;
+        content.appendChild(divSpinner);
+    }
+
+    function limpiarHtmlVEN(content){
+        while(content.firstChild){
+            content.removeChild(content.firstChild);
+        }
+    }
+
+
+    //SCROLLL
+    function scrollMenu(num){
+        let position;
+        switch(num){
+            case 1:
+            position = $('#datos_observaciones').position();
+            break;
+            case 2:
+            position = $('#datos_venta').position();
+            break;
+        }
+        
+        $('html, body').animate({scrollTop: (position.top - 60)}, 1000);
+    }
+    
+
+
+
+
+    //////////////////////////////////////////////////////////////
+    ///VENTAS
+    let ventas=[];
+    function cargarVentas(){
+        $.ajax({
+				type:'POST',
+                beforeSend: function() { Spinner(containerVentas)},
+                complete: function() { mostrarVentas()},
+				url:'cargar_ventas.php',
+				data:{idcliente},
+				success:function(respos){
+                     ventas=eval(respos);
+                }
+			});
+    }
+
+    function mostrarVentas(){
+    
+        limpiarHtmlVEN(containerVentas);
+        if(ventas.length>0){
+            
+            for(v=0; v<ventas.length; v++){
+                let {idventa,fecha, total, detServicio, statusVenta,usser} = ventas[v];
+                let cantidadServicios=detServicio.length;
+            
+                let totalFormat=new Intl.NumberFormat().format(total);
+                let ven=JSON.stringify(ventas[v]);
+                //CABECERA DE VENTA
+                let div1=document.createElement('div');
+                div1.classList.add("venta");
+
+                if(statusVenta==0){
+                    div1.classList.add("ventaEliminada");
+                }
+
+                
+
+                //PERMISO DE USUARIO
+                let btnPermisoEliV;
+                if(usuario=="admin"){
+                    btnPermisoEliV=`<a href='#/' class='linkEliminarVenta' onclick='eliminarVenta(${idventa},${cantidadServicios})'></a>`;
+                }else{
+                    btnPermisoEliV="";
+                }
+            
+                div1.innerHTML=`
+                ${btnPermisoEliV}
+                <h4>Venta</h4>
+                <p>Folio: <span>${idventa}</span>
+                    Fecha: <span>${fecha}</span> 
+                    Total: <span>$${totalFormat}</span>
+                    <a href='#/' class='linkImprimirPago' onclick='imprimirTicketPagoGeneral(${ven})'></a></p>
+                `;
+                containerVentas.appendChild(div1);
+
+
+                //COLOCAR USUARIO QUE REALIZÓ LA VENTA
+                let sp=document.createElement('span');
+                    sp.setAttribute('id','userVenta');
+                    sp.textContent=usser;
+                    div1.appendChild(sp);
+
+                let cont=1;
+                    for(d=0; d<detServicio.length; d++){
+                        let {costo, servicio, modalidad, statusPago, statusServicio, resultado, vencimiento, vencimientoFormat,
+                        idventaDet, extras, documentos, pagos, horaCite,descuento,statusDet,obsEliminada,pasaporteAnt,citaUsuario,citas
+                        }= detServicio[d];
+                     
+
+                   
+                       
+
+                        if(statusPago=="0"){
+                            statusPago="<span class='staPendiente'>Pendiente</span>";
+                        }else{
+                            statusPago="<span>Pagado</span>";
+                        }
+
+                        if(statusServicio=="0"){
+                            statusServicio="<span class='staPendiente'>En proceso</span>";
+                        }else{
+                            statusServicio="<span>Terminado</span>";
+                        }
+
+                        if(resultado=="0"){
+                            result="<span class='staPendiente'>Sin registro</span>";
+                        }else if(resultado=="1"){
+                            result="<span>Rechazado</span>";
+                        }else{
+                            result="<span>Aceptado</span>";
+                        }
+
+                        if(vencimiento=="0000-00-00"){
+                            vencim="<span class='staPendiente'>Sin registro</span>";
+                        }else{
+                            vencim=`<span>${vencimientoFormat}</span>`;
+                        }
+
+                        
+
+
+                        if(pasaporteAnt=="vacio" || pasaporteAnt=="Vacio"){
+                            pasaAnt=`<span class='staPendiente'>${pasaporteAnt}</span>`;
+                        }else{
+                            pasaAnt=`<span>${pasaporteAnt}</span>`;
+                        }
+
+
+
+
+                        let costoFormat=new Intl.NumberFormat().format(costo);
+                        let det= JSON.stringify(detServicio[d]);
+                        
+
+                        let cost;
+                        if(descuento==1){
+                            cost=`<span class='descuentoCosto'>$${costoFormat}</span>`;
+                        }else{
+                            cost=`<span>$${costoFormat}</span>`;
+                        }
+                        
+
+                        //DETALLES DE VENTA
+                        let h2=document.createElement("h2");
+                        h2.textContent="Servicio "+cont++;
+                        div1.appendChild(h2);
+
+                        let div2= document.createElement('div');
+                        div2.classList.add("ventaServicio");
+                        if(statusDet==0){
+                            div2.classList.add('ventaEliminada');
+                            h2.classList.add('ventaEliminada');
+                        }
+
+                        //NUMERO DE PASAPORTE ANTERIOR, SOLO EN RENOVACIÓN
+                        let anterior;
+                        let posAnterior=servicio.indexOf('pasaporte');
+                        let posRenovacion=modalidad.indexOf('renovacion');
+                                let poAnteriorP=servicio.indexOf('Pasaporte');
+                                let posRenovacionR=modalidad.indexOf('Renovacion');
+                              
+                                if((posAnterior!==-1 && posRenovacion!==-1) || (poAnteriorP!==-1 && posRenovacionR!==-1)){
+                                    anterior=`<label class='tdAnter'>Num pasaporte ant: <span id='editarNumeroPas${idventaDet}'>${pasaAnt}</span></label>`;
+                                }else{
+                                    anterior="";
+                                }
+
+
+                        
+                        //PERMISO DE USUARIO
+                        let btnPermisoEliD, btnPermisoEdiV;
+                        if(usuario=="admin"){
+                            btnPermisoEliD=`<a href='#/' class='linkEliminarDetventa' onclick='eliminarDetventa(${idventa}, ${idventaDet},${det},${costo},${total},${cantidadServicios}, ${statusDet})'></a>`;
+                            
+                        }else{
+                            btnPermisoEliD="";
+                            btnPermisoEdiV="";
+                        }
+
+                        if(usuario==usser){
+                            btnPermisoEdiV=`<a href='#/' id='linkEditarVenta${idventaDet}' class='linkEditarVenta' onclick='editarVentaDetalles(${idventaDet},${resultado},"${vencimiento}", "${pasaporteAnt}")'></a>`;
+                        }else{
+                            
+                        }
+
+                            div2.innerHTML=`
+                            ${btnPermisoEliD}
+                                `;
+                                let fieldset1=document.createElement('fieldset');
+                                fieldset1.classList.add("venta_detalles");
+                                fieldset1.innerHTML=`
+                                <legend>Datos del servicios</legend>
+                                    ${btnPermisoEdiV}
+                                    <a href='#/' id='linkGuardarVenta${idventaDet}' class='linkGuardarVenta' onclick='guardarVentaDetalles(${idventaDet})'></a>
+                                        <table>
+                                            <tr>
+                                                <td colspan='3' class='tdSer'>Servicio: <span>${servicio} (${modalidad})</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Costo: ${cost}</td>
+                                                <td>Status pago: ${statusPago}</td>
+                                                <td>Status tramite: ${statusServicio}</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan='3' class='tdLast'>
+                                                    
+                                                    Resultado: <span id='editarResultado${idventaDet}'>${result}</span>
+                                                    <label class='tdVenci'>Vencimiento: <span id='editarVencimiento${idventaDet}'>${vencim}</span></label>
+                                                    ${anterior}
+
+                                                 </td>
+                                            </tr>
+                                        </table>`;
+                               div2.appendChild(fieldset1);
+
+
+                               let fieldset2=document.createElement('fieldset');
+                                fieldset2.classList.add("venta_cita");
+                                fieldset2.innerHTML=`
+                                    <legend>Datos de citas</legend>
+
+                                    <div id='citaContainer${idventaDet}'>
+                                               
+                                            </div>
+
+                                        <div id='formCit${idventaDet}' class='citForm'>
+                                                    <table>
+                                                            <tr>
+                                                                <td>Fecha cita: <input type='date' id='fecCitO${idventaDet}'></td>
+                                                                <td>Hora cita: <input type='time' id='horCitO${idventaDet}'></td>
+                                                                <td>Lugar: <input type='text' id='lugCitO${idventaDet}'></td>
+                                                            </tr>
+                                                            
+                                                            <tr>
+                                                                <td colspan='3'>Traslado: <select id='traCitO${idventaDet}'>
+                                                                    <option value='1'>Si</option>
+                                                                    <option value='0'>No</option>
+                                                                    </select></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td colspan='3'>
+                                                                    <button onclick='cancelarCitForm(${idventaDet})'>Cancelar</button>
+                                                                    <button onclick='agregarCit(${idventaDet})'>Agregar</button>
+                                                                </td>
+                                                            </tr>
+                                                         </table>
+                                                       </div>
+
+                                        
+
+                                        <a href='#/' onclick='agregarCitForm(${idventaDet})' class='linkAgregarCit${idventaDet} linkAgregarCit'>Agregar otra cita</a>
+                                    `;
+                                    div2.appendChild(fieldset2);
+
+                                        //PERMISO DE USUARIO
+                        let btnPermisolinkE;
+                        if(usuario==usser || usuario=="admin"){
+                            btnPermisolinkE=`<a href='#/' class='linkAgregarComp${idventaDet} linkAgregarComp' onclick='agregarCompForm(${idventaDet}, "${servicio}", "${modalidad}")'>Agregar servicio extra</a>`;
+                        }else{
+                            btnPermisolinkE="";
+                           
+                        }
+                        
+                            let fieldset3=document.createElement('fieldset');
+                                fieldset3.classList.add("venta_complementos");
+                                fieldset3.innerHTML=`
+                                        <legend>Servicios extras</legend>
+                                        <div id='formComp${idventaDet}' class='compForm'>
+                                                     <table>
+                                                             <tr>
+                                                                 <td>Servicio: <select id='comp${idventaDet}' onchange='costoComp(${idventaDet})'>
+
+                                                                        </select>
+                                                                 </td>
+                                                             </tr>
+                                                             <tr>
+                                                                 <td>Costo: <input type='number' id='compCosto${idventaDet}' value=0></td>
+                                                             </tr>
+                                                             <tr>
+                                                                 <td>
+                                                                    <button onclick='cancelarCompForm(${idventaDet})'>Cancelar</button>
+                                                                    <button onclick='agregarComp(${idventaDet},${total},${idventa})'>Agregar</button>
+                                                                 </td>
+                                                             </tr>
+                                                          </table>
+                                                          </div>
+                                            <div id='compContainer${idventaDet}' class='containerComp'>
+                                               
+                                                </div>
+                                                ${btnPermisolinkE}
+                                        
+                                    `;
+                                div2.appendChild(fieldset3);
+
+                                let btnPermisolinkD;
+                                if(usuario==usser || usuario=="admin"){
+                                    btnPermisolinkD=`<a href='#/' class='linkAgregarDoc${idventaDet} linkAgregarDoc' onclick='agregarDocForm(${idventaDet})'>Agregar documento</a>`;
+                                }else{
+                                    btnPermisolinkD="";
+                                
+                                }
+
+
+                            let fieldset4=document.createElement('fieldset');
+                                fieldset4.classList.add("venta_documentos");
+                                fieldset4.innerHTML=`
+                                            <legend>Datos de documentos</legend>
+                                            <div id='formDoc${idventaDet}' class='docForm'>
+                                                    <table>
+                                                    
+                                                            <tr>
+                                                                <td>Documento: <input type='text' id='doc${idventaDet}'></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                        <button onclick='cancelarDocForm(${idventaDet})'>Cancelar</button>
+                                                                        <button onclick='agregarDoc(${idventaDet})'>Agregar</button>
+                                                                </td>
+                                                            </tr>
+                                                         </table>
+                                                       </div>
+                                            <div id='docContainer${idventaDet}' class='containerDoc'>
+                                               
+                                            </div>
+                                            ${btnPermisolinkD}
+                                    `;
+                                    
+                                div2.appendChild(fieldset4);
+
+                                //PERMISO DE USUARIO
+                                let btnPermisolinkP;
+                                if(usuario==usser || usuario=="admin"){
+                                    btnPermisolinkP=`<a href='#/' class='linkAgregarPag${idventaDet} linkAgregarPago' onclick='agregarPagoForm(${idventaDet})'>Agregar pago</a>`;
+                                }else{
+                                    btnPermisolinkP="";
+                                
+                                }
+
+
+                                let exttras=JSON.stringify(extras);
+                            let fieldset5=document.createElement('fieldset');
+                                fieldset5.classList.add("venta_pagos");
+                                fieldset5.innerHTML=`
+                                            <legend>Pagos</legend>
+                                            <div id='formPago${idventaDet}' class='pagoForm'>
+                                                                    <table class='tableFormPagos'>
+                                                                    <form id='fPago'>
+                                                                        <tr>
+                                                                            <th colspan='2'>Agregar pagos</th>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Cantidad:</td> 
+                                                                                <td class='tdInputPag'><input type='number' oninput='validarCeros(this)' id='fieldCantidadPago${idventaDet}'></td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Tipo de pago:</td> 
+                                                                            <td class='tdInputPag'><select id='fieldTipo${idventaDet}' onclick='mostrarNumeroTarjeta(${idventaDet})'>
+                                                                            <option value=1>Efectivo</option>
+                                                                            <option value=2>Tarjeta</option>
+                                                                            </select></td>
+                                                                        </tr>
+                                                                        <tr id='numTarjeta${idventaDet}'  class='numTarjeta'>
+                                                                            <td>Numero:</td>
+                                                                            <td class='tdInputPag'> <input type='number' id='fieldNumero${idventaDet}' required>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Verificación:</td>
+                                                                            <td> 
+                                                                            <input type='checkbox' id='fieldVerificacion${idventaDet}'><label for='fieldVerificacion${idventaDet}'></label>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td>Fecha de pago:</td>
+                                                                            <td class='tdInputPag'> <input type='date' readonly id='fieldFechaPag${idventaDet}'>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <td colspan='2' class='tdbotonesPagos'>
+                                                                            <button onclick='cancelarPagoForm(${idventaDet})'>Cancelar</button>
+                                                                            <button onclick='agregarPagos(${idventaDet},${costo},${exttras},${idcliente})'>Agregar</button>
+                                                                            </td>
+                                                                        </tr>
+                                                                        </form>
+                                                                    </table>  
+                                                              </div>
+                                             <div id='PagoContainer${idventaDet}' class='containerPagos'>
+
+                                                </div>
+                                         ${btnPermisolinkP}
+                                    `;   
+                            
+                                div2.appendChild(fieldset5);
+                                
+
+                                //CONTRATO
+                                //BUSCAR LA PALABRA VISA PARA EL CONTRATO
+                                let posServicio=servicio.indexOf('visa');
+                                let posServicioV=servicio.indexOf('Visa');
+                                if(posServicio!==-1 || posServicioV!==-1){
+                                    let totalExtras=extras.reduce((total, x)=>total + parseInt(x.costo),0);
+                                    let totalServicio=parseInt(costo)+parseInt(totalExtras);
+
+                                    let fieldset6=document.createElement('fieldset');
+                                    fieldset6.classList.add("venta_contrato");
+                                    fieldset6.innerHTML=`<a href='#/' onclick='contratoServicio(${totalServicio})'>Contrato de prestación de servicios </a>
+                                    <a href='#/' class='solicitudvisa' onclick='solicitudVisa(${idventaDet},"${servicio}", "${modalidad}")'>Solicitud visa</a>`;
+
+                                    div2.appendChild(fieldset6);
+                                }
+
+                                //MOSTRAR OBSERVACION DE VENTA ELIMINADA
+                                if(statusVenta==0 || statusDet==0){
+                                        let h4 = document.createElement('h4');
+                                        h4.classList.add("obsElimin");
+                                        h4.textContent=`*${obsEliminada.observacion} - ${obsEliminada.usuario}`;
+                                        div1.appendChild(h4);
+                                    }
+                                
+
+                        div1.appendChild(div2);
+                    containerVentas.appendChild(div1);
+
+                    mostrarCitas(citas,idventaDet);
+                    mostrarExtras(extras, idventaDet, total,idventa,usser);
+                    mostrarDocumentos(documentos, idventaDet,usser);
+                    mostrarPagos(pagos, idventaDet,costo,extras,servicio,idventa,usser);
+                   
+                    }
+            }
+            
+            //MOSTRAR MENSAJE DE NO HAY VENTAS EN CASO DE QUE TODAS LAS VENTAS EXISTENTES ESTEN EN ESTATUS ELIMINADO
+            let elVen=ventas.filter(el=>el.statusVenta==1);
+            if(elVen.length==0 && usuario!="admin"){
+                let pa=document.createElement("p");
+                pa.textContent="No hay ventas registradas para este cliente";
+                pa.classList.add("nohay");
+                containerVentas.appendChild(pa);
+            }
+
+
+        }else{
+            let pa=document.createElement("p");
+                pa.textContent="No hay ventas registradas para este cliente";
+                pa.classList.add("nohay");
+                containerVentas.appendChild(pa);
+        }
+
+        if(usuario=="admin"){
+            $(".ventaEliminada").show();
+        }
+        
+    }
+
+    //VENTA DETALLES
+    function editarVentaDetalles(idventaDet,resultado,vencimiento,pasaporteAnt){
+        $("#linkEditarVenta"+idventaDet).hide();
+        $("#linkGuardarVenta"+idventaDet).show();
+
+        let editarResultado= document.querySelector('#editarResultado'+idventaDet);
+        editarResultado.innerHTML="";
+        let options=["Sin registro", "Rechazado", "Aceptado"];
+        let select = document.createElement('select');
+        select.setAttribute("id","fieldResultado"+idventaDet);
+        let opt=document.createElement('option');
+                    opt.textContent=options[resultado];
+                    opt.value=resultado;
+            select.appendChild(opt);  
+            for(x=0; x<options.length; x++){
+                if(resultado==x){
+                    
+                }else{
+                    let option=document.createElement('option');
+                    option.textContent=options[x];
+                    option.value=x;
+                    select.appendChild(option); 
+                }
+
+                    
+            }
+            editarResultado.appendChild(select);
+        
+        let editarVencimiento= document.querySelector('#editarVencimiento'+idventaDet);
+        editarVencimiento.innerHTML=`<input type='date' value='${vencimiento}' id='fieldVencimiento${idventaDet}'>`;
+
+        let editarNumeroPas= document.querySelector("#editarNumeroPas"+idventaDet);
+        if(editarNumeroPas!=null){
+            editarNumeroPas.innerHTML=`<input type='text' value='${pasaporteAnt}' id='fieldNumeropas${idventaDet}'>`;
+        }
+       
+    }
+
+    function guardarVentaDetalles(idventaDet){
+        let fieldResultado= document.querySelector('#fieldResultado'+idventaDet).value;
+        let fieldVencimiento= document.querySelector('#fieldVencimiento'+idventaDet).value;
+        let fieldNumeropas= document.querySelector('#fieldNumeropas'+idventaDet);
+        if(fieldNumeropas!=null){
+            fieldNumeropas=fieldNumeropas.value;
+        }else{
+            fieldNumeropas="";
+        }
+        $.ajax({
+				type:'POST',
+				url:'editar_detventa.php',
+				data:{idventaDet, fieldResultado, fieldVencimiento, fieldNumeropas},
+				success:function(respos){
+                    let resultado=eval(respos);
+                    if(resultado>0){
+                            ventanasModales("bien","Venta actualizada");
+                        }else{
+                            ventanasModales("erro","Venta no actualizada");
+                        }
+                        cargarVentas();
+                }
+			});
+
+
+    }
+
+
+    ////////////////////
+    //VENTA CITA
+
+    function mostrarCitas(citas,idventaDet){
+        let citaContainer = document.querySelector('#citaContainer'+idventaDet);
+        let linkEliminar="";
+        if(citas.length>0){
+            for(c=0; c<citas.length; c++){
+                let {fechaCita,horaCita,lugarCita, trasladoCita,citaUsuario,idcita,horaCite }=citas[c];
+
+
+                if(fechaCita=="0000-00-00"){
+                            fechaCit="<span class='staPendiente'>Sin registro</span>";
+                        }else{
+                            let dCita=fechaCita.substr(8,2);
+                            let mCita=fechaCita.substr(5,2);
+                            let yCita=fechaCita.substr(0,4);
+                            fechaCit=`<span>${dCita}/${mCita}/${yCita}</span>`;
+                        }
+
+                        if(horaCita=="00:00:00"){
+                            horaCit="<span class='staPendiente'>Sin registro</span>";
+                        }else{
+                            horaCit=`<span>${horaCite}</span>`;
+                        }
+                        if(lugarCita=="Na"){
+                            lugarCit="<span class='staPendiente'>Na</span>";
+                        }else{
+                            lugarCit=`<span>${lugarCita}</span>`;
+                        }
+                        
+                        if(trasladoCita==0){
+                            traslad="No";
+                        }else{
+                            traslad="Si";
+                        }
+
+                        if(c>=1){
+                            linkEliminar=`<a href='#/' class='linkEliminarCita' onclick='eliminarCita(${idcita})'></a>`;
+                        }
+
+
+                let div=document.createElement('div');
+                    div.classList.add('citaSeparada');
+                    div.innerHTML=`<a href='#/' id='linkEditarVentaCita${idcita}' class='linkEditarVenta' onclick='editarVentaCita(${idventaDet},${idcita},"${fechaCita}", "${horaCita}", "${lugarCita}", ${trasladoCita})'></a>
+                    <a href='#/' id='linkGuardarVentaCita${idcita}' class='linkGuardarVenta' onclick='guardarVentaCita(${idventaDet}, ${idcita})'></a>
+                        ${linkEliminar}
+                <table>
+                        <tr>
+                            <td>Fecha cita: <span id='editarFechaCita${idcita}'>${fechaCit}</span></td>
+                            <td>Hora: <span id='editarHoraCita${idcita}'>${horaCit}</span></td>
+                            <td>Lugar: <span id='editarLugarCita${idcita}'>${lugarCit}</span></td>
+                        </tr>
+                        <tr>
+                            <td colspan='2' class='tdLast'>Traslado: <span id='editarTraslado${idcita}'>${traslad}</span></td>
+                            <td class='tdLast'><span id='userCita'>${citaUsuario}</span><a href='../../citas/citas.html'>Citas</a></td>
+                        </tr>                                            
+                    </table>`;
+                    citaContainer.appendChild(div);
+            }
+        }
+    //     <div class='citaSeparada'>
+    //     <a href='#/' id='linkEditarVentaCita${idventaDet}' class='linkEditarVenta' onclick='editarVentaCita(${idventaDet},${idcita},"${fechaCita}", "${horaCita}", "${lugarCita}", ${trasladoCita})'></a>
+    //     <a href='#/' id='linkGuardarVentaCita${idventaDet}' class='linkGuardarVenta' onclick='guardarVentaCita(${idventaDet}, ${idcita})'></a>
+    // <table>
+    //         <tr>
+    //             <td>Fecha cita: <span id='editarFechaCita${idventaDet}'>${fechaCit}</span></td>
+    //             <td>Hora: <span id='editarHoraCita${idventaDet}'>${horaCit}</span></td>
+    //             <td>Lugar: <span id='editarLugarCita${idventaDet}'>${lugarCit}</span></td>
+    //         </tr>
+    //         <tr>
+    //             <td colspan='2' class='tdLast'>Traslado: <span id='editarTraslado${idventaDet}'>${traslad}</span></td>
+    //             <td class='tdLast'><span id='userCita'>${citaUsuario}</span><a href='../../citas/citas.html'>Citas</a></td>
+    //         </tr>                                            
+    //     </table>
+    //     </div>
+
+    }
+
+
+    function editarVentaCita(idventaDet,idcita,fechaCita, horaCita, lugarCita,traslado){
+        $("#linkEditarVentaCita"+idcita).hide();
+        $("#linkGuardarVentaCita"+idcita).show();
+
+        let editarFechaCita=document.querySelector('#editarFechaCita'+idcita);
+        editarFechaCita.innerHTML=`<input type='date' value='${fechaCita}' id='fieldFechaCita${idcita}'>`;
+
+        let editarHoraCita=document.querySelector('#editarHoraCita'+idcita);
+        editarHoraCita.innerHTML=`<input type='time' value='${horaCita}' id='fieldHoraCita${idcita}'>`;
+
+        let editarLugarCita=document.querySelector('#editarLugarCita'+idcita);
+        editarLugarCita.innerHTML=`<input type='text' value='${lugarCita}' id='fieldLugar${idcita}'>`;
+
+        let editarTraslado=document.querySelector('#editarTraslado'+idcita);
+            editarTraslado.innerHTML="";
+        let options=["No", "Si"];
+        let select = document.createElement('select');
+        select.setAttribute("id","fieldTraslado"+idcita);
+        let opt=document.createElement('option');
+                    opt.textContent=options[traslado];
+                    opt.value=traslado;
+            select.appendChild(opt);  
+            for(x=0; x<options.length; x++){
+                if(traslado==x){
+                    
+                }else{
+                    let option=document.createElement('option');
+                    option.textContent=options[x];
+                    option.value=x;
+                    select.appendChild(option); 
+                }              
+            }
+            editarTraslado.appendChild(select);
+    }
+    
+    function guardarVentaCita(idventaDet, idcita){
+        let fieldFechaCita= document.querySelector('#fieldFechaCita'+idcita).value;
+        let fieldHoraCita= document.querySelector('#fieldHoraCita'+idcita).value;
+        let fieldLugar= document.querySelector('#fieldLugar'+idcita).value;
+        let fieldTraslado= document.querySelector('#fieldTraslado'+idcita).value;
+        
+        $.ajax({
+				type:'POST',
+				url:'editar_detcita.php',
+				data:{idcita, fieldFechaCita, fieldHoraCita,fieldLugar,fieldTraslado,usuario},
+				success:function(respos){
+                    let resultado=eval(respos);
+                    if(resultado>0){
+                            ventanasModales("bien","Cita actualizada");
+                        }else{
+                            ventanasModales("erro","Cita no actualizada");
+                        }
+                        cargarVentas();
+                }
+			});
+
+
+    }
+
+    function agregarCitForm(idventaDet){
+        
+        $("#formCit"+idventaDet).show();
+        // $("#citContainer"+idventaDet).hide();
+        $(".linkAgregarCit"+idventaDet).hide();
+    }
+
+    function cancelarCitForm(idventaDet){
+        $("#formCit"+idventaDet).hide();
+        // $("#citContainer"+idventaDet).show();
+        $(".linkAgregarCit"+idventaDet).show();
+        
+    }
+
+
+    function agregarCit(idventaDet){
+        let fieldFechaCitaO= document.querySelector('#fecCitO'+idventaDet).value;
+        let fieldHoraCitaO= document.querySelector('#horCitO'+idventaDet).value
+        let fieldLugarCitaO= document.querySelector('#lugCitO'+idventaDet).value
+        let fieldTrasladoCitaO= document.querySelector('#traCitO'+idventaDet).value
+
+         if(fieldFechaCitaO!="" && fieldHoraCitaO && fieldLugarCitaO && fieldTrasladoCitaO){
+                $.ajax({
+                    type:'POST',
+                    url:'agregar_cita.php',
+                    data:{idventaDet, fieldFechaCitaO,fieldHoraCitaO,fieldLugarCitaO,fieldTrasladoCitaO, usuario},
+                    success:function(respo){
+                        let resultado = eval(respo);
+                        if(resultado>0){
+                            ventanasModales("bien","Cita registrado");
+                        }else{
+                            ventanasModales("erro","Cita no registrado");
+                        }
+                        cargarVentas();
+                    }
+                });
+         }else{
+             ventanasModales("adve","Campo vacio");
+         }
+    }
+
+    function eliminarCita(idcita){
+        $.ajax({
+            type:'POST',
+            url:'eliminar_cita.php',
+            data:{idcita},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Cita eliminada");
+                }else{
+                    ventanasModales("erro","Cita no eliminada");
+                }
+                cargarVentas();
+            }
+        });
+    }
+
+    ////////////////////////////
+    //CANCELAR VENTA
+    //PEDIR OBSERVACIONES
+
+    //CERRAR OBSERVACIONES DE ELIMINAR
+    function cerrarCancelar(){
+        $(".fondoObservaciones").hide();
+    }
+
+    //ELIMINAR VENTA INDIVIDUAL
+    function eliminarDetventa(idventa, idventaDet,det,costo,total,cantidadServicios, statusDet){
+
+        let dett=JSON.stringify(det);
+
+        if(usuario=="admin"){
+            
+            CancelarDetventa(idventa, idventaDet, dett,costo,total,cantidadServicios,statusDet);
+        }else{
+
+
+        $(".fondoObservaciones").css('display', "flex");
+
+        let fondoObservaciones=document.querySelector('.fondoObservaciones');
+
+        fondoObservaciones.innerHTML=`<div class='divContenedor'>
+            <a href='#/' class='cerrarCancelacion' onclick='cerrarCancelar()'>X</a>
+            <table>
+                <tr>
+                    <th>¿Porque se cancela la venta?</th>
+                </tr>
+                <tr>
+                    <td><textarea id='fieldCancelarObservacion' placeholder='Motivo de cancelación....'></textarea></td>
+                </tr>
+                <tr class='trVacio'>
+                
+                </tr>
+                <tr>
+                    <td><button onclick='CancelarDetventa(${idventa}, ${idventaDet}, ${dett},${costo},${total},${cantidadServicios}, ${statusDet})'>Guardar</button></td>
+                </tr>
+                
+            </table>
+            </div>`;
+        }
+      
+    }
+
+       function CancelarDetventa(idventa, idventaDet, det, costo, total, cantidadServicios,statusDet){
+            let extras;
+            if(usuario=="admin"){
+                 extras=JSON.parse(det);
+                 extras=extras.extras;
+            }else{
+                 extras=det.extras;
+            }
+        
+        let totalExtras=extras.reduce((total, x)=>total + parseInt(x.costo),0);
+            let totalServicio=parseInt(costo)+parseInt(totalExtras);
+
+
+            let fieldCancelarObservacion= document.querySelector('#fieldCancelarObservacion');
+        if(fieldCancelarObservacion!=null){
+            fieldCancelarObservacion=fieldCancelarObservacion.value;
+        }
+
+        
+         $.ajax({
+				type:'POST',
+				url:'eliminar_detventa.php',
+				data:{idventa, idventaDet, costo, total, cantidadServicios,usuario,fieldCancelarObservacion, totalServicio,statusDet},
+				success:function(respos){
+                    let resultado=eval(respos);
+                    if(resultado==0){
+                        ventanasModales("bien","Servicio eliminado");
+                    }else{
+                        ventanasModales("erro","Servicio no eliminado");
+                    }
+                    cargarVentas();
+                    cerrarCancelar();
+                }
+			});
+    }
+
+
+    //ELIMINAR VENTA
+    function eliminarVenta(idventa,cantidadServicios){
+
+        if(usuario=="admin"){
+            CancelarVenta(idventa,cantidadServicios);
+        }else{
+            $(".fondoObservaciones").css('display', "flex");
+
+        let fondoObservaciones=document.querySelector('.fondoObservaciones');
+
+        fondoObservaciones.innerHTML=`<div class='divContenedor'>
+            <a href='#/' class='cerrarCancelacion' onclick='cerrarCancelar()'>X</a>
+            <table>
+                <tr>
+                    <th>¿Porque se cancela la venta?</th>
+                </tr>
+                <tr>
+                    <td><textarea id='fieldCancelarObservacion' placeholder='Motivo de cancelación....'></textarea></td>
+                </tr>
+                <tr class='trVacio'>
+                
+                </tr>
+                <tr>
+                    <td><button onclick='CancelarVenta(${idventa},${cantidadServicios})'>Guardar</button></td>
+                </tr>
+                
+            </table>
+            </div>`;
+        } 
+    }
+
+    function CancelarVenta(idventa,cantidadServicios){
+        let fieldCancelarObservacion= document.querySelector('#fieldCancelarObservacion');
+        if(fieldCancelarObservacion!=null){
+            fieldCancelarObservacion=fieldCancelarObservacion.value;
+        }
+
+
+         $.ajax({
+				type:'POST',
+				url:'eliminar_venta.php',
+				data:{idventa, usuario,fieldCancelarObservacion,cantidadServicios},
+				success:function(respos){
+                    let resultado=eval(respos);
+                    if(resultado==0){
+                        ventanasModales("bien","Venta eliminada");
+                    }else{
+                        ventanasModales("erro","Venta no eliminada");
+                    }
+                    cargarVentas();
+                    cerrarCancelar();
+                }
+			});
+    }
+
+
+    //IMPRIMIR
+    function contratoServicio(totalServicio){
+        let ubicacion=localStorage.getItem("ubicacionMelchor")
+        const info=[{
+                 totalServicio,
+                 ubicacion
+            }];
+         
+            const inf=JSON.stringify(info);
+            window.open("imprimirContrato_servicio.php?i="+inf,'_blank'); 
+    }
+
+    function solicitudVisa(idventaDet, servicio, modalidad){
+       
+        let idinfo={
+            "idventaDet": idventaDet,
+            "servicio": servicio,
+            "modalidad": modalidad
+        }
+
+        localStorage.setItem("idventaDetFormatos",JSON.stringify(idinfo));
+        window.location.href='formatos/solicitud_visa.html';
+    }
+
+    function imprimirTicketPagoGeneral(ven){
+        let {fecha, total, detServicio,idventa,usser} = ven;
+       
+
+
+        let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+        let { nombre,telefono}=cliente;
+
+        const recibo=[{
+                nombre, telefono, fecha, total, detServicio,idventa,usser
+            }];
+            console.log(recibo);
+            const recibbo=JSON.stringify(recibo);
+            window.open("imprimirRecibo_general.php?rec="+recibbo,'_blank'); 
+
+    }
+
+
+
+
+
+    //////////////////
+    //EXTRAS
+    function mostrarExtras(extras, idventaDet,total,idventa,usser){
+        let compContainer = document.querySelector('#compContainer'+idventaDet);
+        
+        if(extras.length>0){
+            for(e=0; e<extras.length; e++){
+                let {idextra, complemento, costo} =extras[e];
+
+                //PERMISO DE USUARIO
+                let btnPermisoExtra;
+                if(usuario==usser || usuario=="admin"){
+                    btnPermisoExtra=`<a href='#/' class='linkEliminarComplemento' onclick='eliminarComplemento(${idextra}, ${costo}, ${total},${idventa})'></a>`;
+                }else{
+                    btnPermisoExtra="";
+                
+                }
+                
+                let li = document.createElement('li');
+                li.innerHTML=`${complemento} $${costo} ${btnPermisoExtra}`;
+                compContainer.appendChild(li);
+            }
+
+        }else{
+            let pa=document.createElement("p");
+                pa.textContent="No hay servicios extras agregados";
+                pa.classList.add("nohay");
+                compContainer.appendChild(pa);
+        }
+
+
+    }
+
+
+    function agregarCompForm(idventaDet,servicio, modalidad){
+        $("#formComp"+idventaDet).show();
+        $("#compContainer"+idventaDet).hide();
+        $(".linkAgregarComp"+idventaDet).hide();
+
+        let geServicios=JSON.parse(localStorage.getItem("serviciosMelchor"));
+
+        let fieldComplemento=document.querySelector('#comp'+idventaDet);        
+
+        let filtro=geServicios.filter(ser=>ser.servicio==servicio && ser.modalidad==modalidad);
+        let extras=filtro[0].extras;
+        let opt=document.createElement('option');
+            opt.textContent="Selecciona..."
+            opt.value="0";
+            fieldComplemento.appendChild(opt);
+        for(e=0; e<extras.length; e++){
+            let {servicioextra}= extras[e];
+            let ext=JSON.stringify(extras[e]);
+            let option= document.createElement("option");
+            option.textContent=servicioextra;
+            option.value=ext;
+            fieldComplemento.appendChild(option);
+        }
+    }
+
+    function costoComp(idventaDet){
+        let fieldCosto= document.querySelector('#compCosto'+idventaDet);
+
+        let fieldComplemento=document.querySelector('#comp'+idventaDet).value;
+        if(fieldComplemento!="0"){
+            let fieldComp=JSON.parse(fieldComplemento);
+            fieldCosto.value=parseInt(fieldComp.costoextra);
+        }else{
+            fieldCosto.value=0;
+        }
+    }
+
+    function cancelarCompForm(idventaDet){
+        $("#formComp"+idventaDet).hide();
+        $("#compContainer"+idventaDet).show();
+        $(".linkAgregarComp"+idventaDet).show();
+    }
+
+    function agregarComp(idventaDet, total, idventa){
+        let fieldComplemento=JSON.parse(document.querySelector('#comp'+idventaDet).value);  
+        let fieldCosto= document.querySelector('#compCosto'+idventaDet).value;
+        fieldComplemento=fieldComplemento.servicioextra;
+        if(fieldComplemento!=""  && fieldCosto!=""){
+            $.ajax({
+                    type:'POST',
+                    url:'agregar_complemento.php',
+                    data:{idventaDet, fieldComplemento, fieldCosto, usuario, total, idventa},
+                    success:function(respo){
+                        let resultado = eval(respo);
+                        if(resultado>0){
+                            ventanasModales("bien","Servicio registrado");
+                        }else{
+                            ventanasModales("erro","Servicio no registrado");
+                        }
+                        cargarVentas();
+                    }
+                });
+        }else{
+            ventanasModales("adve","Campos vacios");
+        }
+
+    }
+
+    function eliminarComplemento(idextra,costo, total,idventa){
+        $.ajax({
+            type:'POST',
+            url:'eliminar_complmento.php',
+            data:{idextra, costo, total, idventa},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Servicio eliminado");
+                }else{
+                    ventanasModales("erro","Servicio no eliminado");
+                }
+                cargarVentas();
+            }
+        });
+    }
+    
+    
+    
+    
+    
+    
+    ///////////////////////
+    //DOCUMENTOS
+    function mostrarDocumentos(documentos, idventaDet,usser){
+        
+        let docContainer = document.querySelector('#docContainer'+idventaDet);
+        limpiarHtmlVEN(docContainer);
+
+        if(documentos.length>0){
+            for(e=0; e<documentos.length; e++){
+                let {documento, iddocumento, status} = documentos[e];
+
+                let statusCheck;
+                if(status==0){
+                    statusCheck="";
+                }else{
+                    statusCheck="checked";
+                }
+
+
+                  //PERMISO DE USUARIO
+                  let btnPermisoDoc, btnPermisoVer;
+                if(usuario==usser || usuario=="admin"){
+                    btnPermisoDoc=`<a href='#/' class='linkEliminarDocumento' onclick='eliminarDocumento(${iddocumento})'></a>`;
+                    btnPermisoVer=`<input type='checkbox' class='checkDoc' id='doc${iddocumento}' onchange='statusDocumentos(${iddocumento},${status})' ${statusCheck}>`;
+                }else{
+                    btnPermisoDoc="";
+                    btnPermisoVer="";                
+                }
+
+
+                let li=document.createElement('li');
+                li.innerHTML=`${btnPermisoVer} <label for='doc${iddocumento}'>${documento}</label>${btnPermisoDoc}`;
+
+                docContainer.appendChild(li);
+            }
+
+
+        }else{
+            let pa=document.createElement("p");
+                pa.textContent="No hay documentos agregados";
+                pa.classList.add("nohay");
+                docContainer.appendChild(pa);
+        }
+    }
+
+
+    function agregarDocForm(idventaDet){
+        $("#formDoc"+idventaDet).show();
+        $("#docContainer"+idventaDet).hide();
+        $(".linkAgregarDoc"+idventaDet).hide();
+    }
+
+    function cancelarDocForm(idventaDet){
+        $("#formDoc"+idventaDet).hide();
+        $("#docContainer"+idventaDet).show();
+        $(".linkAgregarDoc"+idventaDet).show();
+        document.querySelector('#doc'+idventaDet).value='';
+    }
+
+    function agregarDoc(idventaDet){
+        let fieldDocumento = document.querySelector('#doc'+idventaDet).value
+        if(fieldDocumento!=""){
+                $.ajax({
+                    type:'POST',
+                    url:'agregar_documento.php',
+                    data:{idventaDet, fieldDocumento, usuario},
+                    success:function(respo){
+                        let resultado = eval(respo);
+                        if(resultado>0){
+                            ventanasModales("bien","Documento registrado");
+                        }else{
+                            ventanasModales("erro","Documento no registrado");
+                        }
+                        cargarVentas();
+                    }
+                });
+        }else{
+            ventanasModales("adve","Campo vacio");
+        }
+    }
+
+
+    function statusDocumentos(iddocumento,status){
+        $.ajax({
+            type:'POST',
+            url:'status_documento.php',
+            data:{iddocumento, status, usuario},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado>0){
+                    ventanasModales("bien","Documento actualizado");
+                }else{
+                    ventanasModales("erro","Documento no actualizado");
+                }
+                    cargarVentas();
+            }
+        });
+    }
+
+
+    function eliminarDocumento(iddocumento){
+        $.ajax({
+            type:'POST',
+            url:'eliminar_documento.php',
+            data:{iddocumento},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Documento eliminado");
+                }else{
+                    ventanasModales("erro","Documento no eliminado");
+                }
+                cargarVentas();
+            }
+        });
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    ///////////////////////
+    //PAGOS
+    function mostrarPagos(pagos, idventaDet,costo, extras,servicio,idventa,usser){
+        let PagoContainer = document.querySelector('#PagoContainer'+idventaDet);
+        
+
+
+        if(pagos.length>0){
+            let table = document.createElement('table');
+                let thead = document.createElement('thead');
+                    thead.innerHTML=`<tr>
+                                        <th>Fecha de pago</th>
+                                        <th>Cantidad</th>
+                                        <th>Tipo</th>
+                                        <th>Numero</th>
+                                        <th>Verificación</th>
+                                        <th class='thEditar'> </th>
+                                        <th class='thEliminar'> </th>
+                                    </tr>`;
+                    table.appendChild(thead);
+                PagoContainer.appendChild(table);
+            let tbody=document.createElement('tbody');
+
+                let filpagos=pagos.filter(p=>p.verificacion!=0);
+             let totalPagos=filpagos.reduce((total, p)=>total + parseInt(p.cantidad),0);
+            let totalExtras=extras.reduce((total, x)=>total + parseInt(x.costo),0);
+            let totalServicio=parseInt(costo)+parseInt(totalExtras);
+            let ext=JSON.stringify(extras);
+
+            for(e=0; e<pagos.length; e++){
+                let {fechaPag, idpago, numero, tipo, cantidad, verificacion, fechap,hora,usuarioPag}= pagos[e];
+
+                let pag=JSON.stringify(pagos[e]);
+                
+                let cantidadFormat=new Intl.NumberFormat().format(cantidad);
+
+                if(verificacion==0){
+                    verificacion=`<input type='checkbox' id='fieldVerificar${idpago}' onclick='statusVerificacion(${idventaDet},${totalServicio}, ${idpago})'>`;
+                }else{
+                    verificacion=`<input type='checkbox' id='fieldVerificar${idpago}' onclick='statusVerificacion(${idventaDet},${totalServicio}, ${idpago})' checked>`;
+                }
+
+
+                if(tipo==1){
+                    tipo="Efectivo";
+                }else{
+                    tipo="Tarjeta";
+                }
+
+
+                //PERMISO DE USUARIO
+                let btnPermisoEditP="", btnPermisoEliP="", btnPermisoVerP="";
+                
+                // usuario==usser || 
+                if(usuario=="admin"){
+                    btnPermisoEditP=`<a href='#/' class='linkEditarPago' id='linkEditarP${idpago}' onclick='editarPago(${idpago},${pag})'></a>`;
+                    btnPermisoVerP=verificacion;
+                    btnPermisoEliP=`<a href='#/' id='linkEliminarP${idpago}' class='linkEliminarPago' onclick='eliminarPago(${idpago},${totalServicio},${idventaDet})'></a>`;
+
+                    btnPermisoEditP=`<a href='#/' class='linkEditarPago' id='linkEditarP${idpago}' onclick='editarPago(${idpago},${pag})'></a>`;
+                    
+                }else if(usuario==usser){
+                    
+                    btnPermisoVerP=verificacion;
+                }else{
+                    // btnPermisoEditP="";
+                    // btnPermisoEliP="";
+                    // btnPermisoVerP="";
+                }
+
+
+                let tr=document.createElement('tr');
+                tr.classList.add("pag"+idpago);
+                    tr.innerHTML=`
+                        <td data-titulo='Fecha de pago'><a href='#/' class='linkImprimirPago' onclick='imprimirTicketPago(${idventa}, ${cantidad}, "${fechap}",${totalServicio},"${servicio}", ${ext},"${hora}",${totalPagos},"${usuarioPag}")'></a>${fechaPag}</td>
+                        <td data-titulo='Cantidad'>$${cantidadFormat}</td>
+                        <td data-titulo='Tipo'>${tipo}</td>
+                        <td data-titulo='Numero'>${numero}</td>
+                        <td data-titulo='Verificacion'>${btnPermisoVerP}</td>
+                        <td data-titulo=' ' class='tdEditar'>
+                            ${btnPermisoEditP}
+                            <a href='#/' id='linkGuardarP${idpago}'  class='linkGuardarPago' onclick='guardarPago(${idpago},${idventaDet},${totalServicio})'></a>
+                        </td>
+                        <td data-titulo=' '>${btnPermisoEliP}</td>
+                    `;
+                    tbody.appendChild(tr);
+
+                    table.appendChild(tbody);
+                PagoContainer.appendChild(table); 
+                                                 
+            }
+            //RESTO DE PAGOS
+            let resto= totalServicio-totalPagos;
+                    let restoFormat=new Intl.NumberFormat().format(resto);
+
+                    let presto= document.createElement('p');
+                    presto.classList.add('pResto');
+                        presto.textContent=`Restan: $${restoFormat}`;
+                        PagoContainer.appendChild(presto); 
+
+        }else{
+            let pa=document.createElement("p");
+                pa.textContent="No hay pagos agregados";
+                pa.classList.add("nohay");
+                PagoContainer.appendChild(pa);
+        }
+    }
+
+    function imprimirTicketPago(idventa, cantidad, fechap,totalServicio,servicio,ext,hora, totalPagos,usuarioPag){
+        let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+        let { nombre,telefono}=cliente;
+
+        const recibo=[{
+                idventa, nombre,telefono,cantidad, servicio, fechap, totalServicio,servicio,ext,hora, totalPagos,usuarioPag
+            }];
+            console.log(recibo);
+            const recibbo=JSON.stringify(recibo);
+            window.open("imprimirRecibo_individual.php?rec="+recibbo,'_blank'); 
+    }
+
+
+    function editarPago(idpago, pag){
+        let {fechap, cantidad,tipo, numero}=pag;
+
+            if(tipo==1){
+                tipoText="Efectivo";
+            }else{
+                tipoText="Tarjeta";
+            }
+
+        $("#linkEditarP"+idpago).hide();
+        $("#linkGuardarP"+idpago).show();
+        let fila= document.querySelector('.pag'+idpago);
+
+        // let fecha= fila.querySelectorAll("td")[0];
+        // fecha.innerHTML=`<input type='date' value='${fechap} readonly' id='editFechaPag${idpago}'>`;
+
+        let cantid= fila.querySelectorAll("td")[1];
+        cantid.innerHTML=`<input type='number' value='${cantidad}' oninput='validarCeros(this)' id='editCantidadPag${idpago}'>`;
+
+        let tip= fila.querySelectorAll("td")[2];
+        tip.innerHTML="";
+        let select= document.createElement('select');
+            select.setAttribute("id","editTipoPag"+idpago);
+            let option= document.createElement('option');
+                option.textContent=tipoText;
+                option.value=tipo;
+                select.appendChild(option);
+        for(let i= 1; i<3; i++){
+
+            if(i==1){
+                tipoText="Efectivo";
+            }else{
+                tipoText="Tarjeta";
+            }
+
+            
+            if(tipo==i){
+
+                
+            }else{
+                let opt= document.createElement('option');
+                opt.textContent=tipoText;
+                opt.value=i;
+                select.appendChild(opt);
+            }
+            
+            tip.appendChild(select);
+        }
+
+        let numer= fila.querySelectorAll("td")[3];
+        numer.innerHTML=`<input type='number' value='${numero}' id='editNumeroPag${idpago}'>`;
+        
+    }
+
+    function validarCeros(val){
+        if (val.value == 0) {
+                val.value = ''; // Limpia el campo si el valor es 0
+            }
+    }
+
+    function guardarPago(idpago,idventaDet, totalServicio){
+        let fieldCantidad=document.querySelector('#editCantidadPag'+idpago).value;
+        // let fieldFecha=document.querySelector('#editFechaPag'+idpago).value;
+        let fieldTipo=document.querySelector('#editTipoPag'+idpago).value;
+        let fieldNumero=document.querySelector('#editNumeroPag'+idpago).value;
+
+
+        if(fieldCantidad!=""){
+            $.ajax({
+                type:'POST',
+                url:'editar_pago.php',
+                data:{idpago, fieldCantidad, fieldTipo,fieldNumero, usuario, idventaDet, totalServicio},
+                success:function(respo){
+                    let resultado = eval(respo);
+                    if(resultado>0){
+                        ventanasModales("bien","Pago actualizado");
+                    }else{
+                        ventanasModales("erro","Pago no actualizado");
+                    }
+                    cargarVentas();
+                }
+            });
+        }else{
+            ventanasModales("adve","Campos vacios");
+        }
+    }
+
+
+    function statusVerificacion(idventaDet,totalServicio, idpago){
+        let fieldVerificacion=document.querySelector('#fieldVerificar'+idpago).checked;
+        if(fieldVerificacion){
+            fieldVerificacion=1;
+        }else{
+            fieldVerificacion=0;
+        }
+
+        $.ajax({
+                type:'POST',
+                url:'status_verificacion.php',
+                data:{idpago, fieldVerificacion, idventaDet, totalServicio},
+                success:function(respo){
+                    let resultado = eval(respo);
+                    if(resultado>0){
+                        ventanasModales("bien","Pago verificado");
+                    }else{
+                        ventanasModales("erro","Pago no verificado");
+                    }
+                    cargarVentas();
+                }
+            });
+    }
+
+
+    function agregarPagoForm(idventaDet){
+        $("#formPago"+idventaDet).show();
+        $("#PagoContainer"+idventaDet).hide();
+        $(".linkAgregarPag"+idventaDet).hide();
+
+        //MOSTRAR FECHA EN CAMPO
+        let date = new Date();
+        let output = date.getFullYear() +"-"+ String(date.getMonth() + 1).padStart(2, '0')  + '-' + String(date.getDate()).padStart(2, '0');
+        document.querySelector("#fieldFechaPag"+idventaDet).value=output;
+    }
+
+    function cancelarPagoForm(idventaDet){
+        $("#formPago"+idventaDet).hide();
+        $("#PagoContainer"+idventaDet).show();
+        $(".linkAgregarPag"+idventaDet).show();
+    }
+
+    function mostrarNumeroTarjeta(idventaDet){
+        let fieldTipo=document.querySelector("#fieldTipo"+idventaDet).value;
+        if(fieldTipo==2){
+            $("#numTarjeta"+idventaDet).show();
+        }else{
+            $("#numTarjeta"+idventaDet).hide();
+        }
+    }
+
+    function agregarPagos(idventaDet,costo,extras,idcliente){
+        let fieldCantidad=document.querySelector('#fieldCantidadPago'+idventaDet).value;
+        let fieldTipo = document.querySelector('#fieldTipo'+idventaDet).value;
+        let fieldNumero= document.querySelector('#fieldNumero'+idventaDet).value || 0;
+        let fieldVerificacion= document.querySelector('#fieldVerificacion'+idventaDet).checked;
+        let fieldFecha=document.querySelector('#fieldFechaPag'+idventaDet).value;
+
+        if(fieldVerificacion){
+            fieldVerificacion=1;
+        }else{
+            fieldVerificacion=0;
+        }
+
+        let totalExtra=0;
+        if(extras.length>0){
+             totalExtra=extras.reduce((total, ser)=>total + parseInt(ser.costo),0);
+        }else{
+
+        }
+
+        let cont=0;
+        if(fieldCantidad !="" && fieldCantidad !=0  && fieldFecha!=""){
+            $.ajax({
+                type:'POST',
+                url:'agregar_pago.php',
+                data:{idventaDet, fieldCantidad,fieldTipo,fieldNumero, fieldVerificacion,fieldFecha,usuario,costo,idcliente,totalExtra},
+                success:function(respo){
+                    let resultado = eval(respo);
+                    if(resultado>0){
+                        ventanasModales("bien","Pago registrado");
+                    }else{
+                        ventanasModales("erro","Pago no registrado");
+                    }
+                    cargarVentas();
+                }
+            });
+        }else{
+            cont+=1;
+            ventanasModales("adve","Campos vacios");
+        }
+
+
+    }
+
+    function eliminarPago(idpago, totalServicio, idventaDet){
+        $.ajax({
+            type:'POST',
+            url:'eliminar_pago.php',
+            data:{idpago, totalServicio, idventaDet},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Pago eliminado");
+                }else{
+                    ventanasModales("erro","Pago no eliminado");
+                }
+                cargarVentas();
+            }
+        });
+    }
+
+    
+    
+    
+    
+    
+    /////////////////////////////////////////////////////////////////////////////////
+    ///AGREGAR VENTA
+    //MOSTRAR FORMULARIO
+    function agregarVenForm(){
+        $(".venta").hide();
+        $("#ventasForm").show();
+        $("#linkAgregarSer").hide();
+        $(".containerVentas").hide();
+        // mostrarServiciosSelect();
+         mostrarCantidadForm();
+        position = $('#ventasForm').position();
+        $('html, body').animate({scrollTop: (position.top - 60)}, 1000);
+
+        //MOSTRAR FECHA EN CAMPO
+        let date = new Date();
+        let output = date.getFullYear() +"-"+ String(date.getMonth() + 1).padStart(2, '0')  + '-' + String(date.getDate()).padStart(2, '0');
+        document.querySelector("#fieldFechaSer").value=output;
+    }
+
+        //CANCELAR FORMULARIO
+    function cancelarVenForm(){
+        $("#formVenta").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        
+        $(".venta").show();
+        $("#ventasForm").hide();
+        $("#linkAgregarSer").show();
+        $(".containerVentas").show();
+        document.querySelector("#formVenta").reset();
+
+        mostrarVentas();
+        // mostrarFechaField();
+    }
+
+       function mostrarCantidadForm(){
+        limpiarHtmlVEN(formCantidad);
+            let fieldCantidad= document.querySelector('#fieldCantidad').value;
+
+            let table = document.createElement('table');
+            let cont=0;
+            for(c=0; c<fieldCantidad; c++){
+                
+                cont=c+1;
+
+                //TITULO
+                let tr=document.createElement("tr");
+                tr.innerHTML=`<th colspan='2' class='titNumservicio'>Servicio ${cont} </th>`;
+                table.appendChild(tr);
+
+                //SERVICIOS
+                let tr1=document.createElement("tr");
+                tr1.innerHTML=`<td>Servicio: </td>
+                    <td>
+                        <select class='fieldServicio input_Ser' onchange='servicioSeleccionado(${c}), totalServicio(${c})'>
+                        </select>
+                    </td>`;
+                    
+                table.appendChild(tr1);
+
+                //COSTO
+                let tr2=document.createElement("tr");
+                tr2.innerHTML=`<td>Costo: </td>
+                    <td>
+                        <input type='number' class='fieldCosto input_Ser' id='fieldCosto${c}' onchange='totalServicio(${c})' value=0>
+                    </td>`;
+                    
+                table.appendChild(tr2);
+
+                //TRASLADO
+                let tr3=document.createElement("tr");
+                tr3.innerHTML=`<td>Traslado: </td>
+                    <td>
+                        <label class='radio'><input type='radio' class='radTras${c}' name='trasl${c}' value='1' checked>
+                        <span></span>Si
+                        </label>
+
+                        <label class='radio'><input type='radio' class='radTras${c}' name='trasl${c}' value='0'>
+                        <span></span>No
+                        </label>
+                    </td>`;
+                    
+                table.appendChild(tr3);
+
+                //EXTRAS
+                let tr4=document.createElement("tr");
+                tr4.innerHTML=`
+                    <td colspan='2' class='tdComplementos' class='tdCom'>
+                        
+                    </td>`;
+                    
+                table.appendChild(tr4);
+
+                //DESCUENTOS
+                let tr6=document.createElement("tr");
+                tr6.innerHTML=`
+                    <td colspan='2' class='tdDescuentos' class='tdDes'>
+                        
+                    </td>`;
+                    
+                table.appendChild(tr6);
+
+                //TOTAL
+                let tr5=document.createElement("tr");
+                tr5.innerHTML=`
+                    <td colspan='2'>
+                        Total: <input type='number' class='fieldTotalSer input_Ser' id='fieldTotalS${c}' value=0>
+                    </td>`;
+                    
+                table.appendChild(tr5);
+            }
+
+
+            formCantidad.appendChild(table);
+            mostrarServicios();
+        }
+
+        function mostrarServicios(){
+            let fieldServicio=document.querySelectorAll('.fieldServicio');
+            let geServicios=JSON.parse(localStorage.getItem("serviciosMelchor"));
+
+            for(l=0; l<fieldServicio.length; l++){
+                let opt=document.createElement('option');
+                opt.text="Selecciona..";
+                opt.value="0";
+                fieldServicio[l].appendChild(opt);
+
+                for(s=0; s<geServicios.length; s++){
+                    let {servicio, modalidad, idservicio}= geServicios[s];
+
+                    let geServicio=JSON.stringify(geServicios[s]);
+                    let option=document.createElement('option');
+                    option.textContent=servicio +"-"+ modalidad;
+                    option.value=geServicio;
+                    fieldServicio[l].appendChild(option);
+                }
+            }
+                
+
+        }
+
+        function servicioSeleccionado(num){
+            
+            let fieldServicio=document.querySelectorAll('.fieldServicio');
+
+            for(l=0; l<fieldServicio.length; l++){
+                let valor= JSON.parse(fieldServicio[l].value);
+                //COSTO 
+                let inpuCost=document.querySelectorAll('.fieldCosto')[l];
+                if(valor!=0){
+                    inpuCost.value=valor.costo;
+                }else{
+                    inpuCost.value=0;
+                }
+                    
+          
+                //EXTRAS
+                let tdComplementos=document.querySelectorAll(".tdComplementos")[l];
+                if(valor.extras!=undefined){
+                        if((valor.extras).length>0){
+                        
+                        limpiarHtmlVEN(tdComplementos);
+                        let p=document.createElement('p');
+                            p.textContent="Extras";
+                            tdComplementos.appendChild(p);
+                        
+                            for(e=0; e<(valor.extras).length; e++){
+                             let {servicioextra, costoextra}= valor.extras[e];
+
+                             let ext= JSON.stringify(valor.extras[e]);
+                             let li = document.createElement("li");
+                             li.innerHTML=`<input type='checkbox' value='${servicioextra}' class='checkBox${l}' checked onchange='totalServicio(${l})'><label> ${servicioextra} </label>
+                             <input type='number' value='${costoextra}' class='inpCosExt${e}' onchange='totalServicio()'>`;
+
+                             tdComplementos.appendChild(li);
+                          }
+                        }else{
+                            limpiarHtmlVEN(tdComplementos);
+                        }
+                }else{
+                    limpiarHtmlVEN(tdComplementos);
+                }
+
+                //DESCUENTOS
+                let tdDescuentos=document.querySelectorAll(".tdDescuentos")[l];
+                if(valor.descuentos!=undefined){
+                    if((valor.descuentos).length>0){
+                        limpiarHtmlVEN(tdDescuentos);
+                        let p=document.createElement('p');
+                            p.textContent="Descuentos";
+                            tdDescuentos.appendChild(p);
+                           
+                            for(d=0; d<(valor.descuentos).length; d++){
+                              let {descuento, porcentaje}= valor.descuentos[d];
+
+                             let des= JSON.stringify(valor.descuentos[d]);
+                             let li = document.createElement("li");
+                             li.innerHTML=`<label class='radio'>
+                                    <input type='radio' class='checkDes${l}' name='filt${l}'
+                                    value='${des}' id='Local' onclick="totalServicio(${l})">
+                                    <span></span>${descuento} ${porcentaje}% 
+                                    </label>`;
+
+                              tdDescuentos.appendChild(li);
+                          }
+
+                    }else{
+                        limpiarHtmlVEN(tdDescuentos);
+                    }
+                }else{
+                    limpiarHtmlVEN(tdDescuentos);
+                }
+               
+            }
+     
+        }
+
+    
+        function totalServicio(c){
+            
+            let sum=parseInt(document.querySelector('#fieldCosto'+c).value);
+           
+
+            //APLICAR DESCUENTO SI SE SELECCIONO
+            let checkDes=document.querySelectorAll(".checkDes"+c);
+            for(d=0; d<checkDes.length; d++){
+                    if(checkDes[d].checked){
+                        let porce=JSON.parse(checkDes[d].value);
+                        let por=parseInt(porce.porcentaje);
+                        sum=parseInt((sum*por)/100);
+                       
+                    }
+                }
+                
+
+
+             let checkBox=document.querySelectorAll(".checkBox"+c);
+                for(e=0; e<checkBox.length; e++){
+                    if(checkBox[e].checked){
+                        let inpCosExt= parseInt(document.querySelector('.inpCosExt'+e).value);
+                        sum+=inpCosExt;
+                    }
+                }
+            document.querySelector("#fieldTotalS"+c).value=sum;
+
+            totalVenta();
+        }
+
+        function totalVenta(){
+
+            let sum=0;
+            let fieldTotalSer= document.querySelectorAll('.fieldTotalSer');
+            for(t=0; t<fieldTotalSer.length; t++){
+
+                sum+=parseInt(fieldTotalSer[t].value);
+            }
+
+            document.querySelector("#fieldTotalVen").value=sum;
+        }
+
+
+        function agregarVenta(){
+            $("#formVenta").on('submit', function(evt){
+                evt.preventDefault();  
+            });
+
+            let fieldCantidad= document.querySelector('#fieldCantidad').value;
+            let fieldFechaSer= document.querySelector('#fieldFechaSer').value;
+            let total=0,cont=0;
+            let servicios=[];
+
+                for(c=0; c<fieldCantidad; c++){
+                    //SERVICIO Y MODALIDAD
+                    let fieldServicio=document.querySelectorAll('.fieldServicio')[c].value;
+                    let ser, mod, tra,doc;
+                    if(fieldServicio!=0){
+                        let fieldServicioObject=JSON.parse(fieldServicio);
+                         ser=fieldServicioObject.servicio;
+                         mod=fieldServicioObject.modalidad;
+                         doc=fieldServicioObject.documentos;
+                    }else{
+                        cont+=1;
+                    }
+                    //COSTO
+                    let cos= parseInt(document.querySelectorAll('.fieldCosto')[c].value);
+                    
+
+
+                    //TRASLADO
+                    let tras=document.querySelectorAll('.radTras'+c);
+                        for(t=0; t<tras.length; t++){
+                            if(tras[t].checked){
+                                tra=tras[t].value;
+                            }
+                        }
+
+
+                    //EXTRAS
+                    let checkBox= document.querySelectorAll('.checkBox'+c);
+                    let extras=[];
+                        for(x=0; x<checkBox.length; x++){
+                            if(checkBox[x].checked){
+                                let text=checkBox[x].value;
+                                let costx=document.querySelector('.inpCosExt'+x).value;
+                                 total+=parseInt(costx);
+                                let extra={
+                                    "extra":text,
+                                    "costo":costx
+                                };
+                                extras.push(extra);
+                            } 
+                        }
+
+                        let porce=0;
+                        let checkDes=document.querySelectorAll(".checkDes"+c);
+                        for(d=0; d<checkDes.length; d++){
+                                if(checkDes[d].checked){
+                                     porce=JSON.parse(checkDes[d].value);
+                                    let por=parseInt(porce.porcentaje);
+                                    cos=parseInt((cos*por)/100);
+                                    porce=1;
+                                }
+                            }
+
+                    
+                            total+=cos;
+                            console.log(porce);
+
+                    let servicio={
+                        "servicio": ser,
+                        "modalidad": mod,
+                        "costo":cos,
+                        "documentos":doc,
+                        "traslado": tra,
+                        "extras":extras,
+                        "descuentos":porce
+                    };
+                    servicios.push(servicio);
+
+                }
+                // console.log(servicios);
+
+               if(cont==0){
+            //    console.log(fieldCantidad, total, usuario, fieldFechaSer, servicios, idcliente);
+                let arraySer=JSON.stringify(servicios);
+                    $.ajax({
+                        type:'POST',
+                        url:'agregar_venta.php',
+                        data:{fieldCantidad, total, usuario, fieldFechaSer, arraySer, idcliente},
+                        success:function(respo){
+                            let resultado = eval(respo);
+                            if(resultado>0){
+                                ventanasModales("bien","Venta registrada");
+                            }else{
+                                ventanasModales("erro","Venta no registrada");
+                            }
+                             cancelarVenForm();
+                             cargarVentas();
+                        }
+                    });
+               }else{
+                ventanasModales("adve","Campos obligatorios");
+               }
+        
+        }
+
+
+
+/////////////////////////////////////////////////////////////
+///ELIMINAR CLIENTE
+function eliminarCliente(){
+    let cliente=JSON.parse(localStorage.getItem('clienteSeleccionadoMelchor'));
+        let { idcliente}=cliente;
+        $.ajax({
+            type:'POST',
+            url:'eliminar_cliente.php',
+            data:{idcliente},
+            success:function(respo){
+                let resultado = eval(respo);
+                if(resultado==0){
+                    ventanasModales("bien","Cliente eliminado");
+
+                    setTimeout(()=>{
+                        window.location.href='../clientes.html';
+                    }, 2000);
+                }else{
+                    ventanasModales("erro","Cliente no eliminado");
+                }
+               
+            }
+        });
+
+}
+  
+
+
+
+////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+
+        if(usuario==null){
+            cerrarSesion();
+            }
+            document.querySelector('#usuarioCerrar').textContent=usuario;
+
+            if(usuario!="admin"){
+                $('.contenedorEliminarServicio').hide();
+            }
+        }
+
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../../index.html';
+    }
+
+
+
+
+</script>

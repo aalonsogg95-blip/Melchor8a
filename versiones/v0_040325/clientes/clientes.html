@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Clientes</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="clientes.css">
+    <link rel="stylesheet" href="../spinner.css">
+    <link rel="stylesheet" href="../ventanas.css">
+    <!-- INCLUIR JQUERY -->
+    <script src="../jquery/jquery-3.5.1.min.js"></script>
+
+    <!-- ICONO -->
+    <link rel="shortcut icon" type='image/x-icon' href='../img/clientes.png'> 
+</head>
+<body>
+   
+   <!-- CABECERA-->
+  <header class='header'>
+    <!-- TITULO -->
+    <div class="header_title">
+        <h1 class='header_tit'>Clientes</h1>
+    </div>
+    <!-- BOTON SALIR -->
+    <div class="header_salir">
+        <a href="#" class='header_cta' onclick='cerrarSesion()' id="usuarioCerrar"></a>
+    </div>
+    
+  </header>
+  
+  
+  <!--FECHA -->
+  
+  <div class="fecha">
+      <h2 id='fecha'></h2>
+  </div>
+  
+   
+   <!-- MENU NAVEGACION -->
+   <nav class="menu">
+       <a href="../inicio.html" class='menu_item menu_item-home'>Inicio</a><a href="clientes.html" class='menu_item'>/Clientes</a>
+   </nav>
+   
+   
+   <!-- FORMULARIO BUSCAR -->
+   <div class="form_buscar">
+       <input type="text" class='form_input' id='fieldBuscar' placeholder="Nombre o municipio">
+       <button class='form_cta' value='Buscar' onclick="buscar()">Buscar</button> 
+   </div>
+
+   <!-- FILTROS -->
+   <div class="filtros">    
+        <ul>
+            <!-- *TODOS LOS CLIENTES REGISTRADOS -->
+            <li><label class='radio'>
+                <input type='radio' class='radFiltros' name='filt'
+                value='1' id='Local' onclick="buscar()" checked>
+                <span></span>Todos
+                </label></li>
+
+            <!-- *CLIENTES QUE TIENEN UN SERVICIO AGREGADO, PERO AUN NO HAN CUBIERTO LA TOTALIDAD DEL PAGO -->
+            <li><label class='radio'>
+                        <input type='radio' class='radFiltros' name='filt'
+                        value='2' id='Local' onclick="buscar()">
+                        <span></span>Pagos pendientes
+                        </label></li>
+            <!-- *CLIENTES QUE TIENEN OBSERVACIONES AGREGADAS-->
+            <li><label class='radio'>
+                            <input type='radio' class='radFiltros' name='filt'
+                            value='3' id='Local' onclick="buscar()">
+                            <span></span>Observaciones
+                            </label></li>
+            <!-- *DOS MESES ANTES DE VENCERSE EL TRAMITE POR EJEMPLO VISA(VENCIMIENTO: 24/04/22) DOS MESES ANTES 24/02/222 -->
+            <li><label class='radio'>
+                <input type='radio' class='radFiltros' name='filt'
+                value='4' id='Local' onclick="buscar()">
+                <span></span>Servicios vencidos
+                </label></li>
+                <!-- *CLIENTES CON VENTAS ELIMINADAS -->
+            <li id="usarioADMIN"><label class='radio'>
+                <input type='radio' class='radFiltros' name='filt'
+                value='5' id='Local' onclick="buscar()">
+                <span></span>Ventas eliminadas
+                </label></li>
+        </ul>
+   </div>
+   
+    <!-- MENU DE OPCIONES -->
+    <nav class='menu_opciones'>
+        <p class='menu_items' id='clientestotParr'>Clientes totales <span id='clientesTotal' class='menu_itemSpan'><span></p>
+        <a href='#' class='menu_items menu_items-cta' onclick='agregarClienteForm()'>Agregar cliente</a>
+    </nav>
+   
+   <!-- CONTENIDO -->
+   <section class="container" id='content'>
+       <div class="container_mostrar" id='mostrarClientes'>
+           
+       </div>
+       <div class="container_agregar" id='agregarClientes'>
+           <h1 class='container_title'>Agregar cliente</h1>
+           <table class='container_tabla_form'>
+            <form id="formClientes">
+               <tr>
+                   <td><label>Nombre</label></td><td><input type="text" id='fieldNombre' class='input_camp' required></td>
+               </tr>
+               <tr>
+                   <td><label>Domicilio</label></td><td><input type="text" id='fieldDomicilio' class='input_camp' required></td>
+               </tr>
+               <tr>
+                   <td><label>Telefono</label></td><td><input type="number" id='fieldTelefono' class='input_camp' required></td>
+               </tr>
+               <tr>
+                   <td><label>Municipio</label></td><td><input type="text" id='fieldMunicipio' class='input_camp' required></td>
+               </tr>
+               <tr>
+                <td><label>Estado</label></td><td><input type="text" id='fieldEstado' class='input_camp' required></td>
+                </tr>
+                <tr>
+                    <td><label>Curp</label></td><td><input type="text" id='fieldCurp' class='input_camp'></td>
+                </tr>
+               <tr>
+                   <td><label>Fecha registro</label></td><td><input type="date" id='fieldFecha'  class='input_camp' required></td>
+               </tr>
+               <tr>
+                   <td colspan='2' class='tabla_bottones'>
+                   <button class='tabla_cta' onclick='cancelarClienteForm()'>Cancelar</button>
+                   <button class='tabla_cta' onclick='agregarCliente()'>Agregar</button>
+               </tr>
+            </form>
+           </table>
+       </div>
+   </section>
+
+    
+
+  <!-- /////////////////////////// -->
+  <!-- VENTANA MODAL GENERAL -->
+    <div class="modal_confirmado" id='modal'>
+        <p class='modal_text'></p>
+    </div>
+    
+    
+    
+    <script src="../jquery/ventanas.js"></script>
+    <script src="../jquery/fecha.js"></script>
+</body>
+</html>
+<script type='text/javascript'>
+    //EJECUTAR AL CARGAR EL DOCUMENTO
+    $(document).ready(function(){
+        
+   
+    
+        // buscar();
+        // mostrarFechaField();
+         fecha();
+         validarUsuario();
+
+        cargarClientes();
+    }); 
+    
+
+    //VARIABLES
+    let clientes=[];
+    let contenedorClientes=document.querySelector('#mostrarClientes');
+    let clientesTotal=document.querySelector('#clientesTotal');
+    let usuario=sessionStorage.getItem("usuarioMelchor");
+    
+
+    document.querySelector("#fieldBuscar").addEventListener("input", buscar);
+
+    function cargarClientes(){
+        $.ajax({
+				type:'POST',
+                beforeSend: function() { Spinner()},
+                complete: function() { buscar()},
+				url:'cargar_clientes.php',
+				success:function(resp){
+                   clientes = eval(resp);
+                
+                },
+           });
+    }
+
+
+    function buscar(){
+        let fieldBuscar= document.querySelector("#fieldBuscar").value;
+        buscarclientes=[];
+        clientes.forEach(c=>{
+                    let resultado= c.nombre.includes(fieldBuscar);
+                    let resul= c.municipio.includes(fieldBuscar);
+                    if(resultado || resul){
+                        buscarclientes.push(c);                     
+                    }else{ 
+                                      
+                    }
+            });
+
+
+            //FILTROS
+            let radio=parseInt(document.querySelector(".radio  input[type='radio']:checked").value);
+            let filtro=[];
+            switch(radio){
+                case 1: 
+                    filtro=buscarclientes;
+                break;
+                case 2:
+                    filtro=buscarclientes.filter(f => f.pagoPendiente>0);
+                break;
+                case 3:
+                    filtro=buscarclientes.filter(f => f.observaciones>0);
+                break;
+                case 4:
+                    filtro=buscarclientes.filter(f=>f.servicioVencido>0);
+                break;
+                case 5:
+                filtro=buscarclientes.filter(f=>f.eliminadas>0);
+                break;
+            }
+            buscarclientes=filtro;
+
+            mostrarClientes();
+    }
+
+
+
+    function mostrarClientes(){
+        limpiarHtml();
+        // console.log(buscarclientes);
+        
+        clientesTotal.textContent=buscarclientes.length;
+        
+        if(buscarclientes.length>0){
+
+            const tabla=document.createElement("table");
+            tabla.classList.add('tablaClientes');
+            const thead=document.createElement("thead");
+            thead.innerHTML=`<tr><th>Nombre</th>
+                                <th>Domicilio</th>
+                                <th>Telefono</th>
+                                <th>Municipio</th>
+                                <th>Registro</th></tr>`;
+            
+            tabla.appendChild(thead);
+     
+
+
+            const tbody=document.createElement('tbody');
+            for(let i =0; i<buscarclientes.length; i++){
+                let {nombre, domicilio, telefono, municipio, fecha}=buscarclientes[i];
+
+                let datoCliente=JSON.stringify(buscarclientes[i]);
+            
+                let tr1=document.createElement('tr');
+                    tr1.innerHTML=`<td data-titulo='Nombre'><a href='#/' class='linkCliente' onclick='clienteSeleccionado(${datoCliente})'>${nombre}</a></td>
+                                    <td data-titulo='Domicilio'>${domicilio}</td>
+                                    <td data-titulo='Telefono'>${telefono}</td>
+                                    <td data-titulo='Municipio'>${municipio}</td>
+                                    <td data-titulo='Fecha registro' class='tdFecha'>${fecha}</td>`;
+                tbody.appendChild(tr1);
+                tabla.appendChild(tbody);
+                
+            }
+            contenedorClientes.appendChild(tabla);
+
+
+        }else{
+            let pa=document.createElement("p");
+            pa.textContent="No se encontraron clientes registrados";
+            pa.classList.add("nohay");
+            contenedorClientes.appendChild(pa);
+        }
+
+    }
+
+
+
+    //SPINNER DE CARGANDO
+    function Spinner(){
+        const divSpinner = document.createElement('div');
+        divSpinner.classList.add('spinner');
+        divSpinner.innerHTML=`
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>`;
+        contenedorClientes.appendChild(divSpinner);
+    }
+
+    function limpiarHtml(){
+        while(contenedorClientes.firstChild){
+            contenedorClientes.removeChild(contenedorClientes.firstChild);
+        }
+    }
+
+
+        //CLIENTE SELECCIONADO
+    function clienteSeleccionado(cliente){
+        let client=JSON.stringify(cliente);
+        localStorage.setItem('clienteSeleccionadoMelchor',client);
+        window.location.href='detalles/detalles_cliente.html';
+    }
+
+
+
+    /////////////////////////////////////////////////////////////
+    ///AGREGAR CLIENTE
+
+    //AGREGAR CLIENTE FORM
+    function agregarClienteForm(){
+        $("#agregarClientes").show();
+        $("#mostrarClientes").hide();
+        $(".filtros").hide();
+        $(".menu_opciones").hide();
+        $(".form_buscar").hide();
+        mostrarFechaField();
+    }
+
+    function mostrarFechaField(){
+        let date = new Date();
+        let output = date.getFullYear() +"-"+ String(date.getMonth() + 1).padStart(2, '0')  + '-' + String(date.getDate()).padStart(2, '0');
+        document.querySelector("#fieldFecha").value=output;
+    }
+
+    function cancelarClienteForm(){
+        $("#formClientes").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        $("#agregarClientes").hide();
+        $("#mostrarClientes").show();
+        $(".menu_opciones").show();
+        $(".filtros").show();
+        $(".form_buscar").show();
+        document.querySelector("#formClientes").reset();
+    }
+
+
+    //AGREGAR CLIENTE
+    function agregarCliente(){
+        $("#formClientes").on('submit', function(evt){
+            evt.preventDefault();  
+        });
+        //TEXTO DATOS
+        let fieldNombre= document.querySelector("#fieldNombre").value;
+        let fieldDomicilio= document.querySelector('#fieldDomicilio').value;
+        let fieldTelefono= document.querySelector('#fieldTelefono').value;
+        let fieldMunicipio= document.querySelector('#fieldMunicipio').value;
+        let fieldEstado= document.querySelector('#fieldEstado').value;
+        let fieldCurp= document.querySelector('#fieldCurp').value;
+        let fieldFecha= document.querySelector('#fieldFecha').value;
+
+       
+
+
+        //VALIDAR QUE LOS CAMPOS CONTENGAN TEXTO
+            if(fieldNombre!="" && fieldDomicilio!="" && fieldMunicipio!="" && fieldTelefono!="" && fieldEstado!="" && fieldFecha!=""){
+
+            
+                        //SI TIENEN TEXTO
+                        $.ajax({
+                                type:'POST',
+                                url:'agregar_clientes.php',
+                                data:{fieldNombre,fieldDomicilio,fieldTelefono,fieldMunicipio,fieldEstado,fieldFecha,usuario, fieldCurp},
+                                success:function(respo){
+                                    let resultado= eval(respo);
+
+                                    //VALIDAR SI SE REGISTRO CLIENTE
+                                    if(resultado!=0){
+
+                                        let dia= fieldFecha.substr(8,2);
+                                        let mes= fieldFecha.substr(5,2);
+                                        let anual= fieldFecha.substr(0,4);
+                                        let fec=dia+"/"+mes+"/"+anual;
+
+                                        let cliente={
+                                                "domicilio": fieldDomicilio,
+                                                "estado": fieldEstado,
+                                                "idcliente": resultado,
+                                                "municipio": fieldMunicipio,
+                                                "nombre": fieldNombre,
+                                                "telefono": fieldTelefono,
+                                                "fechaNormal":fec,
+                                                "fechaFormat":fieldFecha,
+                                                "curp":fieldCurp,
+                                            }
+
+                                        //SI SE REGISTRO
+                                        ventanasModales("bien","Cliente registrado");
+                                        setTimeout(()=>{
+                                            clienteSeleccionado(cliente);
+                                        },2000)
+                                    
+                                    }else{
+                                        //NO SE REGISTRO
+                                        ventanasModales("erro","Cliente no registrado");
+                                    }
+                                }
+                            });
+            }else{
+                ventanasModales("adve","Campos obligatorios");
+            }
+    }
+
+
+  //////////////////////////////////////////////////////////////////////
+    //VALIDAR USUARIO
+    function validarUsuario(){
+            if(usuario==null){
+                cerrarSesion();
+            }
+
+            if(usuario=="admin"){
+                $("#usarioADMIN").show();
+            }
+            document.querySelector('#usuarioCerrar').textContent=usuario;
+        }
+
+    function cerrarSesion(){
+        sessionStorage.removeItem("usuarioMelchor");
+        localStorage.removeItem("serviciosMelchor");
+        localStorage.removeItem("ubicacionMelchor");
+        window.location.href='../index.html';
+    }
+    
+
+</script>

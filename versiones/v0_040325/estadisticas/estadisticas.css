@@ -1,0 +1,401 @@
+
+@font-face{
+    font-family: 'Poppins', sans-serif;
+      src: url("Poppins-ExtraLight.ttf");
+    src: url("Poppins-Light.ttf");
+    src: url("Poppins-SemiBold.ttf");
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   font-family: 'Poppins', sans-serif;
+}
+
+/*FORMULARIO BUSCAR*/
+.form_buscar{
+ width: 90%;
+    margin: 20px auto;
+    
+    text-align: center;
+}
+
+.form_buscar table{
+    margin: 0px auto;
+    width: 40%;
+    
+}
+.form_buscar table td{
+    padding: 10px 0;
+    /* outline: 1px solid #000; */
+}
+.form_buscar table .form_label{
+    margin-left: 50px;
+    font-size: 1.2em;
+}
+.form_buscar table .form_input{
+    font-size: 1em;
+    padding: 5px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-family: inherit;
+    width: 150px;
+    background: white;
+}
+.form_buscar table .formNum{
+    width: 100px;
+}
+
+.form_buscar #anual{
+    display: none;
+}
+
+.form_buscar .form_cta{
+    width: 100px;
+    background: #0382e0;
+    border:0px;
+    color:#fff;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: 500;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-family: inherit;
+}
+.form_buscar .radMes{
+    text-align: right;
+    padding-right: 10px;
+}
+.form_buscar .radAno{
+    text-align: left;
+    padding-left: 10px;
+}
+/***************************************/
+/*INPUTS RADIO*/
+
+.radio{
+    font-size: 18px;
+    color:#0382e0;
+position: relative;
+vertical-align: middle;
+display: inline-block;
+/* padding-right: 30px; */
+font-size: 18px;
+padding-left: 25px;
+/* outline: 1px solid #000; */
+
+}
+.radio input[type="radio"]{
+display: none;
+}
+.radio span{
+height: 20px;
+width: 20px;
+border-radius: 50%;
+border: 2px solid #0382e0;
+display: block;
+position: absolute;
+left: 0;
+top: 2px;
+}
+.radio span:after{
+content: " ";
+height: 14px;
+width: 14px;
+background-color: #0382e0;
+display: block;
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%) scale(0);
+border-radius: 50%;
+transition: 300ms ease-in-out 0s;
+}
+
+.radio input[type="radio"]:checked ~ span:after{
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/***************************************************/
+/*INDICADORES*/
+.indicadores{
+    
+    width: 90%;
+    margin: 20px auto;
+    display: none;
+    gap:30px;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    padding: 0.1px;
+    text-align: center;
+    
+}
+
+.indicadores .contentIndica{
+    margin-bottom: 20px;
+    width: 200px;
+    height: 180px;
+    border-radius: 10px;
+    box-shadow: 0 0 32px -16px rgba(0,0,0,0.5);
+}
+.indicadores .contentIndica .contNum{
+    height: 70%;
+    width: 100%;
+   
+}
+.indicadores .contentIndica .contNum .num{
+    line-height: 130px;
+    font-size: 2.1em;
+}
+
+
+.indicadores .contentIndica .conttext{
+    width: 100%;
+    border-top: 2px solid rgba(0,0,0,0.2);
+    height: 30%;
+    font-size: 1.2em;
+    line-height: 50px;
+    font-weight: 600;
+    
+}
+.indicadores .contentIndica .conttext a{
+    color:#0382e0;
+    text-decoration: none;
+}
+.indicadores .contentIndica #Gastos{
+    color: crimson;
+}
+.indicadores .contentIndica #Utilidad, .indicadores .contentIndica #Ingresos{
+    color: #008000;
+}
+
+ /* .indicadores .red{
+    color:#ff0000;
+}
+.indicadores .green{
+    color: green;
+}  */
+/*
+.indicadores .red:after{
+    content: url("img/rojo.png");
+    position: relative;
+    bottom: 4px;
+}
+.indicadores .green:after{
+    content: url("img/verde.png");
+    position: relative;
+    bottom: 4px;
+} */
+
+/*************************************************************/
+
+/*CONTENIDO*/
+.container{
+    width: 90%;
+    margin: 60px auto;
+    display: none;
+    grid-template-columns: repeat(12,1fr); 
+    grid-template-rows: repeat(3,300px); 
+    gap:10px;
+    text-align: center;
+    justify-content: space-around;
+    margin-bottom: 60px;
+    outline: 1px solid #000;
+
+}
+/*--------------------------------------------*/
+/*CONTENEDOR DATOS RELEVANTES*/
+.container .container_datos{
+     grid-column:1/4;  
+    height: 300px;
+    
+}
+.container .container_tabla{
+    
+    width: 90%;
+    margin: 20px auto;
+}
+.container .container_tabla table{
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid rgba(0,0,0,0.2);
+}
+.container .container_tabla th{
+    border: 1px solid rgba(0,0,0,0.2);
+}
+.container .container_tabla td{
+    border: 1px solid rgba(0,0,0,0.2);
+}
+.container .container_tabla .red{
+    color:crimson;
+}
+
+.container .container_datos .container_tabla td, .container .container_datos .container_tabla th{
+    padding: 5px 0;
+}
+/*----------------------------------------------------------------*/
+/*CONTAINER SUCURSALES*/
+.container_sucursales{
+    grid-column:1/4;  
+    /* outline: 1px solid #000; */
+    margin-top: 20px;
+}
+.container_sucursales table{
+    width: 90%;
+    border-collapse: collapse;
+    border: 2px solid rgba(0,0,0,0.2);
+    margin: 20px auto;
+}
+.container_sucursales table th{
+    border: 1px solid rgba(0,0,0,0.2);
+    padding: 5px 0;
+}
+.container_sucursales table td{
+    border: 1px solid rgba(0,0,0,0.2);
+    padding: 5px 0;
+    color:green;
+}
+
+
+/*----------------------------------------------------------------*/
+/*CONTENEDOR VENTAS POR DIA*/
+.container .container_dias{
+    grid-column:4/-1;
+    grid-row: 1/2;
+
+}
+.container #tablaDias{
+    width: 100%;
+}
+
+.container table .green{
+    color: green;
+}
+
+.container table .redd{
+    color:red;
+}
+/***************************************************************/
+/*GRAFICA*/
+/*GRAFICA POR MES*/
+#grafica{
+    display: none;
+    width: 80%;
+    height: auto;
+    margin: 10px auto;
+    margin-bottom: 100px;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+/*GRAFICA POR AÑO*/
+#graficas_ano{
+    width: 90%;
+    display: none;
+    height: 500px;
+    margin: 10px auto;
+}
+#graficas_ano .graficaano{
+    width: 90%;
+    margin: 20px auto;
+    height: auto;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+
+
+/***********************************************************/
+@media screen and (max-width:768px){
+    /*FORMULARIO BUSCAR*/
+.form_buscar{
+ width: 95%;
+}
+
+.form_buscar table{
+    width: 80%;
+    
+}
+    
+    /*CONTAINER*/
+    .container{
+        grid-template-rows: repeat(4, auto); 
+    }
+    /*CONTENEDOR DATOS RELEVANTES*/
+    .container .container_datos{
+         grid-column:1/-1;  
+        grid-row:1/2;
+        margin-bottom: 0px;
+        
+    }
+    /*CONTENEDOR SUCURSALES*/
+    .container .container_sucursales{
+        grid-column:1/-1;  
+ 
+       
+       
+   }
+    
+    
+    /*CONTENEDOR VENTAS POR DIA*/
+    .container .container_dias{
+         grid-column:1/-1;  
+        grid-row:3/-1;
+    
+    }
+    
+    
+}
+
+/*******************************************************/
+
+@media screen and (max-width:450px){
+        /*FORMULARIO BUSCAR*/
+        .form_buscar table{
+            width: 100%;
+    
+        }
+   
+    
+    /*CONTENEDOR VENTAS POR DIA*/
+    .container #tablaDias table{
+        width: 100%;
+        border: 0px;
+    }
+    .container #tablaDias table tr{
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+        box-shadow: 0 0 25px -16px rgba(0,0,0,0.5);
+        margin-bottom: 10px;
+    }
+    .container #tablaDias table td[data-titulo]{
+        display: flex;
+        border: 0px;
+    }
+    .container #tablaDias table td[data-titulo]::before{
+        content: attr(data-titulo);
+        width: 200px;
+        font-weight: 700;
+    }
+    .container #tablaDias table thead{
+        display: none;
+    }
+    
+    .container #tablaDias table td{
+        border: 0px;
+        border-bottom: 2px solid rgba(0,0,0,0.2);
+    }
+    
+    /*GRAFICA*/
+    #grafica{
+    width: 95%;
+    }
+    
+    
+    
+}
